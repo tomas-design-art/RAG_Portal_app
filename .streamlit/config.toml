@@ -1,0 +1,12 @@
+[theme]
+primaryColor = "#0000FF"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F0F0"
+textColor = "#000000"
+
+[client]
+# viewer mode: hides developer options (Clear cache, Record screencast, etc.)
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false

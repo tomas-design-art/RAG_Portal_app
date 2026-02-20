@@ -1,0 +1,140 @@
+"""
+rag_core/retriever.py
+=====================
+検索処理（ベクトル検索 + BM25 ハイブリッド）。
+SPEC §5 に準拠。
+"""
+
+import logging
+from typing import List, Optional
+
+from langchain_core.documents import Document
+from langchain_chroma import Chroma
+
+from rag_core.config import (
+    RETRIEVER_K, BM25_K,
+    SEARCH_K_NORMAL, SEARCH_FETCH_K_NORMAL,
+    SEARCH_K_DEEP, SEARCH_FETCH_K_DEEP,
+)
+
+logger = logging.getLogger("rag_core.retriever")
+
+
+def create_vector_retriever(db: Chroma, k: int | None = None):
+    """通常のベクトル類似度リトリーバーを作成する。"""
+    _k = k or RETRIEVER_K
+    return db.as_retriever(search_kwargs={"k": _k})
+
+
+def create_normal_search_retriever(db: Chroma) -> object:
+    """
+    通常検索用リトリーバー。
+    similarity search: k=SEARCH_K_NORMAL (=6)
+    fetch_k は MMR 専用パラメータのため similarity では指定しない。
+    軽く・速く・外しにくい設定。
+    """
+    return db.as_retriever(
+        search_kwargs={
+            "k": SEARCH_K_NORMAL,
+        }
+    )
+
+
+def create_deep_search_retriever(db: Chroma) -> object:
+    """
+    深掘り検索用リトリーバー（MMR 2段階方式）。
+
+    MMR (Maximal Marginal Relevance) により:
+      1. fetch_k 件の候補を広くベクトル検索で取得
+      2. relevance（質問への近さ）と diversity（多様性）を両立させて k 件に絞る
+
+    通常検索比:
+      - 取得候補: fetch_k=60 vs 20（3倍）
+      - 最終返却: k=15 vs 6（2.5倍）
+      - 多様な文書を拾うため見落としを減らせる
+    """
+    return db.as_retriever(
+        search_type="mmr",
+        search_kwargs={
+            "k": SEARCH_K_DEEP,
+            "fetch_k": SEARCH_FETCH_K_DEEP,
+        }
+    )
+
+
+def bm25_search(query: str, docs: List[Document], k: int | None = None) -> List[Document]:
+    """
+    BM25キーワード検索を実行する。
+    rank_bm25が利用できない場合は空リストを返す。
+    """
+    _k = k or BM25_K
+    try:
+        from rank_bm25 import BM25Okapi
+    except ImportError:
+        logger.warning("rank_bm25が未インストールのためBM25検索をスキップします。")
+        return []
+
+    if not docs:
+        return []
+
+    # トークン化（簡易的にスペース・改行分割）
+    tokenized_corpus = [doc.page_content.split() for doc in docs]
+    bm25 = BM25Okapi(tokenized_corpus)
+    tokenized_query = query.split()
+    scores = bm25.get_scores(tokenized_query)
+
+    # スコア降順でtop-k取得
+    ranked_indices = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:_k]
+    return [docs[i] for i in ranked_indices]
+
+
+def hybrid_search(
+    query: str,
+    db: Chroma,
+    all_docs: List[Document] | None = None,
+    vector_k: int | None = None,
+    bm25_k: int | None = None,
+) -> List[Document]:
+    """
+    ベクトル検索 + BM25 のハイブリッド検索。
+    重複除去して結合する。
+
+    Args:
+        query: 検索クエリ
+        db: Chromaベクトルストア
+        all_docs: BM25用の全ドキュメント（Noneの場合BM25スキップ）
+        vector_k: ベクトル検索のtop-k
+        bm25_k: BM25検索のtop-k
+
+    Returns:
+        検索結果ドキュメントリスト
+    """
+    _vk = vector_k or RETRIEVER_K
+    _bk = bm25_k or BM25_K
+
+    # ベクトル検索
+    try:
+        vector_results = db.similarity_search(query, k=_vk)
+    except Exception as e:
+        logger.error(f"ベクトル検索失敗: {e}")
+        vector_results = []
+
+    # BM25検索
+    bm25_results = []
+    if all_docs:
+        bm25_results = bm25_search(query, all_docs, k=_bk)
+
+    # 重複除去して結合（ベクトル検索結果を優先）
+    seen_contents = set()
+    merged: List[Document] = []
+    for doc in vector_results + bm25_results:
+        content_hash = hash(doc.page_content[:200])
+        if content_hash not in seen_contents:
+            seen_contents.add(content_hash)
+            merged.append(doc)
+
+    logger.info(
+        f"ハイブリッド検索完了: vector={len(vector_results)}, "
+        f"bm25={len(bm25_results)}, merged={len(merged)}"
+    )
+    return merged
