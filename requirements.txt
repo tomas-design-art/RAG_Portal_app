@@ -42,7 +42,7 @@ pydantic>=2.12.0
 
 # --- Analysis (SPEC_02: なんでも解析さん) ---
 matplotlib>=3.9.0
-openpyxl>=3.2.0
+openpyxl>=3.1.5
 xlrd>=2.0.1
 
 # --- Document (SPEC_03: 文書作成ちゃん) ---
