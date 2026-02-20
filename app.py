@@ -28,6 +28,24 @@ from analysis import render_analysis_page
 from document import render_document_page
 
 # --------------------------------------------------
+# モード切替フラグ
+# True  : FastAPI サーバー（localhost:8000）経由
+# False : rag_core を直接呼び出し（Streamlit Cloud / サーバーレス環境用）
+# --------------------------------------------------
+USE_LOCAL_API = False  # TrueならFastAPI使用 / Falseなら直接rag_core呼び出し
+
+# --------------------------------------------------
+# rag_core 直接呼び出しモジュール
+# --------------------------------------------------
+from rag_direct import (
+    direct_ask,
+    direct_ingest,
+    direct_reset,
+    direct_manifest_status,
+    direct_health,
+)
+
+# --------------------------------------------------
 # 設定
 # --------------------------------------------------
 API_BASE = os.getenv("RAG_API_BASE", "http://127.0.0.1:8000")
@@ -128,13 +146,14 @@ st.set_page_config(
 # --------------------------------------------------
 
 def _api(method: str, path: str, **kwargs) -> Optional[dict]:
-    """API にリクエストを送る共通ヘルパー。"""
+    """API にリクエストを送る共通ヘルパー（USE_LOCAL_API=True のときのみ使用）。"""
     url = f"{API_BASE}{path}"
     try:
         resp = getattr(requests, method)(url, timeout=120, **kwargs)
         resp.raise_for_status()
         return resp.json()
     except requests.ConnectionError:
+        # APIサーバーに接続できない場合のエラー表示（USE_LOCAL_API=True 時のみ到達）
         st.error("APIサーバーに接続できません。`uvicorn api:app` が起動しているか確認してください。")
         return None
     except requests.HTTPError as e:
@@ -361,7 +380,11 @@ def _view_admin():
         st.session_state[f"{SS}reset_confirm"] = False
 
     # ------ 差分ステータス取得 ------
-    mstatus = _api("get", "/manifest/status")
+    if USE_LOCAL_API:
+        # mstatus = _api("get", "/manifest/status")
+        mstatus = None
+    else:
+        mstatus = direct_manifest_status()
 
     # ------ 未反映ファイルのバナー表示 ------
     if mstatus:
@@ -407,7 +430,11 @@ def _view_admin():
         if st.button("🔄 差分更新", use_container_width=True, type="primary",
                      help="新規・変更・削除されたファイルのみ取り込みます（高速）"):
             with st.spinner("差分を取り込み中..."):
-                result = _api("post", "/ingest", json={"full_rebuild": False})
+                if USE_LOCAL_API:
+                    # result = _api("post", "/ingest", json={"full_rebuild": False})
+                    result = None
+                else:
+                    result = direct_ingest(full_rebuild=False)
             if result:
                 s = result.get("status", "")
                 if s == "no_change":
@@ -425,7 +452,11 @@ def _view_admin():
         if st.button("🏗️ 全再構築", use_container_width=True,
                      help="全ファイルを読み込み直してDBを作り直します（低速・確実）"):
             with st.spinner("全文書を取り込み中..."):
-                result = _api("post", "/ingest", json={"full_rebuild": True})
+                if USE_LOCAL_API:
+                    # result = _api("post", "/ingest", json={"full_rebuild": True})
+                    result = None
+                else:
+                    result = direct_ingest(full_rebuild=True)
             if result and result.get("status") == "success":
                 st.success(
                     f"✅ 全再構築完了 : "
@@ -445,7 +476,11 @@ def _view_admin():
             yes_col, no_col = st.columns(2)
             with yes_col:
                 if st.button("✅ はい、削除する", use_container_width=True, type="primary"):
-                    result = _api("post", "/reset")
+                    if USE_LOCAL_API:
+                        # result = _api("post", "/reset")
+                        result = None
+                    else:
+                        result = direct_reset()
                     st.session_state[f"{SS}reset_confirm"] = False
                     if result and result.get("status") == "success":
                         st.session_state[f"{SS}messages"] = []
@@ -488,7 +523,11 @@ def _view_admin():
 
     st.divider()
     st.markdown("#### DB状態")
-    health = _api("get", "/health")
+    if USE_LOCAL_API:
+        # health = _api("get", "/health")
+        health = None
+    else:
+        health = direct_health()
     if health:
         if health.get("db_exists"):
             st.markdown(f"**世代ID:** `{health.get('fingerprint', '---')}`")
@@ -498,7 +537,8 @@ def _view_admin():
         else:
             st.warning("⚠ ベクトルDBが未構築です。「差分更新」または「全再構築」を実行してください。")
     else:
-        st.error("APIサーバー未接続")
+        if USE_LOCAL_API:
+            st.error("APIサーバー未接続")
 
 
 # --------------------------------------------------
@@ -574,11 +614,19 @@ def _render_chat(
 
             api_history = [m for m in st.session_state[f"{SS}chat_history"] if isinstance(m, dict)]
 
-            result = _api("post", "/ask", json={
-                "question": question_to_send,
-                "mode": mode,
-                "chat_history": api_history,
-            })
+            if USE_LOCAL_API:
+                # result = _api("post", "/ask", json={
+                #     "question": question_to_send,
+                #     "mode": mode,
+                #     "chat_history": api_history,
+                # })
+                pass
+            else:
+                result = direct_ask(
+                    question=question_to_send,
+                    mode=mode,
+                    chat_history=api_history,
+                )
 
             progress_placeholder.empty()
             mascot_placeholder.empty()
@@ -609,7 +657,10 @@ def _render_chat(
                     "error" if _get_mascot_image("kensakkuma", "error") else "idle",
                     "エラーが発生しました",
                 )
-                st.error("回答の取得に失敗しました。APIサーバーの状態を確認してください。")
+                if USE_LOCAL_API:
+                    st.error("回答の取得に失敗しました。APIサーバーの状態を確認してください。")
+                else:
+                    st.error("回答の取得に失敗しました。ベクトルDBが構築済みか、APIキーが設定されているか確認してください。")
 
 
 def _markdown_table_to_csv(text: str) -> Optional[str]:
