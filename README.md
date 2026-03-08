@@ -1,96 +1,213 @@
-# 検索ん (SearchRAG) - Pillar #1
+# DX支援AIポータル
 
-This repository implements the first pillar of the DX AI portal:
-**SearchRAG ("検索ん")**: a RAG system that answers questions from PDFs with citations (document + page + quote).
+**資料を投げるだけ。AIが検索・解析・文書作成を代わりにやります。**
 
-## Quick Start (for humans)
-- Main spec: `SPEC_01_SearchRAG.md`
-- Safety rules: `SAFETY.md`
+難しいプロンプトは不要。ボタンを押すだけで、AIへの質問文が自動で作られます。  
+そのまま送信してもOK、自分の言葉に書き換えてもOK。
 
-## ⚠ Safety Notice (MUST)
-This project uses local vector databases and cache folders.
-All agents MUST follow `SAFETY.md` before executing any file operations.
+---
 
-## Architecture (recommended)
-- `rag_core/` : core RAG logic (ingest/retrieve/answer/cache)
-- `api.py`    : FastAPI endpoints (`/ask`, `/ingest`, `/reset`)
-- `app.py`    : Streamlit UI (thin client that calls the API)
+## できること（3つの機能）
 
-## Setup & Launch
+### 🔍 検索ん ― 社内文書をAIで検索
+PDFや規程を登録しておくと、質問するだけで**根拠付き**で回答します。  
+「どの文書の何ページに書いてあるか」まで教えてくれます。
 
-### 前提条件
-- Python 3.10 以上
-- Windows 10/11（PowerShell 5.1+）
-- OpenAI APIキー
+### 📊 なんでも解析さん ― データ分析をAIにおまかせ
+CSV・Excelを貼り付けるだけ。傾向分析、顧客分類、施策提案まで。  
+専門知識がなくても、AIがデータを読み解きます。
 
-### 1. 仮想環境の作成と有効化（PowerShell）
+### 📝 文書作成ちゃん ― 文章の要約・校正・変換
+議事録の要約、メール文案の作成、誤字脱字チェック。  
+テキストを貼って、ボタンを押すだけ。
+
+---
+
+## 使い方（3ステップ）
+
+```
+1. 機能を選ぶ（検索 / 解析 / 文書）
+2. ボタンを押す → AIへの質問文が自動で入る
+3. そのまま送信、または書き換えてから送信
+```
+
+ボタンを押すと、チャット欄に質問のひな形が表示されます。  
+「」内を自分の言葉に書き換えると、より的確な回答が返ります。  
+書き換えなくても、そのまま送信で体験できます。
+
+---
+
+## セットアップ（初回のみ）
+
+### 必要なもの
+
+- Python 3.11 以上
+- Windows 10/11
+- OpenAI API キー（管理者から受け取ってください）
+
+### 手順（PowerShellで実行）
+
 ```powershell
+# 1. フォルダに移動
 cd portal_app
+
+# 2. 仮想環境を作成して有効化
 python -m venv env
 .\env\Scripts\Activate.ps1
-```
 
-### 2. 依存パッケージのインストール
-```powershell
-# 確定バージョン（推奨）
-python -m pip install -r requirements_windows.txt
-
-# または最小バージョン指定
+# 3. ライブラリをインストール
 python -m pip install -r requirements.txt
-```
 
-### 3. 環境変数設定
-`.env` ファイルをプロジェクトルートに配置：
-```
-OPENAI_API_KEY=sk-proj-xxxxxxxxxx
-```
+# 4. APIキーを設定（.env ファイルを作成）
+#    プロジェクトフォルダ直下に .env ファイルを作り、以下を記入：
+#    OPENAI_API_KEY=sk-proj-xxxxxxxxxx
 
-### 4. APIサーバー起動
-```powershell
-python -m uvicorn api:app --reload --host 127.0.0.1 --port 8000
-```
-
-### 5. ヘルスチェック確認（別ターミナル）
-```powershell
-Invoke-RestMethod http://127.0.0.1:8000/health
-```
-
-### 6. 初回DB構築
-APIサーバー起動後、以下のいずれかで実行：
-```powershell
-# PowerShellから
-Invoke-RestMethod -Method Post http://127.0.0.1:8000/ingest
-```
-または Streamlit UI のサイドバー「📥 DB構築/更新」ボタン
-
-### 7. Streamlit UI 起動（別ターミナル）
-```powershell
-.\env\Scripts\Activate.ps1
+# 5. 起動
 python -m streamlit run app.py
 ```
 
-### 8. 旧UI（互換用）
-```powershell
-python -m streamlit run main.py
+ブラウザが自動で開きます。開かない場合は `http://localhost:8501` にアクセスしてください。
+
+> 技術的な詳細は `README_DEV.md` を参照してください。
+
+---
+
+## 文書の登録（検索ん用）
+
+検索んを使うには、まず検索対象の文書を登録します。
+
+```
+1. サイドバーで「🛠 管理」を選択
+2. data/corpus/ フォルダにPDFを配置
+3. 「差分更新」または「全再構築」を実行
 ```
 
-### パッケージバージョン体系（重要）
-本プロジェクトは **LangChain 0.3 系**で固定しています。
-`langchain>=1.0` は API 互換性のない別系統のため、使用しないでください。
+登録が完了すると、サイドバーに文書数と最終更新日時が表示されます。
+
+### 対応ファイル形式
+PDF / DOCX / CSV / TXT / Web URL
+
+### フォルダ構成（推奨）
 ```
-langchain        == 0.3.27
-langchain-core   == 0.3.83
-langchain-chroma == 0.2.6
+data/corpus/
+  ├─ 規程/
+  ├─ 議事録/
+  ├─ マニュアル/
+  └─ 公開資料/
 ```
 
-## API Endpoints
-| Method | Path | Description |
-|--------|------|-------------|
-| POST | /ask | RAG回答生成 |
-| POST | /ingest | 文書取り込み+DB構築 |
-| POST | /reset | DB完全リセット |
-| GET | /health | ヘルスチェック+DB状態 |
+---
 
-## What to build first
-Implement Pillar #1 according to `SPEC_01_SearchRAG.md`.
-Do not modify architecture decisions without asking.
+## 各機能の詳しい使い方
+
+### 🔍 検索ん
+
+| ボタン | 何ができるか |
+|--------|-------------|
+| 📖 規程を調べる | 社内規程から該当する条文を探します |
+| 📋 議事録を探す | 過去の会議で話された内容を検索します |
+| 📚 マニュアルを確認 | 業務マニュアルから手順を探します |
+| 🔍 なんでも検索 | すべての文書から横断的に探します |
+
+**回答には必ず根拠（文書名・ページ・引用）が付きます。**
+
+---
+
+### 📊 なんでも解析さん
+
+**まずデータを投入してください。**  
+チャット欄にCSVを貼り付けるか、ファイルをアップロードします。
+
+| ボタン | 何ができるか |
+|--------|-------------|
+| 📊 傾向を見る | データ全体の特徴や変化をAIが読み解きます |
+| 🧑‍🤝‍🧑 ペルソナ分析 | 人・顧客を特徴ごとにグループ分けします |
+| 🧠 施策を考える | 分析結果から具体的な改善策を提案します |
+
+**データはセッション中のみ保持。終了時に自動で破棄されます（安心）。**
+
+---
+
+### 📝 文書作成ちゃん
+
+**まず文章を貼り付けるか、ファイルをアップロードしてください。**
+
+| ボタン | 何ができるか |
+|--------|-------------|
+| 📝 要約する | 議事録やメモを決定事項・ToDo付きで短くまとめます |
+| ✉️ 文案を作る | メール・案内文・提案書の下書きを作成します |
+| ✏️ 校正する | 誤字脱字・文法・読みやすさをチェックします |
+| 🔄 変換する | 箇条書き↔文章、敬語↔常体など形式を変換します |
+| 🔎 抽出する | ToDo・日付・担当者・数値を自動で抜き出します |
+
+---
+
+## よくある質問
+
+**Q. プロンプトって何ですか？**  
+A. AIへの「質問文」のことです。このアプリではボタンを押すだけで自動作成されるので、自分で書く必要はありません。慣れてきたら書き換えてみてください。
+
+**Q. データは保存されますか？**  
+A. いいえ。解析・文書作成のデータはセッション中のみ保持され、終了時に破棄されます。検索用の文書DBのみ永続保存されます。
+
+**Q. APIキーがないと使えませんか？**  
+A. はい。OpenAI APIキーが必要です。取得方法は管理者にお問い合わせください。
+
+**Q. 回答が間違っていることはありますか？**  
+A. AIの回答は完璧ではありません。検索んでは必ず根拠（出典）が付くので、元の文書で確認してください。
+
+---
+
+## フォルダ構成
+
+```
+portal_app/
+├─ app.py              # ポータル本体（ここを起動する）
+├─ analysis.py         # なんでも解析さん
+├─ document.py         # 文書作成ちゃん
+├─ rag_core/           # 検索んのエンジン
+├─ data/corpus/        # 検索対象の文書を入れるフォルダ
+├─ data/vectorstore/   # 検索用DB（自動生成）
+└─ assets/mascots/     # マスコットキャラクター
+```
+
+---
+
+## 技術情報（開発者向け）
+
+<details>
+<summary>クリックで展開</summary>
+
+### 技術スタック
+- Streamlit（UI）
+- FastAPI（API層、将来のUI差し替え用）
+- ChromaDB（ベクトルDB）
+- OpenAI API（LLM）
+- Python 3.11+
+
+### 設計文書
+- `SPEC_01_SearchRAG.md` ― 検索ん仕様
+- `SPEC_02_Analysis.md` ― 解析さん仕様
+- `SPEC_03_Document.md` ― 文書作成ちゃん仕様
+- `SPEC_UX_UNIFIED.md` ― UX統一仕様
+- `SAFETY.md` ― 安全操作ガイド
+
+### session_state キー規則
+| ピラー | 接頭辞 |
+|--------|--------|
+| 検索ん | `rag_` |
+| 解析さん | `ana_` |
+| 文書作成ちゃん | `document_` |
+
+</details>
+
+---
+
+## ライセンス
+
+（ライセンス情報をここに記載）
+
+---
+
+> このアプリは「AIに触ったことがない人でも、なんだ簡単じゃんと思えるツール」を目指して作られています。  
+> 使い方で困ったら、まずボタンを押してみてください。

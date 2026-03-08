@@ -104,6 +104,17 @@ def generate_answer(
     context_docs = llm_response.get("context", [])
     sources = _extract_sources(context_docs)
 
+    # 文脈が取得できない場合は一般知識での補完回答を返さない。
+    if not context_docs:
+        return {
+            "answer": "回答に必要な社内情報が見つかりませんでした。質問を具体化するか、対象文書を追加してください。",
+            "context": [],
+            "sources": [],
+            "chat_history": updated_history,
+            "retrieved_count": 0,
+            "unique_sources": 0,
+        }
+
     # 開発者デバッグ用: 取得チャンク数・ユニークソース数
     retrieved_count = len(context_docs)
     unique_sources_count = len({d.metadata.get("source", "") for d in context_docs})

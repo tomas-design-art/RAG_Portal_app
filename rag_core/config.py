@@ -67,9 +67,8 @@ SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".csv", ".txt"}
 EMPLOYEE_CSV_FILE_NAME = "社員名簿.csv"
 
 # Web読み込み対象
-WEB_URL_LOAD_TARGETS = [
-    "https://generative-ai.web-camp.io/",
-]
+ENABLE_WEB_INGEST = os.getenv("RAG_ENABLE_WEB_INGEST", "0") == "1"
+WEB_URL_LOAD_TARGETS = []
 
 # --------------------------------------------------
 # Embedding
@@ -121,7 +120,7 @@ SYSTEM_PROMPT_INQUIRY = """
 4. できる限り詳細に、マークダウン記法を使って回答してください。
 5. マークダウン記法で回答する際にhタグの見出しを使う場合、最も大きい見出しをh3としてください。
 6. 複雑な質問の場合、各項目についてそれぞれ詳細に回答してください。
-7. 必要と判断した場合は、以下の文脈に基づかずとも、一般的な情報を回答してください。
+7. 以下の文脈にない情報は回答しないでください。必要情報が不足する場合は不足を明示してください。
 
 【回答フォーマット】
 回答には必ず以下を含めてください：

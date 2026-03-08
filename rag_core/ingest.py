@@ -24,6 +24,7 @@ from langchain_community.document_loaders.csv_loader import CSVLoader
 from rag_core.config import (
     RAG_TOP_FOLDER_PATH,
     EMPLOYEE_CSV_FILE_NAME,
+    ENABLE_WEB_INGEST,
     WEB_URL_LOAD_TARGETS,
     SUPPORTED_EXTENSIONS,
 )
@@ -59,14 +60,15 @@ def load_all_documents(folder_path: str | None = None) -> List[Document]:
     # ローカルファイル読み込み
     _recursive_file_check(folder, docs_all)
 
-    # Web読み込み
-    for url in WEB_URL_LOAD_TARGETS:
-        try:
-            loader = WebBaseLoader(url)
-            web_docs = loader.load()
-            docs_all.extend(web_docs)
-        except Exception as e:
-            logger.warning(f"Failed to load web URL {url}: {e}")
+    # Web読み込み（明示的に有効化された場合のみ）
+    if ENABLE_WEB_INGEST and WEB_URL_LOAD_TARGETS:
+        for url in WEB_URL_LOAD_TARGETS:
+            try:
+                loader = WebBaseLoader(url)
+                web_docs = loader.load()
+                docs_all.extend(web_docs)
+            except Exception as e:
+                logger.warning(f"Failed to load web URL {url}: {e}")
 
     # Windows環境向けテキスト正規化
     for doc in docs_all:

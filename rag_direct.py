@@ -305,7 +305,11 @@ def direct_ingest(full_rebuild: bool = False) -> Optional[Dict[str, Any]]:
 
     except Exception as e:
         logger.error(f"direct_ingest 失敗: {e}")
-        return None
+        return {
+            "status": "error",
+            "mode": "full" if full_rebuild else "incremental",
+            "message": str(e),
+        }
 
 
 # --------------------------------------------------
@@ -328,4 +332,7 @@ def direct_reset() -> Optional[Dict[str, Any]]:
 
     except Exception as e:
         logger.error(f"direct_reset 失敗: {e}")
-        return None
+        return {
+            "status": "error",
+            "message": str(e),
+        }

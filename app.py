@@ -76,23 +76,57 @@ PILLARS = [PILLAR_SEARCH, PILLAR_ANALYSIS, PILLAR_DOCUMENT, PILLAR_ADMIN]
 
 # 各ピラーのサブメニュー
 SUBTASKS = {
-    PILLAR_SEARCH:   ["通常検索", "深掘り検索"],
+    PILLAR_SEARCH:   ["通常検索", "深掘り検索"],  # タブ切替を復元
     PILLAR_ANALYSIS: [],  # SPEC_02: なんでも解析さん — サブタスク不要 (独立モジュール)
-    PILLAR_DOCUMENT: ["要約", "文書生成", "校正", "言い換え", "テンプレ化"],
+    PILLAR_DOCUMENT: [],  # SPEC_03: ショートカットボタン方式に移行
     PILLAR_ADMIN:    [],
 }
 
-# 解析オプション（expander 内）
-ANALYSIS_PURPOSE_OPTIONS = ["（指定なし）", "要点抽出", "比較", "情報抽出", "表に整形"]
-ANALYSIS_FORMAT_OPTIONS  = ["テキスト", "箇条書き", "表", "グラフ"]
+# --------------------------------------------------
+# ショートカットボタン定義 (SPEC_UX_UNIFIED.md)
+# --------------------------------------------------
+_SEARCH_SHORTCUTS = [
+    {
+        "label": "📖 規程を調べる",
+        "caption": "調べたいことを入力 → 例：出張旅費の上限、有給の申請方法",
+        "template": "「出張旅費の上限」について、該当する規程の条文と根拠を教えてください",
+        "help": [
+            "具体的なキーワードを入れるほど正確になります。",
+            "「出張旅費 上限 2024年度」のように、年度や条件を足すのもおすすめです。",
+        ],
+    },
+    {
+        "label": "📋 議事録を探す",
+        "caption": "話題やキーワードで過去の会議を検索 → 例：予算見直し、人事異動",
+        "template": "「予算見直し」について、関連する議事録の内容と決定事項を教えてください",
+        "help": [
+            "会議名が分からなくてもOK。",
+            "「予算見直しについて話した会議」のように、話題で検索できます。",
+        ],
+    },
+    {
+        "label": "📚 マニュアルを確認",
+        "caption": "知りたい手順や操作を入力 → 例：経費精算の出し方、システムのログイン方法",
+        "template": "「経費精算の出し方」について、マニュアルの該当箇所を教えてください",
+        "help": [
+            "操作手順や業務フローを調べたいときに。",
+            "「経費精算」「出張申請」などの動作を入力してください。",
+        ],
+    },
+    {
+        "label": "🔍 なんでも検索",
+        "caption": "規程・議事録・マニュアルすべてから横断検索 → 例：テレワーク、BCP対策",
+        "template": "「テレワーク」について、関連する情報を教えてください",
+        "help": [
+            "どのカテゴリか分からないときはこちら。",
+            "すべての文書から横断的に探します。",
+        ],
+    },
+]
 
-# 解析：目的→プロンプトヒント
-ANALYSIS_PURPOSE_HINTS = {
-    "要点抽出": "社内文書から要点を抽出してください。",
-    "比較":     "条件や観点を比較してください。",
-    "情報抽出": "社内文書から指定の情報を抽出してください。",
-    "表に整形": "社内文書の情報を整理してください。",
-}
+# (削除済み: ANALYSIS_PURPOSE_OPTIONS / ANALYSIS_FORMAT_OPTIONS / ANALYSIS_PURPOSE_HINTS)
+# §0-1: 解析ピラーはクイックボタン3個 + RAGチェックボックスのみ。
+#       余計なトグル・オプションは設けない。
 # 解析：出力形式→プロンプトヒント
 ANALYSIS_FORMAT_HINTS = {
     "箇条書き": "出力は箇条書き形式にしてください。",
@@ -138,6 +172,30 @@ st.set_page_config(
         # About 欄にアプリ名だけ表示（最小限）
         "About": f"### {APP_NAME}\n社内情報特化型生成AI検索システム",
     },
+)
+
+# 全ピラー共通: 薄い補助テキスト（caption等）を可読な濃色に統一。
+st.markdown(
+    """
+    <style>
+    [data-testid="stCaptionContainer"] p {
+        color: #111111 !important;
+        opacity: 1 !important;
+        font-size: 0.95rem !important;
+        line-height: 1.45 !important;
+    }
+    [data-testid="stFileUploaderDropzoneInstructions"] {
+        color: #222222 !important;
+        opacity: 1 !important;
+    }
+    [data-testid="stFileUploaderDropzone"] small,
+    [data-testid="stFileUploaderDropzone"] span {
+        color: #333333 !important;
+        opacity: 1 !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 
@@ -193,11 +251,15 @@ def _init_session_state():
     defaults = {
         f"{SS}messages":      [],
         f"{SS}chat_history":  [],
-        f"{SS}mode":          ANSWER_MODE_INQUIRY,
+        f"{SS}mode":          ANSWER_MODE_SEARCH,
         f"{SS}initialized":   False,
         f"{SS}use_selectbox": False,
         f"{SS}dev_mode":      False,  # 開発者デバッグ表示（ウィジェットと分離して永続管理）
         f"{SS}debug_info":    {},    # 最近の検索のデバッグ情報
+        f"{SS}prompt_input_normal": "",  # 通常検索タブのテンプレプロンプト挿入先
+        f"{SS}prompt_input_deep":   "",  # 深掘り検索タブのテンプレプロンプト挿入先
+        f"{SS}prompt_clear_target": None,  # 次回再描画時にクリアする入力キー
+        f"{SS}show_hint":     False,  # インラインヒント表示フラグ
     }
     for key, val in defaults.items():
         if key not in st.session_state:
@@ -236,6 +298,44 @@ def can_download(doc_path: str, user=None) -> bool:
     return True
 
 
+def _resolve_source_file_path(doc_path: str) -> Optional[Path]:
+    """根拠ファイルの実在パスを解決する（旧ワークスペース絶対パスを救済）。"""
+    if not doc_path or doc_path == "不明":
+        return None
+
+    p = Path(doc_path)
+    if p.exists():
+        return p
+
+    app_root = Path(__file__).parent.resolve()
+    norm = doc_path.replace("\\", "/")
+
+    # 旧絶対パスでも data 配下の相対パスが一致すれば現ワークスペースへ張り替える。
+    # 例: .../portal_app/data/MTG議事録/... -> {app_root}/data/MTG議事録/...
+    marker = "/data/"
+    if marker in norm:
+        rel_tail = norm.split(marker, 1)[1]
+        candidate = app_root / "data" / rel_tail
+        if candidate.exists():
+            return candidate
+
+    # 相対パスっぽい保存形式の救済。
+    if norm.startswith("data/"):
+        candidate = app_root / Path(norm)
+        if candidate.exists():
+            return candidate
+
+    # 最後にファイル名のみで data 配下を探索（表示件数を絞っているため負荷は限定）。
+    name = p.name
+    data_dir = app_root / "data"
+    if name and data_dir.exists():
+        for hit in data_dir.rglob(name):
+            if hit.exists():
+                return hit
+
+    return None
+
+
 def _render_source_evidence(
     src: dict,
     idx: int,
@@ -253,6 +353,7 @@ def _render_source_evidence(
                     呼び出し元で「チャット履歴の連番」等を渡すこと。
     """
     doc_path = src.get("document", "不明")
+    resolved_file = _resolve_source_file_path(doc_path)
     page = src.get("page")
     context_text = src.get("context_text") or src.get("quote") or ""
     file_name = Path(doc_path).name if doc_path != "不明" else "不明"
@@ -264,6 +365,8 @@ def _render_source_evidence(
     # A: 根拠テキスト expander
     with st.expander("📖 根拠を見る"):
         st.caption(f"📄 ファイル: `{doc_path}`")
+        if resolved_file and str(resolved_file) != doc_path:
+            st.caption(f"📁 解決パス: `{resolved_file}`")
         if page is not None:
             st.caption(f"📑 ページ: {page + 1}")
         if context_text:
@@ -273,11 +376,10 @@ def _render_source_evidence(
 
     # B: 原文ダウンロード（can_download チェックを通過した場合のみ）
     if show_download and can_download(doc_path):
-        file_obj = Path(doc_path)
-        if file_obj.exists():
-            file_bytes = file_obj.read_bytes()
+        if resolved_file and resolved_file.exists():
+            file_bytes = resolved_file.read_bytes()
             # MIME型を拡張子から推定
-            suffix = file_obj.suffix.lower()
+            suffix = resolved_file.suffix.lower()
             mime_map = {
                 ".pdf":  "application/pdf",
                 ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -302,42 +404,96 @@ def _render_source_evidence(
 #   方針：自由記述（chat_input）が主体。オプションは expander に隠す。
 # --------------------------------------------------
 
-def _view_search(subtask: str):
+def _set_search_template(template: str, prompt_key: str):
+    """ショートカットボタン押下時のコールバック。"""
+    st.session_state[prompt_key] = template
+    st.session_state[f"{SS}show_hint"] = True
+
+
+def _dark_note(text: str):
+    """caption より可読性の高い補足テキスト表示。"""
+    st.markdown(
+        f'<p style="margin:0.2rem 0 0.8rem 0; color:#111111; font-size:0.96rem; line-height:1.45;">{text}</p>',
+        unsafe_allow_html=True,
+    )
+
+
+def _view_search(subtask: str = ""):
     """
     検索ピラー。
-    常時表示: マスコット + 説明文 + テーマ入力（任意） + chat_input
-    引用は常時表示（ON/OFFなし）。
+    ショートカットボタン → テンプレプロンプト → 編集 → 送信 の統一フロー。
     """
+    # タブから深掘り検索モードを判定
+    if subtask == "深掘り検索":
+        st.session_state[f"{SS}mode"] = ANSWER_MODE_DEEP_SEARCH
+    else:
+        st.session_state[f"{SS}mode"] = ANSWER_MODE_SEARCH
+
     mascot_col, info_col = st.columns([1, 4])
     with mascot_col:
         _display_mascot("kensakkuma", "idle", "けんさっくま")
     with info_col:
-        if subtask == "通常検索":
-            st.session_state[f"{SS}mode"] = ANSWER_MODE_SEARCH
-            st.info("**通常検索: 社内文書を参照して質問に答えます。速度重視。**")
-            st.code("【入力例】\n社員の育成方針に関するMTGの議事録", wrap_lines=True, language=None)
-        else:  # 深掘り検索
-            st.session_state[f"{SS}mode"] = ANSWER_MODE_DEEP_SEARCH
-            st.info((
-                "**深堀り検索: より多くの文書を精査（候補60件→上位15件）し、"
-                "複数資料を統合して答えます。差異・矛盾も整理します。**"
-            ))
-            st.code("【入力例】\n職員の休暇に関する規程・FAQ・履歴をまとめて調べて", wrap_lines=True, language=None)
+        st.markdown("### 🔍 検索ん")
+        st.info(
+            "社内文書をAIが検索し、根拠付きで回答します。\n\n"
+            "下のボタンを押すと、AIへの質問文が自動で入ります。"
+            "そのまま送信しても、書き換えてからでもOK。"
+        )
 
-    # テーマ（任意・1行）: 入力があれば検索の補足ヒントとしてプロンプトに付加
-    theme = st.text_input(
-        "テーマ（任意）",
-        placeholder="例：マーケティング部門の採用関連",
-        key=f"{SS}search_theme_{subtask}",
-        help="特定のテーマに絞りたい場合のみ入力してください。空欄でも検索できます。",
-    )
+    # --- ショートカットボタン (2×2 グリッド, help= ツールチップ) ---
+    _tab_suffix = "_deep" if subtask == "深掘り検索" else "_normal"
+    _prompt_key = f"{SS}prompt_input{_tab_suffix}"
+    col1, col2 = st.columns(2)
+    with col1:
+        sc = _SEARCH_SHORTCUTS[0]
+        st.button(
+            sc["label"],
+            key=f"{SS}sc_0{_tab_suffix}",
+            help="\n".join(sc["help"]),
+            on_click=_set_search_template,
+            args=(sc["template"], _prompt_key),
+            use_container_width=True,
+        )
+        _dark_note(sc["caption"])
+    with col2:
+        sc = _SEARCH_SHORTCUTS[1]
+        st.button(
+            sc["label"],
+            key=f"{SS}sc_1{_tab_suffix}",
+            help="\n".join(sc["help"]),
+            on_click=_set_search_template,
+            args=(sc["template"], _prompt_key),
+            use_container_width=True,
+        )
+        _dark_note(sc["caption"])
 
-    st.warning("**具体的に入力したほうが期待通りの回答を得やすいです。**", icon=":material/warning:")
+    col3, col4 = st.columns(2)
+    with col3:
+        sc = _SEARCH_SHORTCUTS[2]
+        st.button(
+            sc["label"],
+            key=f"{SS}sc_2{_tab_suffix}",
+            help="\n".join(sc["help"]),
+            on_click=_set_search_template,
+            args=(sc["template"], _prompt_key),
+            use_container_width=True,
+        )
+        _dark_note(sc["caption"])
+    with col4:
+        sc = _SEARCH_SHORTCUTS[3]
+        st.button(
+            sc["label"],
+            key=f"{SS}sc_3{_tab_suffix}",
+            help="\n".join(sc["help"]),
+            on_click=_set_search_template,
+            args=(sc["template"], _prompt_key),
+            use_container_width=True,
+        )
+        _dark_note(sc["caption"])
 
-    # 開発者デバッグパネル（dev_mode ON のときだけ表示，常に展開）
-    # _render_chat より前に置くことでページ移動後も常に見える。
+    # 開発者デバッグパネル
     if st.session_state.get(f"{SS}dev_mode", False):
-        with st.expander("🔧 [Dev] 最近の検索デバッグ情報", expanded=True):
+        with st.expander(f"🔧 [Dev] 最近の検索デバッグ情報", expanded=True, key=f"{SS}debug_exp{_tab_suffix}"):
             dbg = st.session_state.get(f"{SS}debug_info", {})
             if dbg:
                 cols = st.columns(5)
@@ -351,8 +507,7 @@ def _view_search(subtask: str):
             else:
                 st.caption("まだ検索が実行されていません。検索を実行するとここに結果が表示されます。")
 
-    prefix = f"【検索テーマ】{theme.strip()}\n\n" if theme.strip() else ""
-    _render_chat(key=f"search_{subtask}", prompt_prefix=prefix)
+    _render_chat(key=f"search{_tab_suffix}", prompt_key=_prompt_key)
 
 
 def _view_analysis(subtask: str = ""):
@@ -375,6 +530,18 @@ def _view_admin():
     """管理者専用：DB管理ビュー。"""
     st.markdown("#### DB管理")
 
+    def _fmt_time_compact(iso_text: str) -> str:
+        """ISO日時を見切れにくい短いJST表記へ整形する。"""
+        if not iso_text:
+            return "未記録"
+        try:
+            from datetime import datetime, timezone, timedelta
+            dt = datetime.fromisoformat(str(iso_text).replace("Z", "+00:00"))
+            jst = dt.astimezone(timezone(timedelta(hours=9)))
+            return jst.strftime("%Y/%m/%d %H:%M")
+        except Exception:
+            return str(iso_text).replace("T", " ")[:16]
+
     # ------ リセット確認フラグ ------
     if f"{SS}reset_confirm" not in st.session_state:
         st.session_state[f"{SS}reset_confirm"] = False
@@ -391,17 +558,7 @@ def _view_admin():
         pend = mstatus.get("total_pending", 0)
         last_upd = mstatus.get("last_updated")
 
-        if last_upd:
-            # ISO文字列を日本語表記に変換（UTC → 表示のみ）
-            try:
-                from datetime import datetime, timezone, timedelta
-                dt = datetime.fromisoformat(last_upd)
-                jst = dt.astimezone(timezone(timedelta(hours=9)))
-                last_upd_str = jst.strftime("%Y-%m-%d %H:%M:%S (JST)")
-            except Exception:
-                last_upd_str = last_upd
-        else:
-            last_upd_str = "未記録"
+        last_upd_str = _fmt_time_compact(last_upd)
 
         col_s1, col_s2, col_s3 = st.columns(3)
         col_s1.metric("最終インデックス", last_upd_str)
@@ -447,6 +604,13 @@ def _view_admin():
                         f"{result.get('chunk_count',0)} チャンク"
                     )
                     st.rerun()
+                else:
+                    st.error(
+                        "❌ 差分更新に失敗しました。"
+                        f" 詳細: {result.get('message', '不明なエラー')}"
+                    )
+            else:
+                st.error("❌ 差分更新に失敗しました（結果が取得できませんでした）。")
 
     with col2:
         if st.button("🏗️ 全再構築", use_container_width=True,
@@ -464,6 +628,13 @@ def _view_admin():
                     f"{result.get('chunk_count',0)} チャンク"
                 )
                 st.rerun()
+            elif result:
+                st.error(
+                    "❌ 全再構築に失敗しました。"
+                    f" 詳細: {result.get('message', '不明なエラー')}"
+                )
+            else:
+                st.error("❌ 全再構築に失敗しました（結果が取得できませんでした）。")
 
     with col3:
         if not st.session_state[f"{SS}reset_confirm"]:
@@ -487,6 +658,13 @@ def _view_admin():
                         st.session_state[f"{SS}chat_history"] = []
                         st.success("✅ リセット完了")
                         st.rerun()
+                    elif result:
+                        st.error(
+                            "❌ DBリセットに失敗しました。"
+                            f" 詳細: {result.get('message', '不明なエラー')}"
+                        )
+                    else:
+                        st.error("❌ DBリセットに失敗しました（結果が取得できませんでした）。")
             with no_col:
                 if st.button("❌ キャンセル", use_container_width=True):
                     st.session_state[f"{SS}reset_confirm"] = False
@@ -532,7 +710,7 @@ def _view_admin():
         if health.get("db_exists"):
             st.markdown(f"**世代ID:** `{health.get('fingerprint', '---')}`")
             st.markdown(f"**チャンク数:** {health.get('doc_count', '---')}")
-            st.markdown(f"**最終更新:** {health.get('updated_at', '---')}")
+            st.markdown(f"**最終更新:** {_fmt_time_compact(health.get('updated_at'))}")
             st.markdown(f"**対象フォルダ:** {health.get('folder_path', '---')}")
         else:
             st.warning("⚠ ベクトルDBが未構築です。「差分更新」または「全再構築」を実行してください。")
@@ -547,6 +725,7 @@ def _view_admin():
 
 def _render_chat(
     key: str = "default",
+    prompt_key: str = f"{SS}prompt_input_normal",
     prompt_prefix: str = "",
     output_format: str = "テキスト",
 ):
@@ -576,13 +755,38 @@ def _render_chat(
             else:
                 _display_assistant_message(msg["data"], key_prefix=f"{key}_h{hist_idx}")
 
-    # チャット入力（key を必ず渡して ID 重複を防ぐ）
-    chat_message = st.chat_input(
+    # --- インラインヒント (SPEC_UX_UNIFIED §0.2) ---
+    if st.session_state.get(f"{SS}show_hint", False):
+        st.info('💡「  」内を聞きたいことに書き換えて送信 ― そのままでもOK')
+
+    # 同一実行内で widget キーを書き換えると例外になるため、
+    # 送信後のクリアは「次回再描画の先頭」で実施する。
+    if st.session_state.get(f"{SS}prompt_clear_target") == prompt_key:
+        st.session_state[prompt_key] = ""
+        st.session_state[f"{SS}prompt_clear_target"] = None
+
+    # 入力欄は key 管理のみを使い、テンプレ挿入は on_click コールバックで session_state を直接更新する。
+    chat_message = st.text_area(
         "こちらからメッセージを送信してください。",
-        key=f"chat_input_{key}",
+        key=prompt_key,
+        placeholder="ここに質問を入力してください",
+        height=100,
+    )
+    send_clicked = st.button(
+        "検索を実行",
+        key=f"send_{key}",
+        use_container_width=True,
     )
 
-    if chat_message:
+    if send_clicked and chat_message.strip():
+        chat_message = chat_message.strip()
+        # 送信後にヒントとテンプレをクリア
+        st.session_state[f"{SS}show_hint"] = False
+        st.session_state[f"{SS}prompt_clear_target"] = prompt_key
+        try:
+            st.toast(f"{st.session_state[f'{SS}mode']}を開始しました", icon="🚀")
+        except Exception:
+            st.info(f"🚀 {st.session_state[f'{SS}mode']}を開始しました")
         with st.chat_message("user"):
             st.markdown(chat_message)
 
@@ -661,6 +865,8 @@ def _render_chat(
                     st.error("回答の取得に失敗しました。APIサーバーの状態を確認してください。")
                 else:
                     st.error("回答の取得に失敗しました。ベクトルDBが構築済みか、APIキーが設定されているか確認してください。")
+    elif send_clicked:
+        st.warning("質問を入力してから『検索を実行』を押してください。")
 
 
 def _markdown_table_to_csv(text: str) -> Optional[str]:
@@ -722,8 +928,12 @@ def _display_assistant_message(data: dict, key_prefix: str = "ev"):
         if sources:
             st.divider()
             st.markdown("##### 📎 根拠ファイル")
-            for i, src in enumerate(sources, start=1):
+            max_visible = 5
+            visible_sources = sources[:max_visible]
+            for i, src in enumerate(visible_sources, start=1):
                 _render_source_evidence(src, idx=i, show_download=True, key_prefix=key_prefix)
+            if len(sources) > max_visible:
+                st.caption(f"…ほか {len(sources) - max_visible} 件（表示を省略）")
 
     elif mode == ANSWER_MODE_DEEP_SEARCH:
         # ── 深堀り検索: レポート型 ────────────────────────────
@@ -742,8 +952,12 @@ def _display_assistant_message(data: dict, key_prefix: str = "ev"):
         if sources:
             st.divider()
             st.markdown("##### 📎 根拠ファイル")
-            for i, src in enumerate(sources, start=1):
+            max_visible = 5
+            visible_sources = sources[:max_visible]
+            for i, src in enumerate(visible_sources, start=1):
                 _render_source_evidence(src, idx=i, show_download=True, key_prefix=key_prefix)
+            if len(sources) > max_visible:
+                st.caption(f"…ほか {len(sources) - max_visible} 件（表示を省略）")
 
     else:
         # ── 問い合わせ・解析・文書作成 ────────────────────────
@@ -879,42 +1093,38 @@ def main():
     # ==========================================
     st.markdown(f"## {APP_NAME}")
 
-    # メイン上部: UI モード切替トグル（右端に小さく配置）
-    toggle_col, _ = st.columns([1, 5])
+    # メイン上部: UI モード切替トグル（スイッチとラベルを近接配置）
+    toggle_col, toggle_label_col, _ = st.columns([0.45, 2.55, 5], gap="small")
     with toggle_col:
         st.session_state[f"{SS}use_selectbox"] = st.toggle(
-            "📱 スマホ向けメニュー",
+            "タブレット端末向け設定切替",
             value=st.session_state[f"{SS}use_selectbox"],
-            help="オンにすると タブ → プルダウン に切り替わります（スマホ・狭い画面向け）",
+            label_visibility="collapsed",
+            help="オンにすると タブ → プルダウン に切り替わります（タブレット端末・狭い画面向け）",
+            key=f"{SS}mobile_menu_toggle",
+        )
+    with toggle_label_col:
+        st.markdown(
+            '<div style="white-space: nowrap; font-size: 0.9rem; margin-left: 0; padding-left: 0;">📱 タブレット端末向け設定</div>',
+            unsafe_allow_html=True,
         )
 
     st.divider()
 
-    use_sel = st.session_state[f"{SS}use_selectbox"]
-
-    # サブタスクが無いピラーは直接描画
+    # ピラーごとに描画
     if pillar == PILLAR_ADMIN:
         _view_admin()
-        return
-
-    # 解析ピラーは SPEC_02「なんでも解析さん」モジュールに委譲
-    if pillar == PILLAR_ANALYSIS:
+    elif pillar == PILLAR_ANALYSIS:
         _view_analysis()
-        return
-
-    # 文書作成ピラーは SPEC_03「文書作成ちゃん」モジュールに委譲
-    if pillar == PILLAR_DOCUMENT:
+    elif pillar == PILLAR_DOCUMENT:
         render_document_page()
-        return
-
-    # 通常ピラー: tabs or selectbox でサブタスク選択
-    if use_sel:
-        # selectbox モード: 選択後に dispatch
-        subtask = _select_subtask(pillar)
-        _dispatch_subtask(pillar, subtask)
-    else:
-        # tabs モード: _select_subtask 内で dispatch まで完結
-        _select_subtask(pillar)
+    elif pillar == PILLAR_SEARCH:
+        # 通常検索 / 深掘り検索 のタブ切替を復元
+        subtasks = SUBTASKS[PILLAR_SEARCH]
+        if subtasks:
+            _select_subtask(PILLAR_SEARCH)
+        else:
+            _view_search()
 
 
 if __name__ == "__main__":
