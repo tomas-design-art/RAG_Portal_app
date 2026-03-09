@@ -346,6 +346,7 @@ def ask(req: AskRequest):
         retriever=retriever,
         chat_history=lc_history,
         mode=req.mode,
+        search_mode=req.search_mode,
     )
 
     # キャッシュ保存
@@ -366,6 +367,7 @@ def ask(req: AskRequest):
     is_deep = req.mode in ("deep_search", "deep_inquiry")
     debug_info = {
         "mode":            req.mode,
+        "search_mode":     req.search_mode,
         "fetch_k":         SEARCH_FETCH_K_DEEP if is_deep else SEARCH_FETCH_K_NORMAL,
         "k":               SEARCH_K_DEEP       if is_deep else SEARCH_K_NORMAL,
         "retrieved_docs":  result.get("retrieved_count", 0),

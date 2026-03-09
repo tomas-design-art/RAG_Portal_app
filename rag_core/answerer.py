@@ -13,18 +13,20 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import HumanMessage
 from langchain_core.documents import Document
 from langchain_openai import ChatOpenAI
-from langchain.chains import create_history_aware_retriever, create_retrieval_chain
+from langchain.chains import create_history_aware_retriever
 from langchain.chains.combine_documents import create_stuff_documents_chain
 
 from rag_core.config import (
     MODEL,
     TEMPERATURE,
+    SEARCH_MODE_ALL,
     SYSTEM_PROMPT_CREATE_INDEPENDENT_TEXT,
     SYSTEM_PROMPT_DOC_SEARCH,
     SYSTEM_PROMPT_INQUIRY,
     SYSTEM_PROMPT_DEEP_SEARCH,
     SYSTEM_PROMPT_DEEP_INQUIRY,
 )
+from rag_core.retriever import rerank_docs_by_search_mode
 
 logger = logging.getLogger("rag_core.answerer")
 
@@ -34,6 +36,7 @@ def generate_answer(
     retriever,
     chat_history: List = None,
     mode: str = "inquiry",
+    search_mode: str = SEARCH_MODE_ALL,
 ) -> Dict[str, Any]:
     """
     RAG回答を生成する。
@@ -86,22 +89,29 @@ def generate_answer(
         llm, retriever, question_generator_prompt
     )
     question_answer_chain = create_stuff_documents_chain(llm, question_answer_prompt)
-    chain = create_retrieval_chain(history_aware_retriever, question_answer_chain)
-
     # 実行
-    llm_response = chain.invoke({
+    # 1) 履歴考慮リトリーバで候補取得
+    # 2) search_mode に応じたソフト優先並べ替え
+    # 3) 並べ替え後の context を使って回答生成
+    context_docs = history_aware_retriever.invoke({
         "input": question,
         "chat_history": chat_history,
+    })
+    context_docs = rerank_docs_by_search_mode(context_docs, search_mode)
+
+    answer_text = question_answer_chain.invoke({
+        "input": question,
+        "chat_history": chat_history,
+        "context": context_docs,
     })
 
     # 会話履歴更新
     updated_history = chat_history + [
         HumanMessage(content=question),
-        llm_response["answer"],
+        answer_text,
     ]
 
     # 根拠情報を構造化（SPEC §6.1）
-    context_docs = llm_response.get("context", [])
     sources = _extract_sources(context_docs)
 
     # 文脈が取得できない場合は一般知識での補完回答を返さない。
@@ -120,7 +130,7 @@ def generate_answer(
     unique_sources_count = len({d.metadata.get("source", "") for d in context_docs})
 
     return {
-        "answer":           llm_response["answer"],
+        "answer":           answer_text,
         "context":          context_docs,
         "sources":          sources,
         "chat_history":     updated_history,

@@ -6,12 +6,13 @@ SPEC_03 に準拠した文書作成支援モジュール。
 ポータル三本柱の③として動作し、
 ①検索ん / ②なんでも解析さん と session_state を汚染し合わない。
 
-5モード:
+6モード:
   - 要約 (summary)    : 議事録形式に構造化
   - 生成 (generate)   : テンプレ付き文書生成
   - 校正 (proofread)  : 修正版本文 + 修正ポイント
   - 変換 (transform)  : 形式変換（箇条書き↔文章、敬体↔常体 等）
   - 抽出 (extract)    : 固有情報抽出（ToDo/日付/担当/金額/論点）
+    - ブラッシュアップ  : 複数資料 + 追加指示で新版文書を生成
 
 ポータル統合:
   app.py から render_document_page() を呼び出す。
@@ -73,6 +74,8 @@ _DEFAULTS: Dict[str, Any] = {
     "gen_req":       "",
     "file_text":     "",       # アップロードファイルから抽出したテキスト
     "file_name":     "",       # アップロードファイル名
+    "file_texts":    [],       # 複数ファイル抽出テキスト
+    "file_names":    [],       # 複数ファイル名
     "uploader_key":  0,        # file_uploader リセット用カウンタ
     "warnings":      [],       # 生成時の注意/不足
     "stats":         {},       # 文字数・実行時刻など
@@ -92,6 +95,8 @@ _DEFAULTS: Dict[str, Any] = {
     "prompt_input": "",        # テンプレプロンプト挿入先
     "prompt_clear_pending": False,  # 次回再描画時に prompt_input をクリア
     "show_hint": False,        # インラインヒント表示フラグ
+    "walltalk_messages": [],   # ブラッシュアップ用の壁打ち履歴
+    "walltalk_clear_pending": False,  # 次回再描画時に walltalk 入力をクリア
 }
 
 
@@ -138,6 +143,7 @@ _WORKING_MASCOT_BY_MODE = {
     "校正": "searching",
     "変換": "found",
     "抽出": "searching",
+    "ブラッシュアップ": "browsing",
 }
 
 
@@ -265,9 +271,9 @@ def call_llm(system_prompt: str, user_prompt: str) -> str:
 # --------------------------------------------------
 # モード定義
 # --------------------------------------------------
-_MODE_LABELS = ["要約", "生成", "校正", "変換", "抽出"]
+_MODE_LABELS = ["要約", "生成", "校正", "変換", "抽出", "ブラッシュアップ"]
 _MODE_ICONS = {
-    "要約": "📋", "生成": "✏️", "校正": "🔍", "変換": "🔄", "抽出": "📌",
+    "要約": "📋", "生成": "✏️", "校正": "🔍", "変換": "🔄", "抽出": "📌", "ブラッシュアップ": "🧩",
 }
 _MODE_DESCRIPTIONS = {
     "要約": "会話ログや議事録を、構造化された議事録形式に要約します。",
@@ -275,6 +281,7 @@ _MODE_DESCRIPTIONS = {
     "校正": "文章の誤字脱字・文法・読みやすさ・トーンを修正します。",
     "変換": "箇条書き⇔文章変換、敬体⇔常体変換など、形式を変換します。",
     "抽出": "テキストからToDo・日付・担当者・金額・論点などを抽出します。",
+    "ブラッシュアップ": "複数文書と追加指示を統合し、新しい1本の文書として再構成します。",
 }
 
 _TEMPLATE_LABELS = ["議事録", "メール", "提案書", "報告書", "手順書"]
@@ -357,12 +364,24 @@ _DOC_SHORTCUTS = [
             "ToDo・日付・担当者・金額など、指定した項目を自動で抜き出します。",
         ],
     },
+    {
+        "label": "🧩 ブラッシュアップする",
+        "mode": "ブラッシュアップ",
+        "caption": "複数文書と追加指示を統合し、新しい1本の文書として作り直します",
+        "template": "以下の複数資料と追加指示を統合し、矛盾点を整理したうえで新版文書を作成してください",
+        "help": [
+            "壁打ちで要件を固めたあと、最後に指示文を編集して実行できます。",
+            "複数資料の差分や不足点は『要確認』として明記します。",
+        ],
+    },
 ]
 
 
 def _detect_mode_from_prompt(prompt: str) -> str:
     """テンプレプロンプトの内容からモードを自動判定する。"""
     prompt_lower = prompt.lower()
+    if "ブラッシュアップ" in prompt or "改稿" in prompt or "統合" in prompt:
+        return "ブラッシュアップ"
     if "要約" in prompt or "まとめ" in prompt:
         return "要約"
     if "作成" in prompt or "文案" in prompt or "案内文" in prompt or "メール" in prompt:
@@ -523,6 +542,38 @@ _EXTRACT_USER = """\
 入力テキスト:
 {text}"""
 
+# --- ブラッシュアップ ---
+_BRUSHUP_SYSTEM = (
+    _SYSTEM_BASE +
+    "\nあなたは文書改稿の専門家です。\n"
+    "複数資料と追加指示を統合し、1本の新版文書を作成してください。\n"
+    "資料間に不一致がある場合は、断定せず『要確認』として分離して提示してください。\n"
+)
+
+_BRUSHUP_USER = """\
+以下の情報を使って、文書をブラッシュアップしてください。
+
+実行指示:
+{instruction}
+
+壁打ちメモ（要約）:
+{walltalk_summary}
+
+統合対象テキスト:
+{text}
+
+必ず以下の3ブロックで出力してください:
+
+■ 新版文書
+（最終版として使える本文）
+
+■ 反映した追加情報
+（どの情報をどう取り込んだかを箇条書き）
+
+■ 要確認（矛盾・不足）
+（資料間で不一致または不足がある点）
+"""
+
 
 # --------------------------------------------------
 # §9  入力バリデーション
@@ -594,6 +645,15 @@ def _postprocess_output(text: str, mode: str) -> tuple:
         if not _has_heading(text, ["修正ポイント", "修正点"]):
             post_warnings.append("「修正ポイント」ブロックが出力に含まれていません。")
 
+    # ブラッシュアップ: 3ブロックの存在チェック
+    if mode == "ブラッシュアップ":
+        if not _has_heading(text, ["新版文書"]):
+            post_warnings.append("「新版文書」ブロックが出力に含まれていません。")
+        if not _has_heading(text, ["反映した追加情報"]):
+            post_warnings.append("「反映した追加情報」ブロックが出力に含まれていません。")
+        if not _has_heading(text, ["要確認"]):
+            post_warnings.append("「要確認（矛盾・不足）」ブロックが出力に含まれていません。")
+
     return text, post_warnings
 
 
@@ -649,6 +709,138 @@ def _run_extract(text: str, target: str, custom: str) -> str:
         text=text,
     )
     return call_llm(_EXTRACT_SYSTEM, user_prompt)
+
+
+def _walltalk_summary(messages: List[Dict[str, str]], limit: int = 8) -> str:
+    """壁打ち履歴を短い要約テキストへ変換する。"""
+    if not messages:
+        return "（壁打ちメモなし）"
+    recent = messages[-limit:]
+    lines = []
+    for m in recent:
+        role = "ユーザー" if m.get("role") == "user" else "AI"
+        content = str(m.get("content", "")).strip()
+        if content:
+            lines.append(f"- {role}: {content}")
+    return "\n".join(lines) if lines else "（壁打ちメモなし）"
+
+
+def _pick_relevant_snippet(source_text: str, query: str, max_chars: int = 2200) -> str:
+    """クエリに関連しそうな行を優先して短い抜粋を作る。"""
+    text = (source_text or "").strip()
+    if not text:
+        return ""
+
+    # 単純なキーワード分割（短語は除外）
+    sep_chars = [" ", "\n", "\t", "、", "。", "・", ",", "/", "?", "？"]
+    q = query or ""
+    for s in sep_chars:
+        q = q.replace(s, " ")
+    keywords = [w.strip() for w in q.split(" ") if len(w.strip()) >= 2]
+
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        return text[:max_chars]
+
+    scored: List[tuple[int, str]] = []
+    for ln in lines:
+        score = 0
+        for kw in keywords:
+            if kw in ln:
+                score += 1
+        if score > 0:
+            scored.append((score, ln))
+
+    if not scored:
+        return text[:max_chars]
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    picked = []
+    total = 0
+    for _, ln in scored:
+        if ln in picked:
+            continue
+        if total + len(ln) + 1 > max_chars:
+            break
+        picked.append(ln)
+        total += len(ln) + 1
+
+    snippet = "\n".join(picked)
+    return snippet[:max_chars]
+
+
+def _run_walltalk_reply(
+    user_message: str,
+    file_names: List[str],
+    history: List[Dict[str, str]] | None = None,
+    source_text: str = "",
+) -> str:
+    """ブラッシュアップ前の壁打ち用に短い応答を返す。"""
+    if history is None:
+        history = []
+
+    cleaned = " ".join((user_message or "").strip().split())
+    if not cleaned:
+        cleaned = "資料の要点を整理して新版文書を作成"
+
+    files = ", ".join(file_names) if file_names else "（資料未指定）"
+    user_turns = len([m for m in history if m.get("role") == "user"]) + 1
+
+    # 初手かつ資料なしの場合のみ、1回だけ確認質問する
+    if user_turns <= 1 and not file_names:
+        return (
+            "了解です。先に統合対象の資料を1件以上アップロードすると精度が上がります。\n"
+            "このまま進めるなら、対象資料名だけ指定してください。\n"
+            "『対象資料: 「資料名を入力」 / 目的: 「作りたい文書」 / 必須情報: 「追記したい要点」』"
+        )
+
+    snippet = _pick_relevant_snippet(source_text, cleaned)
+    history_text = _walltalk_summary(history, limit=4)
+    system_prompt = (
+        "あなたは文書ブラッシュアップ前の壁打ちアシスタント。\n"
+        "不自然な定型文は使わず、会話として自然に返答すること。\n"
+        "まず質問への短い回答を返し、その後にStep3へ進むための具体的指示文を1本だけ提示する。\n"
+        "回答は最大4行。\n"
+        "- 1-2行目: ユーザー質問への回答（資料に基づく。根拠が薄い場合はその旨を明記）\n"
+        "- 3行目: 次に編集すべき観点を1つ\n"
+        "- 4行目: Step3貼り付け用の指示文を『』で提示\n"
+    )
+    user_prompt = (
+        f"対象資料: {files}\n"
+        f"ユーザー発話: {cleaned}\n"
+        f"直近の会話:\n{history_text}\n\n"
+        f"資料抜粋:\n{snippet if snippet else '（抜粋なし）'}\n"
+    )
+    return call_llm(system_prompt, user_prompt)
+
+
+def _build_brushup_prompt_example(file_names: List[str], walltalk_messages: List[Dict[str, str]]) -> str:
+    """『反映』ボタン押下時に、編集可能な例文を入力欄へ挿入する。"""
+    files = ", ".join(file_names) if file_names else "（添付ファイル名をここに記入）"
+    memo = _walltalk_summary(walltalk_messages, limit=6)
+    return (
+        "次の資料を統合して、新版文書を作成してください。\n"
+        f"対象資料: {files}\n"
+        "[編集] 目的: 「ここを編集: 何のための新版か」\n"
+        "[編集] 必須で追加したい情報: 「ここを編集: 追記したい事実・観点」\n"
+        "[編集] 優先したい観点: 「ここを編集: 正確性/分かりやすさ/簡潔さ など」\n"
+        "出力形式: 新版文書 / 反映した追加情報 / 要確認（矛盾・不足）\n"
+        "\n"
+        "壁打ちメモ（参考）:\n"
+        f"{memo}"
+    )
+
+
+def _run_brushup(text: str, instruction: str, walltalk_messages: List[Dict[str, str]]) -> str:
+    """複数資料 + 追加指示 + 壁打ちメモを統合して新版文書を生成する。"""
+    inst = instruction.strip() if instruction.strip() else "（追加指示なし）"
+    walltalk = _walltalk_summary(walltalk_messages)
+    user_prompt = _BRUSHUP_USER.format(
+        instruction=inst,
+        walltalk_summary=walltalk,
+        text=text,
+    )
+    return call_llm(_BRUSHUP_SYSTEM, user_prompt)
 
 
 # --------------------------------------------------
@@ -728,38 +920,61 @@ def render_document_page():
 
     with info_col:
         st.markdown("### 📄 文書作成ちゃん")
-        st.info("議事録の要約・ビジネス文書の生成・校正・変換・抽出など、文書作成を支援します。")
+        st.info("議事録の要約・文書生成・校正・変換・抽出・ブラッシュアップを支援します。")
 
     st.divider()
 
     # ========== 入力エリア ==========
     _black_note("💡 ファイルをアップロードしてから、下のボタンを押してください。")
+    if _get("mode") == "ブラッシュアップ":
+        st.info(
+            "🧩 ブラッシュアップモード\n\n"
+            "1. 複数資料を投入\n"
+            "2. 壁打ちで要件を整理\n"
+            "3. 例文を編集して実行"
+        )
 
     # --- ファイルアップロード ---
-    uploaded = st.file_uploader(
+    uploaded_files = st.file_uploader(
         "📎 ファイルを添付（txt / md / csv / pdf / docx / xlsx）",
         type=_UPLOAD_TYPES,
         key=_k(f"upload_{_get('uploader_key')}"),
+        accept_multiple_files=True,
     )
 
-    if uploaded is not None:
-        # 新しいファイルが選択されたら抽出
-        if uploaded.name != _get("file_name"):
-            try:
-                extracted = _extract_text_from_file(uploaded)
-                _set("file_text", extracted)
-                _set("file_name", uploaded.name)
-            except Exception as e:
-                st.error(f"ファイル読み込みエラー: {e}")
-                _set("file_text", "")
-                _set("file_name", "")
+    if uploaded_files:
+        current_names = [f.name for f in uploaded_files]
+        prev_names = _get("file_names") or []
+        # 選択ファイルが変わったときのみ再抽出する
+        if current_names != prev_names:
+            extracted_texts: List[str] = []
+            ok_names: List[str] = []
+            for f in uploaded_files:
+                try:
+                    t = _extract_text_from_file(f)
+                    if t.strip():
+                        extracted_texts.append(t)
+                        ok_names.append(f.name)
+                except Exception as e:
+                    st.error(f"ファイル読み込みエラー ({f.name}): {e}")
+
+            combined_parts = []
+            for name, text in zip(ok_names, extracted_texts):
+                combined_parts.append(f"【資料: {name}】\n{text}")
+
+            _set("file_texts", extracted_texts)
+            _set("file_names", ok_names)
+            _set("file_name", " / ".join(ok_names))
+            _set("file_text", "\n\n".join(combined_parts))
 
         file_text = _get("file_text")
+        file_names = _get("file_names") or []
         if file_text:
             char_count = len(file_text)
             st.success(
-                f"📄 **{_get('file_name')}** を読み込みました（{char_count:,} 文字）"
+                f"📄 **{len(file_names)}件** を読み込みました（合計 {char_count:,} 文字）"
             )
+            st.caption("読み込みファイル: " + ", ".join(file_names))
             with st.expander("📋 抽出テキストをプレビュー", expanded=False):
                 preview = file_text[:3000]
                 if len(file_text) > 3000:
@@ -767,9 +982,11 @@ def render_document_page():
                 st.text(preview)
     else:
         # ファイルが除去された場合にクリア
-        if _get("file_name"):
+        if _get("file_name") or (_get("file_names") or []):
             _set("file_text", "")
             _set("file_name", "")
+            _set("file_texts", [])
+            _set("file_names", [])
 
     # ========== ショートカットボタン (SPEC_UX_UNIFIED §3) ==========
     # ファイルテキスト有無でボタンの有効/無効を切り替え
@@ -838,9 +1055,9 @@ def render_document_page():
         )
         _black_note(sc["caption"])
 
-    # 下段1つ（抽出）
+    # 下段2つ（抽出 / ブラッシュアップ）
+    sc_col5, sc_col6 = st.columns(2)
     sc = _DOC_SHORTCUTS[4]
-    sc_col5, _ = st.columns([1, 1])
     with sc_col5:
         st.button(
             sc["label"],
@@ -852,10 +1069,118 @@ def render_document_page():
             disabled=not _has_text,
         )
         _black_note(sc["caption"])
+    sc = _DOC_SHORTCUTS[5]
+    with sc_col6:
+        st.button(
+            sc["label"],
+            key=_k("sc_5"),
+            help="\n".join(sc["help"]),
+            on_click=_set_doc_template,
+            args=(sc["template"], sc["mode"]),
+            use_container_width=True,
+            disabled=not _has_text,
+        )
+        _black_note(sc["caption"])
+
+    # --- ブラッシュアップ用の短い壁打ちチャット（専用スペース） ---
+    mode = _get("mode")
+    if mode == "ブラッシュアップ":
+        st.markdown("#### 🧩 ブラッシュアップ専用スペース")
+        st.caption("複数資料の統合に必要な要件を、短い対話で整理してから最終指示を編集します。")
+        st.markdown(
+            """
+            <style>
+            .walltalk-msg { margin: 0.15rem 0; padding: 0.35rem 0.5rem; border-radius: 0.4rem; line-height: 1.35; }
+            .walltalk-user { background: #f5f8ff; border-left: 3px solid #5b8def; }
+            .walltalk-ai { background: #f7f7f7; border-left: 3px solid #8d8d8d; }
+            .walltalk-role { font-weight: 600; margin-right: 0.35rem; }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        st.markdown("##### Step 1. 追加資料の確認")
+        if (_get("file_names") or []):
+            st.success(f"投入済み資料: {len(_get('file_names'))}件")
+            st.caption(" / ".join(_get("file_names")))
+        else:
+            st.warning("資料が未投入です。上の添付欄で2〜3件以上の資料を投入してください。")
+
+        st.markdown("##### Step 2. 壁打ち（短い対話）")
+        st.caption("画面内で入力・送信できます（下部固定のチャット欄は使いません）。")
+
+        messages = _get("walltalk_messages") or []
+        with st.container():
+            if messages:
+                for m in messages[-12:]:
+                    role = "あなた" if m.get("role") == "user" else "AI"
+                    cls = "walltalk-user" if m.get("role") == "user" else "walltalk-ai"
+                    body = str(m.get("content", "")).replace("\n", "<br>")
+                    st.markdown(
+                        f'<div class="walltalk-msg {cls}"><span class="walltalk-role">{role}:</span>{body}</div>',
+                        unsafe_allow_html=True,
+                    )
+            else:
+                st.caption("まだ壁打ち履歴はありません。1行で要件を投げるとAIが整理を返します。")
+
+        # widget 描画前にクリア要求を反映（Streamlit の同一実行更新エラー回避）
+        if _get("walltalk_clear_pending"):
+            _set("walltalk_inline_input", "")
+            _set("walltalk_clear_pending", False)
+
+        walltalk_input = st.text_area(
+            "壁打ち入力",
+            key=_k("walltalk_inline_input"),
+            height=70,
+            placeholder="例: 受け手は新入社員。専門用語は減らし、実施期限と担当を明記したい",
+        )
+        walltalk_cols = st.columns([1, 1, 3])
+        with walltalk_cols[0]:
+            ask_walltalk = st.button("💬 送信", key=_k("walltalk_send"), use_container_width=True)
+        with walltalk_cols[1]:
+            clear_walltalk = st.button("🧹 履歴クリア", key=_k("walltalk_clear"), use_container_width=True)
+
+        if clear_walltalk:
+            _set("walltalk_messages", [])
+            _set("walltalk_clear_pending", True)
+            st.rerun()
+
+        if ask_walltalk and walltalk_input and walltalk_input.strip():
+            user_msg = walltalk_input.strip()
+            messages.append({"role": "user", "content": user_msg})
+            try:
+                reply = _run_walltalk_reply(
+                    user_msg,
+                    _get("file_names") or [],
+                    history=messages,
+                    source_text=_get("file_text") or "",
+                )
+            except Exception as e:
+                reply = f"壁打ち応答の生成でエラーが発生しました: {e}"
+            messages.append({"role": "assistant", "content": reply})
+            _set("walltalk_messages", messages)
+            _set("walltalk_clear_pending", True)
+            st.rerun()
+
+        st.markdown("##### Step 3. 最終指示の下書きを作る")
+        if st.button(
+            "この内容をブラッシュアップ指示に反映（例文を入力）",
+            key=_k("reflect_brushup_prompt"),
+            use_container_width=True,
+            disabled=not bool(messages),
+            help="実行はしません。編集可能な例文を『AIへの指示』欄に挿入します。",
+        ):
+            example = _build_brushup_prompt_example(_get("file_names") or [], messages)
+            _set("prompt_input", example)
+            _set("show_hint", True)
+            st.rerun()
 
     # --- インラインヒント ---
     if _get("show_hint"):
-        st.info('💡「  」内を聞きたいことに書き換えて送信 ― そのままでもOK')
+        if _get("mode") == "ブラッシュアップ":
+            st.info('💡 [編集] 行の「ここを編集: ...」だけ書き換えて送信してください（他はそのままでOK）')
+        else:
+            st.info('💡「  」内を聞きたいことに書き換えて送信 ― そのままでもOK')
 
     # --- テンプレプロンプト表示 + 編集 + 送信 ---
     # 同一実行で widget キーを更新すると例外になるため、
@@ -869,8 +1194,12 @@ def render_document_page():
     with st.form(key=_k("exec_form"), clear_on_submit=False):
         prompt_text = st.text_area(
             "AIへの指示（編集可能）",
-            height=80,
-            placeholder="ボタンを押すと自動で指示文が入ります。そのまま送信でも、書き換えてからでもOK",
+            height=220 if mode == "ブラッシュアップ" else 80,
+            placeholder=(
+                "例文を挿入後、目的・必須情報・文体を編集してから実行してください"
+                if mode == "ブラッシュアップ"
+                else "ボタンを押すと自動で指示文が入ります。そのまま送信でも、書き換えてからでもOK"
+            ),
             key=_k("prompt_input"),
         )
         form_cols = st.columns([1, 1, 3])
@@ -885,7 +1214,11 @@ def render_document_page():
 
     # テンプレプロンプトからモードを自動判定（ユーザーが編集した場合も対応）
     if run_clicked and prompt_text and prompt_text.strip():
-        mode = _detect_mode_from_prompt(prompt_text)
+        current_mode = _get("mode")
+        if current_mode == "ブラッシュアップ":
+            mode = "ブラッシュアップ"
+        else:
+            mode = _detect_mode_from_prompt(prompt_text)
         _set("mode", mode)
 
     # モード固有のデフォルト値（プロンプトから自動判定するため UI オプションは削除）
@@ -924,6 +1257,7 @@ def render_document_page():
             "校正": "校正",
             "変換": "変換",
             "抽出": "抽出",
+            "ブラッシュアップ": "ブラッシュアップ",
         }
         label = start_labels.get(selected_mode, selected_mode)
         msg = f"{label}を開始しました"
@@ -976,6 +1310,7 @@ def render_document_page():
                 "校正": "校正中…",
                 "変換": f"「{transform_type}」に変換中…",
                 "抽出": f"「{extract_target}」を抽出中…",
+                "ブラッシュアップ": "複数資料を統合して新版文書を作成中…",
             }
             spinner_msg = _spinner_labels.get(mode, "処理中…")
             working_state = _WORKING_MASCOT_BY_MODE.get(mode, "searching")
@@ -995,6 +1330,12 @@ def render_document_page():
                         result = _run_transform(combined_text, transform_type, transform_extra)
                     elif mode == "抽出":
                         result = _run_extract(combined_text, extract_target, extract_custom)
+                    elif mode == "ブラッシュアップ":
+                        result = _run_brushup(
+                            combined_text,
+                            instruction=prompt_text or "",
+                            walltalk_messages=_get("walltalk_messages") or [],
+                        )
                     else:
                         result = ""
 
@@ -1086,10 +1427,12 @@ def _run_document_tests() -> None:
         "mode": "要約", "input": "", "output": "",
         "template": "議事録", "gen_req": "",
         "file_text": "", "file_name": "", "uploader_key": 0,
+        "file_texts": [], "file_names": [],
         "warnings": [], "stats": {},
         "proof_focus": "誤字脱字", "proof_tone": "です・ます",
         "transform_type": "箇条書き→文章", "transform_extra": "",
         "extract_target": "ToDo", "extract_custom": "",
+        "walltalk_messages": [],
     }
     for name, expected in test_defaults.items():
         actual = _DEFAULTS.get(name)
@@ -1103,8 +1446,8 @@ def _run_document_tests() -> None:
            f"_k('mode')={_k('mode')}")
 
     # ---- テスト D-03: モード定義 ----
-    expected_modes = ["要約", "生成", "校正", "変換", "抽出"]
-    _check("D-03: 5モードが定義されている",
+    expected_modes = ["要約", "生成", "校正", "変換", "抽出", "ブラッシュアップ"]
+    _check("D-03: 6モードが定義されている",
            _MODE_LABELS == expected_modes,
            f"modes={_MODE_LABELS}")
 
@@ -1205,6 +1548,10 @@ def _run_document_tests() -> None:
            "該当なし" in _EXTRACT_USER,
            "")
 
+    _check("D-13d: BRUSHUP_USER に3ブロック指定",
+           all(h in _BRUSHUP_USER for h in ["■ 新版文書", "■ 反映した追加情報", "■ 要確認"]),
+           "")
+
     # ---- テスト D-14: モードアイコン・説明 ----
     for m in _MODE_LABELS:
         _check(f"D-14a-{m}: アイコン定義",
@@ -1242,6 +1589,7 @@ def _run_document_tests() -> None:
         ("PROOFREAD", _PROOFREAD_SYSTEM),
         ("TRANSFORM", _TRANSFORM_SYSTEM),
         ("EXTRACT", _EXTRACT_SYSTEM),
+        ("BRUSHUP", _BRUSHUP_SYSTEM),
     ]:
         _check(f"D-18-{prompt_name}: 推測禁止ルール含む",
                "推測しない" in prompt_text or "推測しない" in _SYSTEM_BASE,

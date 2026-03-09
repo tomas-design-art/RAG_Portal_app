@@ -181,6 +181,7 @@ def direct_ask(
             retriever=retriever,
             chat_history=lc_history,
             mode=mode,
+            search_mode=search_mode,
         )
 
         # キャッシュ保存
@@ -196,6 +197,7 @@ def direct_ask(
         is_deep = mode in ("deep_search", "deep_inquiry")
         debug_info = {
             "mode":           mode,
+            "search_mode":    search_mode,
             "fetch_k":        SEARCH_FETCH_K_DEEP if is_deep else SEARCH_FETCH_K_NORMAL,
             "k":              SEARCH_K_DEEP       if is_deep else SEARCH_K_NORMAL,
             "retrieved_docs": result.get("retrieved_count", 0),

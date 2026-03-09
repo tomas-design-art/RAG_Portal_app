@@ -15,9 +15,58 @@ from rag_core.config import (
     RETRIEVER_K, BM25_K,
     SEARCH_K_NORMAL, SEARCH_FETCH_K_NORMAL,
     SEARCH_K_DEEP, SEARCH_FETCH_K_DEEP,
+    SEARCH_MODE_ALL,
+    SEARCH_MODE_REGULATION,
+    SEARCH_MODE_MINUTES,
+    SEARCH_MODE_MANUAL,
 )
 
 logger = logging.getLogger("rag_core.retriever")
+
+
+def _source_match_score(source: str, search_mode: str) -> int:
+    """source パスに対するカテゴリ一致スコアを返す（完全一致必須にしない）。"""
+    s = (source or "").replace("\\", "/").lower()
+
+    if search_mode == SEARCH_MODE_REGULATION:
+        keywords = ["規程", "規定", "rule", "policy", "就業", "社内ルール"]
+    elif search_mode == SEARCH_MODE_MINUTES:
+        keywords = ["議事録", "mtg", "meeting", "minutes", "会議"]
+    elif search_mode == SEARCH_MODE_MANUAL:
+        keywords = ["マニュアル", "manual", "手順", "操作", "手引き"]
+    else:
+        return 0
+
+    return 1 if any(k in s for k in keywords) else 0
+
+
+def rerank_docs_by_search_mode(docs: List[Document], search_mode: str) -> List[Document]:
+    """
+    search_mode に応じて文書順をソフト優先で並べ替える。
+
+    重要:
+    - ハードフィルタは行わない（一致文書が少なくても空振りしない）
+    - 一致文書が 0 件なら元順位をそのまま返す
+    """
+    if not docs or search_mode == SEARCH_MODE_ALL:
+        return docs
+
+    scored = []
+    hit_count = 0
+    for idx, doc in enumerate(docs):
+        src = str(doc.metadata.get("source", ""))
+        score = _source_match_score(src, search_mode)
+        if score > 0:
+            hit_count += 1
+        scored.append((score, idx, doc))
+
+    # 一致がない場合はフォールバック（順序不変）
+    if hit_count == 0:
+        return docs
+
+    # 一致優先 + 元順位維持（安定ソート）
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return [doc for _, _, doc in scored]
 
 
 def create_vector_retriever(db: Chroma, k: int | None = None):

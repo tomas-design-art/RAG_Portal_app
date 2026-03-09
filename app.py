@@ -44,12 +44,18 @@ from rag_direct import (
     direct_manifest_status,
     direct_health,
 )
+from rag_core.config import (
+    SEARCH_MODE_ALL,
+    SEARCH_MODE_REGULATION,
+    SEARCH_MODE_MINUTES,
+    SEARCH_MODE_MANUAL,
+)
 
 # --------------------------------------------------
 # 設定
 # --------------------------------------------------
 API_BASE = os.getenv("RAG_API_BASE", "http://127.0.0.1:8000")
-APP_NAME = "社内情報特化型生成AI検索アプリ"
+APP_NAME = "社内情報特化型AIアプリ"
 SS = "rag_"  # session_state 接頭辞（SPEC §10.6）
 
 MASCOTS_DIR = Path(__file__).parent / "assets" / "mascots"
@@ -72,7 +78,7 @@ PILLAR_SEARCH   = "🔍 検索"
 PILLAR_ANALYSIS = "🤖 解析"
 PILLAR_DOCUMENT = "📝 文書作成"
 PILLAR_ADMIN    = "⚙️ DB管理"
-PILLARS = [PILLAR_SEARCH, PILLAR_ANALYSIS, PILLAR_DOCUMENT, PILLAR_ADMIN]
+PILLARS = [PILLAR_SEARCH, PILLAR_DOCUMENT, PILLAR_ANALYSIS, PILLAR_ADMIN]
 
 # 各ピラーのサブメニュー
 SUBTASKS = {
@@ -88,8 +94,9 @@ SUBTASKS = {
 _SEARCH_SHORTCUTS = [
     {
         "label": "📖 規程を調べる",
-        "caption": "調べたいことを入力 → 例：出張旅費の上限、有給の申請方法",
-        "template": "「出張旅費の上限」について、該当する規程の条文と根拠を教えてください",
+        "caption": "調べたいことを入力 → 例：出張旅費、有給申請",
+        "template": "私の会社の「休暇」制度について、該当する規程の条文と根拠を教えてください",
+        "search_mode": SEARCH_MODE_REGULATION,
         "help": [
             "具体的なキーワードを入れるほど正確になります。",
             "「出張旅費 上限 2024年度」のように、年度や条件を足すのもおすすめです。",
@@ -98,7 +105,8 @@ _SEARCH_SHORTCUTS = [
     {
         "label": "📋 議事録を探す",
         "caption": "話題やキーワードで過去の会議を検索 → 例：予算見直し、人事異動",
-        "template": "「予算見直し」について、関連する議事録の内容と決定事項を教えてください",
+        "template": "私の会社の「社員教育制度」について、関連する議事録の内容と決定事項を教えてください",
+        "search_mode": SEARCH_MODE_MINUTES,
         "help": [
             "会議名が分からなくてもOK。",
             "「予算見直しについて話した会議」のように、話題で検索できます。",
@@ -108,6 +116,7 @@ _SEARCH_SHORTCUTS = [
         "label": "📚 マニュアルを確認",
         "caption": "知りたい手順や操作を入力 → 例：経費精算の出し方、システムのログイン方法",
         "template": "「経費精算の出し方」について、マニュアルの該当箇所を教えてください",
+        "search_mode": SEARCH_MODE_MANUAL,
         "help": [
             "操作手順や業務フローを調べたいときに。",
             "「経費精算」「出張申請」などの動作を入力してください。",
@@ -115,8 +124,9 @@ _SEARCH_SHORTCUTS = [
     },
     {
         "label": "🔍 なんでも検索",
-        "caption": "規程・議事録・マニュアルすべてから横断検索 → 例：テレワーク、BCP対策",
+        "caption": "調べたいことを入力 → 規程・議事録・マニュアルすべてから横断検索 → 例：テレワーク、コンプライアンス",
         "template": "「テレワーク」について、関連する情報を教えてください",
+        "search_mode": SEARCH_MODE_ALL,
         "help": [
             "どのカテゴリか分からないときはこちら。",
             "すべての文書から横断的に探します。",
@@ -256,6 +266,7 @@ def _init_session_state():
         f"{SS}use_selectbox": False,
         f"{SS}dev_mode":      False,  # 開発者デバッグ表示（ウィジェットと分離して永続管理）
         f"{SS}debug_info":    {},    # 最近の検索のデバッグ情報
+        f"{SS}search_mode":   SEARCH_MODE_ALL,
         f"{SS}prompt_input_normal": "",  # 通常検索タブのテンプレプロンプト挿入先
         f"{SS}prompt_input_deep":   "",  # 深掘り検索タブのテンプレプロンプト挿入先
         f"{SS}prompt_clear_target": None,  # 次回再描画時にクリアする入力キー
@@ -404,9 +415,10 @@ def _render_source_evidence(
 #   方針：自由記述（chat_input）が主体。オプションは expander に隠す。
 # --------------------------------------------------
 
-def _set_search_template(template: str, prompt_key: str):
+def _set_search_template(template: str, prompt_key: str, search_mode: str = SEARCH_MODE_ALL):
     """ショートカットボタン押下時のコールバック。"""
     st.session_state[prompt_key] = template
+    st.session_state[f"{SS}search_mode"] = search_mode
     st.session_state[f"{SS}show_hint"] = True
 
 
@@ -451,7 +463,7 @@ def _view_search(subtask: str = ""):
             key=f"{SS}sc_0{_tab_suffix}",
             help="\n".join(sc["help"]),
             on_click=_set_search_template,
-            args=(sc["template"], _prompt_key),
+            args=(sc["template"], _prompt_key, sc["search_mode"]),
             use_container_width=True,
         )
         _dark_note(sc["caption"])
@@ -462,7 +474,7 @@ def _view_search(subtask: str = ""):
             key=f"{SS}sc_1{_tab_suffix}",
             help="\n".join(sc["help"]),
             on_click=_set_search_template,
-            args=(sc["template"], _prompt_key),
+            args=(sc["template"], _prompt_key, sc["search_mode"]),
             use_container_width=True,
         )
         _dark_note(sc["caption"])
@@ -475,7 +487,7 @@ def _view_search(subtask: str = ""):
             key=f"{SS}sc_2{_tab_suffix}",
             help="\n".join(sc["help"]),
             on_click=_set_search_template,
-            args=(sc["template"], _prompt_key),
+            args=(sc["template"], _prompt_key, sc["search_mode"]),
             use_container_width=True,
         )
         _dark_note(sc["caption"])
@@ -486,7 +498,7 @@ def _view_search(subtask: str = ""):
             key=f"{SS}sc_3{_tab_suffix}",
             help="\n".join(sc["help"]),
             on_click=_set_search_template,
-            args=(sc["template"], _prompt_key),
+            args=(sc["template"], _prompt_key, sc["search_mode"]),
             use_container_width=True,
         )
         _dark_note(sc["caption"])
@@ -830,6 +842,7 @@ def _render_chat(
                     question=question_to_send,
                     mode=mode,
                     chat_history=api_history,
+                    search_mode=st.session_state.get(f"{SS}search_mode", SEARCH_MODE_ALL),
                 )
 
             progress_placeholder.empty()
