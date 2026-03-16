@@ -1,0 +1,1500 @@
+﻿python : 2026-02-24 18:52:10.268 WARNING streamlit.runtime.scriptrunner_utils.s
+cript_run_context: Thread 'MainThread': missing ScriptRunContext! This warning 
+can be ignored when running in bare mode.
+発生場所 行:1 文字:1
++ python -c "from analysis import _run_axis_detection_tests; _run_axis_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-02-24 18:5...g in bare mode. 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.state.session_state_proxy: Se
+ssion state does not function when running a script without `streamlit run`
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.269 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.271 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.271 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.271 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.271 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.271 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.272 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.277 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.277 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.277 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.277 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.277 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.277 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.282 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.282 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.282 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.282 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.282 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.282 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.284 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.289 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.289 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.289 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.289 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.289 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.289 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.297 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.297 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.297 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.297 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.297 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.297 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.298 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.299 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.300 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.301 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.302 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.304 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.306 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.311 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.312 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.312 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.312 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.312 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.312 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.312 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+2026-02-24 18:52:10.314 WARNING streamlit.runtime.scriptrunner_utils.script_run
+_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ig
+nored when running in bare mode.
+USER_AGENT environment variable not set, consider setting it to identify your r
+equests.
+
+=== _run_axis_detection_tests 邨先棡 ===
+笨・PASS  驛ｽ驕灘ｺ懃恁蛻励≠繧・竊・region=True
+笨・PASS  驛ｽ驕灘ｺ懃恁蛻励≠繧・竊・蝨ｰ蝓滉ｸ崎ｶｳ縺ｪ縺・ (miss='- 諤ｧ蛻･・・ex/諤ｧ蛻･蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢蛻･・・ge/蟷ｴ鮨｢髫守ｴ壼・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 驛ｨ菴榊挨・磯Κ菴・逍ｾ謔｣繧ｳ繝ｼ繝牙・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 邇・ｼ・ate/邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 莠ｺ蜿｣・・opulation/莠ｺ蜿｣蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・sr/蟷ｴ鮨｢隱ｿ謨ｴ邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ・)
+笨・PASS  pref蛻励≠繧・竊・region=True
+笨・PASS  pref蛻励≠繧・竊・蝨ｰ蝓滉ｸ崎ｶｳ縺ｪ縺・ (miss='- 蟷ｴ谺｡蛻･・亥ｹｴ/蟷ｴ蠎ｦ蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 諤ｧ蛻･・・ex/諤ｧ蛻･蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢蛻･・・ge/蟷ｴ鮨｢髫守ｴ壼・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 驛ｨ菴榊挨・磯Κ菴・逍ｾ謔｣繧ｳ繝ｼ繝牙・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 莉ｶ謨ｰ/謔｣閠・焚・・ount/莉ｶ謨ｰ蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 邇・ｼ・ate/邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 莠ｺ蜿｣・・opulation/莠ｺ蜿｣蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・sr/蟷ｴ鮨｢隱ｿ謨ｴ邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ・)
+笨・PASS  sex蛻励≠繧・竊・sex=True
+笨・PASS  sex蛻励≠繧・竊・諤ｧ蛻･荳崎ｶｳ縺ｪ縺・ (miss='- 蝨ｰ蝓溷挨・亥慍蝓・驛ｽ驕灘ｺ懃恁蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ谺｡蛻･・亥ｹｴ/蟷ｴ蠎ｦ蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢蛻･・・ge/蟷ｴ鮨｢髫守ｴ壼・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 驛ｨ菴榊挨・磯Κ菴・逍ｾ謔｣繧ｳ繝ｼ繝牙・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 邇・ｼ・ate/邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 莠ｺ蜿｣・・opulation/莠ｺ蜿｣蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・sr/蟷ｴ鮨｢隱ｿ謨ｴ邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ・)
+笨・PASS  age蛻励↑縺・竊・age=False
+笨・PASS  age蛻励↑縺・竊・蟷ｴ鮨｢蛻･荳崎ｶｳ縺悟・繧・ (miss='- 蟷ｴ谺｡蛻･・亥ｹｴ/蟷ｴ蠎ｦ蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢蛻･・・ge/蟷ｴ鮨｢髫守ｴ壼・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 驛ｨ菴榊挨・磯Κ菴・逍ｾ謔｣繧ｳ繝ｼ繝牙・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 邇・ｼ・ate/邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 莠ｺ蜿｣・・opulation/莠ｺ蜿｣蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・sr/蟷ｴ鮨｢隱ｿ謨ｴ邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ・)
+笨・PASS  age蛻励↑縺・縺ｧ繧・蝨ｰ蝓滉ｸ崎ｶｳ縺ｯ蜃ｺ縺ｪ縺・ (miss='- 蟷ｴ谺｡蛻･・亥ｹｴ/蟷ｴ蠎ｦ蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢蛻･・・ge/蟷ｴ鮨｢髫守ｴ壼・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 驛ｨ菴榊挨・磯Κ菴・逍ｾ謔｣繧ｳ繝ｼ繝牙・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 邇・ｼ・ate/邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 莠ｺ蜿｣・・opulation/莠ｺ蜿｣蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・sr/蟷ｴ鮨｢隱ｿ謨ｴ邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ・)
+笨・PASS  age蛻励↑縺・縺ｧ繧・諤ｧ蛻･荳崎ｶｳ縺ｯ蜃ｺ縺ｪ縺・ (miss='- 蟷ｴ谺｡蛻･・亥ｹｴ/蟷ｴ蠎ｦ蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢蛻･・・ge/蟷ｴ鮨｢髫守ｴ壼・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 驛ｨ菴榊挨・磯Κ菴・逍ｾ謔｣繧ｳ繝ｼ繝牙・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 邇・ｼ・ate/邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 莠ｺ蜿｣・・opulation/莠ｺ蜿｣蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・sr/蟷ｴ鮨｢隱ｿ謨ｴ邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ・)
+笨・PASS  謨ｰ蛟､蛻励□縺・竊・蝨ｰ蝓滉ｸ崎ｶｳ縺悟・繧・
+笨・PASS  謨ｰ蛟､蛻励□縺・竊・蟷ｴ鮨｢蛻･荳崎ｶｳ縺悟・繧・
+笨・PASS  col_mapping 縺ｫ prefecture 竊・region=True
+笨・PASS  col_mapping 縺ｫ prefecture 竊・蝨ｰ蝓滉ｸ崎ｶｳ縺ｪ縺・ (miss='- 蟷ｴ谺｡蛻･・亥ｹｴ/蟷ｴ蠎ｦ蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 諤ｧ蛻･・・ex/諤ｧ蛻･蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢蛻･・・ge/蟷ｴ鮨｢髫守ｴ壼・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 驛ｨ菴榊挨・磯Κ菴・逍ｾ謔｣繧ｳ繝ｼ繝牙・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 莉ｶ謨ｰ/謔｣閠・焚・・ount/莉ｶ謨ｰ蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 邇・ｼ・ate/邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ噂n- 莠ｺ蜿｣・・opulation/莠ｺ蜿｣蛻励′隕句ｽ薙◆繧峨↑縺・ｼ噂n- 蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・sr/蟷ｴ鮨｢隱ｿ謨ｴ邇・・縺瑚ｦ句ｽ薙◆繧峨↑縺・ｼ・)
+笨・PASS  _inject_missing_section 縺鍬LM謗ｨ貂ｬ繧貞ｷｮ縺玲崛縺医ｋ  (injected='笆 邨占ｫ暴nXXX\n\n笆 豕ｨ諢冗せ/荳崎ｶｳ繝・・繧ｿ\n- 繝・せ繝井ｸ崎ｶｳ鬆・岼\n')
+笨・PASS  _inject_missing_section: 繧ｻ繧ｯ繧ｷ繝ｧ繝ｳ縺ｪ縺冷・譛ｫ蟆ｾ莉伜刈  (injected2='笆 邨占ｫ暴nYYY\n\n笆 豕ｨ諢冗せ/荳崎ｶｳ繝・・繧ｿ\n- 縺ｪ縺・)
+笨・PASS  鄂ｹ謔｣謨ｰ蛻励ｒ count 縺ｨ縺励※讀懷・  (mc='鄂ｹ謔｣謨ｰ')
+笨・PASS  驛ｽ驕灘ｺ懃恁蛻励ｒ region 縺ｨ縺励※讀懷・  (ac='驛ｽ驕灘ｺ懃恁')
+笨・PASS  best_metric 縺・鄂ｹ謔｣謨ｰ  (bm='鄂ｹ謔｣謨ｰ')
+笨・PASS  best_axis 縺・驛ｽ驕灘ｺ懃恁  (ba='驛ｽ驕灘ｺ懃恁')
+笨・PASS  繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｫ groupby sum 蜷郁ｨ医′蜷ｫ縺ｾ繧後ｋ  (facts[:300]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励軽ear縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・18,180.00 / 蟷ｳ蝮・2,020.00 / 譛蟆・2,019.00 / 譛螟ｧ=2,021.00\n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・800.00 / 蟷ｳ蝮・88.89 / 譛蟆・60.00 / 譛螟ｧ=130.00\n\n套 繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｯ譛譁ｰ蟷ｴ 2021 蟷ｴ縺ｮ繝・・繧ｿ縺ｧ險育ｮ励＠縺ｾ縺呻ｼ亥・蟷ｴ蠎ｦ蜷郁ｨ医ｒ驕ｿ縺代ｋ縺溘ａ・峨・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metr')
+笨・PASS  TOP 縺ｫ 蛹玲ｵｷ驕・ 130 縺悟性縺ｾ繧後ｋ・・021蟷ｴ蛟､・・ (facts='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励軽ear縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・18,180.00 / 蟷ｳ蝮・2,020.00 / 譛蟆・2,019.00 / 譛螟ｧ=2,021.00\n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・800.00 / 蟷ｳ蝮・88.89 / 譛蟆・60.00 / 譛螟ｧ=130.00\n\n套 繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｯ譛譁ｰ蟷ｴ 2021 蟷ｴ縺ｮ繝・・繧ｿ縺ｧ險育ｮ励＠縺ｾ縺呻ｼ亥・蟷ｴ蠎ｦ蜷郁ｨ医ｒ驕ｿ縺代ｋ縺溘ａ・峨・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁 / 蟇ｾ雎｡蟷ｴ: 2021・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 譚ｱ蛹・隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 蟯ｩ謇・ 髱呈｣ｮ\n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・￠縺ｾ縺帙ｓ縲・n\n縲舌Λ繝ｳ繧ｭ繝ｳ繧ｰ: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ茨ｼ・021蟷ｴ・峨曾n  TOP5: 蛹玲ｵｷ驕・ 130.00 / 髱呈｣ｮ: 85.00 / 蟯ｩ謇・ 65.00\n  BOTTOM5: 蟯ｩ謇・ 65.00 / 髱呈｣ｮ: 85.00 / 蛹玲ｵｷ驕・ 130.00\n  蜈ｨ繧ｫ繝・ざ繝ｪ蜷郁ｨ・ 280.00 / 繧ｫ繝・ざ繝ｪ蟷ｳ蝮・ 93.33 / 繧ｫ繝・ざ繝ｪ謨ｰ: 3\n\n縲笥ear 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医曾n  TOP3: 2020: 280.00 / 2021: 280.00 / 2019: 240.00')
+笨・PASS  TOP 縺ｫ 髱呈｣ｮ: 85 縺悟性縺ｾ繧後ｋ・・021蟷ｴ蛟､・・ (facts='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励軽ear縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・18,180.00 / 蟷ｳ蝮・2,020.00 / 譛蟆・2,019.00 / 譛螟ｧ=2,021.00\n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・800.00 / 蟷ｳ蝮・88.89 / 譛蟆・60.00 / 譛螟ｧ=130.00\n\n套 繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｯ譛譁ｰ蟷ｴ 2021 蟷ｴ縺ｮ繝・・繧ｿ縺ｧ險育ｮ励＠縺ｾ縺呻ｼ亥・蟷ｴ蠎ｦ蜷郁ｨ医ｒ驕ｿ縺代ｋ縺溘ａ・峨・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁 / 蟇ｾ雎｡蟷ｴ: 2021・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 譚ｱ蛹・隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 蟯ｩ謇・ 髱呈｣ｮ\n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・￠縺ｾ縺帙ｓ縲・n\n縲舌Λ繝ｳ繧ｭ繝ｳ繧ｰ: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ茨ｼ・021蟷ｴ・峨曾n  TOP5: 蛹玲ｵｷ驕・ 130.00 / 髱呈｣ｮ: 85.00 / 蟯ｩ謇・ 65.00\n  BOTTOM5: 蟯ｩ謇・ 65.00 / 髱呈｣ｮ: 85.00 / 蛹玲ｵｷ驕・ 130.00\n  蜈ｨ繧ｫ繝・ざ繝ｪ蜷郁ｨ・ 280.00 / 繧ｫ繝・ざ繝ｪ蟷ｳ蝮・ 93.33 / 繧ｫ繝・ざ繝ｪ謨ｰ: 3\n\n縲笥ear 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医曾n  TOP3: 2020: 280.00 / 2021: 280.00 / 2019: 240.00')
+笨・PASS  BOTTOM 縺ｫ 蟯ｩ謇・ 65 縺悟性縺ｾ繧後ｋ・・021蟷ｴ蛟､・・ (facts='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励軽ear縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・18,180.00 / 蟷ｳ蝮・2,020.00 / 譛蟆・2,019.00 / 譛螟ｧ=2,021.00\n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・800.00 / 蟷ｳ蝮・88.89 / 譛蟆・60.00 / 譛螟ｧ=130.00\n\n套 繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｯ譛譁ｰ蟷ｴ 2021 蟷ｴ縺ｮ繝・・繧ｿ縺ｧ險育ｮ励＠縺ｾ縺呻ｼ亥・蟷ｴ蠎ｦ蜷郁ｨ医ｒ驕ｿ縺代ｋ縺溘ａ・峨・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁 / 蟇ｾ雎｡蟷ｴ: 2021・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 譚ｱ蛹・隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 蟯ｩ謇・ 髱呈｣ｮ\n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・￠縺ｾ縺帙ｓ縲・n\n縲舌Λ繝ｳ繧ｭ繝ｳ繧ｰ: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ茨ｼ・021蟷ｴ・峨曾n  TOP5: 蛹玲ｵｷ驕・ 130.00 / 髱呈｣ｮ: 85.00 / 蟯ｩ謇・ 65.00\n  BOTTOM5: 蟯ｩ謇・ 65.00 / 髱呈｣ｮ: 85.00 / 蛹玲ｵｷ驕・ 130.00\n  蜈ｨ繧ｫ繝・ざ繝ｪ蜷郁ｨ・ 280.00 / 繧ｫ繝・ざ繝ｪ蟷ｳ蝮・ 93.33 / 繧ｫ繝・ざ繝ｪ謨ｰ: 3\n\n縲笥ear 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医曾n  TOP3: 2020: 280.00 / 2021: 280.00 / 2019: 240.00')
+笨・PASS  蜈ｨ譛滄俣蜷郁ｨ亥､ 350 縺後Λ繝ｳ繧ｭ繝ｳ繧ｰ驛ｨ縺ｫ蜷ｫ縺ｾ繧後↑縺・ (ranking_section=: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ茨ｼ・021蟷ｴ・峨・
+  TOP5: 蛹玲ｵｷ驕・ 130.00 / 髱呈｣ｮ: 85.00 / 蟯ｩ謇・ 65.00
+  BOTTOM5: 蟯ｩ謇・ 65.00 / 髱呈｣ｮ: 85.00 / 蛹玲ｵｷ驕・ 130.00
+  蜈ｨ繧ｫ繝・ざ繝ｪ蜷郁ｨ・ 280.00 / 繧ｫ繝・ざ繝ｪ蟷ｳ蝮・ 93.33 / 繧ｫ繝・ざ繝ｪ謨ｰ: 3
+
+縲笥ear 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医・
+  TOP3: 2020: 280.00 / )
+笨・PASS  繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｫ繝ｬ繧ｳ繝ｼ繝画焚(3)縺悟性縺ｾ繧後↑縺・ (ranking_section=: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ茨ｼ・021蟷ｴ・峨・
+  TOP5: 蛹玲ｵｷ驕・ 130.00 / 髱呈｣ｮ: 85.00 / 蟯ｩ謇・ 65.00
+  BOTTOM5: 蟯ｩ謇・ 65.00 / 髱呈｣ｮ: 85.00 / 蛹玲ｵｷ驕・ 130.00
+  蜈ｨ繧ｫ繝・ざ繝ｪ蜷郁ｨ・ 280.00 / 繧ｫ繝・ざ繝ｪ蟷ｳ蝮・ 93.33 / 繧ｫ繝・ざ繝ｪ謨ｰ: 3
+
+縲笥ear 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医・
+  TOP3: 2020: 280.00 / )
+笨・PASS  謨ｰ蛟､蛻励↑縺・竊・遨ｺ譁・ｭ・ (facts_none='')
+笨・PASS  謖・ｨ吝・迚ｹ螳壻ｸ崎・ 竊・繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ險育ｮ励〒縺阪∪縺帙ｓ譁・ｨ  (facts_ambig[:300]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励計alue縲・ 繝ｬ繧ｳ繝ｼ繝画焚=2 / 蜷郁ｨ・300.00 / 蟷ｳ蝮・150.00 / 譛蟆・100.00 / 譛螟ｧ=200.00\n\n・井ｽｿ逕ｨ繝・・繧ｿ: axis蛻・ 驛ｽ驕灘ｺ懃恁・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 譚ｱ蛹・隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 髱呈｣ｮ\n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・)
+笨・PASS  col_mapping 邨檎罰縺ｧ val竊団ount 蛻礼音螳・ (mc_mapped='val')
+笨・PASS  col_mapping 邨檎罰縺ｧ 蝨ｰ蝓溘さ繝ｼ繝俄・region 迚ｹ螳・ (ac_mapped='蝨ｰ蝓溘さ繝ｼ繝・)
+笨・PASS  驛ｽ驕灘ｺ懃恁繧ｳ繝ｼ繝・謨ｰ蛟､)縺ｨ驛ｽ驕灘ｺ懃恁(譁・ｭ怜・)縺御ｸ｡譁ｹ縺ゅｋ竊呈枚蟄怜・蛻怜━蜈・ (ac_code='驛ｽ驕灘ｺ懃恁'  (譛溷ｾ・ '驛ｽ驕灘ｺ懃恁'))
+笨・PASS  '驛ｽ驕灘ｺ懃恁繧ｳ繝ｼ繝・ 縺ｯ ID 邉ｻ縺ｨ蛻､螳壹＆繧後ｋ
+笨・PASS  '鄂ｹ謔｣謨ｰ' 縺ｯ ID 邉ｻ縺ｨ蛻､螳壹＆繧後↑縺・
+笨・PASS  'incidence_code' 縺ｯ ID 邉ｻ縺ｨ蛻､螳壹＆繧後ｋ
+笨・PASS  'patient_count' 縺ｯ ID 邉ｻ縺ｨ蛻､螳壹＆繧後↑縺・
+笨・PASS  驛ｽ驕灘ｺ懃恁繧ｳ繝ｼ繝・ID邉ｻ)縺ｯcount縺ｨ縺励※讀懷・縺輔ｌ縺ｪ縺・ (mc_code='鄂ｹ謔｣謨ｰ')
+笨・PASS  鄂ｹ謔｣謨ｰ縺・count 縺ｨ縺励※豁｣縺励￥讀懷・縺輔ｌ繧・ (mc_code='鄂ｹ謔｣謨ｰ')
+笨・PASS  axis 縺ｨ metric 縺悟挨蛻・ (axis='驛ｽ驕灘ｺ懃恁', metric='鄂ｹ謔｣謨ｰ')
+笨・PASS  axis 縺・驛ｽ驕灘ｺ懃恁・域枚蟄怜・蛻暦ｼ・ (ba_code='驛ｽ驕灘ｺ懃恁')
+笨・PASS  metric 縺・鄂ｹ謔｣謨ｰ  (bm_code='鄂ｹ謔｣謨ｰ')
+笨・PASS  繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｫ 豐也ｸ・ 1000 縺悟性縺ｾ繧後ｋ  (facts_code[:400]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励碁・驕灘ｺ懃恁繧ｳ繝ｼ繝峨・ 繝ｬ繧ｳ繝ｼ繝画焚=5 / 蜷郁ｨ・225.00 / 蟷ｳ蝮・45.00 / 譛蟆・43.00 / 譛螟ｧ=47.00\n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=5 / 蜷郁ｨ・4,000.00 / 蟷ｳ蝮・800.00 / 譛蟆・600.00 / 譛螟ｧ=1,000.00\n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 荵晏ｷ槭・豐也ｸ・隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 螟ｧ蛻・ 螳ｮ蟠・ 豐也ｸ・ 辭頑悽, 鮖ｿ蜈仙ｳｶ\n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・)
+笨・PASS  繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｫ驛ｽ驕灘ｺ懃恁繧ｳ繝ｼ繝峨・遲牙ｷｮ謨ｰ蛻・47ﾃ・744遲・縺悟・縺ｪ縺・ (facts_code[:400]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励碁・驕灘ｺ懃恁繧ｳ繝ｼ繝峨・ 繝ｬ繧ｳ繝ｼ繝画焚=5 / 蜷郁ｨ・225.00 / 蟷ｳ蝮・45.00 / 譛蟆・43.00 / 譛螟ｧ=47.00\n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=5 / 蜷郁ｨ・4,000.00 / 蟷ｳ蝮・800.00 / 譛蟆・600.00 / 譛螟ｧ=1,000.00\n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 荵晏ｷ槭・豐也ｸ・隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 螟ｧ蛻・ 螳ｮ蟠・ 豐也ｸ・ 辭頑悽, 鮖ｿ蜈仙ｳｶ\n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・)
+笨・PASS  譁・ｭ怜・蛻励↑縺・竊・謨ｰ蛟､縺ｮ驛ｽ驕灘ｺ懃恁繧ｳ繝ｼ繝峨′繝輔か繝ｼ繝ｫ繝舌ャ繧ｯ  (ba_only='驛ｽ驕灘ｺ懃恁繧ｳ繝ｼ繝・)
+笨・PASS  驛ｽ驕灘ｺ懃恁繧ｳ繝ｼ繝峨′ axis 縺ｫ菴ｿ繧上ｌ縺溘→縺・metric 縺ｯ 鄂ｹ謔｣謨ｰ  (bm_only='鄂ｹ謔｣謨ｰ')
+笨・PASS  讓ｪ謖√■蟷ｴ鮨｢蟶ｯ蛻・竊・_metric_sum 縺瑚ｿ斐ｋ  (wm='_metric_sum')
+笨・PASS  _metric_sum 縺・df 縺ｫ霑ｽ蜉縺輔ｌ縺ｦ縺・ｋ  (cols=['驛ｽ驕灘ｺ懃恁', 'sex', '0-4', '5-9', '10-14', '85+', '_metric_sum'])
+笨・PASS  _metric_sum 縺ｮ蛟､縺悟ｹｴ鮨｢蟶ｯ蜷郁ｨ医→荳閾ｴ・亥圏豬ｷ驕・ 110・・ (val=110)
+笨・PASS  蜈ｨ蟷ｴ鮨｢蛻励′縺ゅｋ 竊・蜈ｨ蟷ｴ鮨｢蛻励′霑斐ｋ  (wm2='蜈ｨ蟷ｴ鮨｢_x')
+笨・PASS  蜈ｨ蟷ｴ鮨｢蜆ｪ蜈医・縺ｨ縺・_metric_sum 縺ｯ菴懊ｉ繧後↑縺・ (cols=['驛ｽ驕灘ｺ懃恁', '0-4', '5-9', '蜈ｨ蟷ｴ鮨｢_x'])
+笨・PASS  讓ｪ謖√■繝・・繧ｿ 竊・繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ繝悶Ο繝・け縺悟・蜉帙＆繧後ｋ  (facts_wide[:400]="縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励・-4縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・24.00 / 蟷ｳ蝮・8.00 / 譛蟆・6.00 / 譛螟ｧ=10.00\n\n笆ｶ 蛻励・-9縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・47.00 / 蟷ｳ蝮・15.67 / 譛蟆・12.00 / 譛螟ｧ=20.00\n\n笆ｶ 蛻励・0-14縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・75.00 / 蟷ｳ蝮・25.00 / 譛蟆・20.00 / 譛螟ｧ=30.00\n\n笆ｶ 蛻励・5+縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・135.00 / 蟷ｳ蝮・45.00 / 譛蟆・40.00 / 譛螟ｧ=50.00\n\n東 蟷ｴ鮨｢髫守ｴ壼・縺梧ｨｪ謖√■蠖｢蠑上・縺溘ａ縲∝・蟷ｴ鮨｢蟶ｯ繧貞粋邂励＠縺・'_metric_sum' 蛻励ｒ謖・ｨ・)
+笨・PASS  讓ｪ謖√■繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ: 蛹玲ｵｷ驕薙・蜷郁ｨ・110 縺悟性縺ｾ繧後ｋ  (facts_wide[:400]="縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励・-4縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・24.00 / 蟷ｳ蝮・8.00 / 譛蟆・6.00 / 譛螟ｧ=10.00\n\n笆ｶ 蛻励・-9縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・47.00 / 蟷ｳ蝮・15.67 / 譛蟆・12.00 / 譛螟ｧ=20.00\n\n笆ｶ 蛻励・0-14縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・75.00 / 蟷ｳ蝮・25.00 / 譛蟆・20.00 / 譛螟ｧ=30.00\n\n笆ｶ 蛻励・5+縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・135.00 / 蟷ｳ蝮・45.00 / 譛蟆・40.00 / 譛螟ｧ=50.00\n\n東 蟷ｴ鮨｢髫守ｴ壼・縺梧ｨｪ謖√■蠖｢蠑上・縺溘ａ縲∝・蟷ｴ鮨｢蟶ｯ繧貞粋邂励＠縺・'_metric_sum' 蛻励ｒ謖・ｨ・)
+笨・PASS  讓ｪ謖√■繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ: 蟯ｩ謇九・蜷郁ｨ・78 縺悟性縺ｾ繧後ｋ  (facts_wide[:400]="縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励・-4縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・24.00 / 蟷ｳ蝮・8.00 / 譛蟆・6.00 / 譛螟ｧ=10.00\n\n笆ｶ 蛻励・-9縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・47.00 / 蟷ｳ蝮・15.67 / 譛蟆・12.00 / 譛螟ｧ=20.00\n\n笆ｶ 蛻励・0-14縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・75.00 / 蟷ｳ蝮・25.00 / 譛蟆・20.00 / 譛螟ｧ=30.00\n\n笆ｶ 蛻励・5+縲・ 繝ｬ繧ｳ繝ｼ繝画焚=3 / 蜷郁ｨ・135.00 / 蟷ｳ蝮・45.00 / 譛蟆・40.00 / 譛螟ｧ=50.00\n\n東 蟷ｴ鮨｢髫守ｴ壼・縺梧ｨｪ謖√■蠖｢蠑上・縺溘ａ縲∝・蟷ｴ鮨｢蟶ｯ繧貞粋邂励＠縺・'_metric_sum' 蛻励ｒ謖・ｨ・)
+笨・PASS  蟷ｴ繝輔ぅ繝ｫ繧ｿ: 譛譁ｰ蟷ｴ(2021)縺ｮ繝ｩ繝吶Ν縺悟性縺ｾ繧後ｋ  (facts_yr[:300]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励軽ear縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・18,180.00 / 蟷ｳ蝮・2,020.00 / 譛蟆・2,019.00 / 譛螟ｧ=2,021.00\n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・800.00 / 蟷ｳ蝮・88.89 / 譛蟆・60.00 / 譛螟ｧ=130.00\n\n套 繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｯ譛譁ｰ蟷ｴ 2021 蟷ｴ縺ｮ繝・・繧ｿ縺ｧ險育ｮ励＠縺ｾ縺呻ｼ亥・蟷ｴ蠎ｦ蜷郁ｨ医ｒ驕ｿ縺代ｋ縺溘ａ・峨・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metr')
+笨・PASS  蟷ｴ繝輔ぅ繝ｫ繧ｿ: 蛹玲ｵｷ驕薙・譛譁ｰ蟷ｴ蛟､ 130 縺悟性縺ｾ繧後ｋ  (facts_yr[:400]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励軽ear縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・18,180.00 / 蟷ｳ蝮・2,020.00 / 譛蟆・2,019.00 / 譛螟ｧ=2,021.00\n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=9 / 蜷郁ｨ・800.00 / 蟷ｳ蝮・88.89 / 譛蟆・60.00 / 譛螟ｧ=130.00\n\n套 繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｯ譛譁ｰ蟷ｴ 2021 蟷ｴ縺ｮ繝・・繧ｿ縺ｧ險育ｮ励＠縺ｾ縺呻ｼ亥・蟷ｴ蠎ｦ蜷郁ｨ医ｒ驕ｿ縺代ｋ縺溘ａ・峨・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁 / 蟇ｾ雎｡蟷ｴ: 2021・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 譚ｱ蛹・隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 蟯ｩ謇・ 髱呈｣ｮ\n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ')
+笨・PASS  蟷ｴ繝輔ぅ繝ｫ繧ｿ: 蜈ｨ譛滄俣蜷郁ｨ亥､ 350 縺後Λ繝ｳ繧ｭ繝ｳ繧ｰ驛ｨ縺ｫ蜷ｫ縺ｾ繧後↑縺・ (ranking_section=: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ茨ｼ・021蟷ｴ・峨・
+  TOP5: 蛹玲ｵｷ驕・ 130.00 / 髱呈｣ｮ: 85.00 / 蟯ｩ謇・ 65.00
+  BOTTOM5: 蟯ｩ謇・ 65.00 / 髱呈｣ｮ: 85.00 / 蛹玲ｵｷ驕・ 130.00
+  蜈ｨ繧ｫ繝・ざ繝ｪ蜷郁ｨ・ 280.00 / 繧ｫ繝・ざ繝ｪ蟷ｳ蝮・ 93.33 / 繧ｫ繝・ざ繝ｪ謨ｰ: 3
+
+縲笥ear 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医・
+  TOP3: 2020: 280.00 / )
+笨・PASS  蟷ｴ繝輔ぅ繝ｫ繧ｿ+讓ｪ謖√■: 蛹玲ｵｷ驕薙・譛譁ｰ蟷ｴ蜷郁ｨ・40 縺悟性縺ｾ繧後ｋ  (facts_yr_wide[:500]="縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励軽ear縲・ 繝ｬ繧ｳ繝ｼ繝画焚=4 / 蜷郁ｨ・8,082.00 / 蟷ｳ蝮・2,020.50 / 譛蟆・2,020.00 / 譛螟ｧ=2,021.00\n\n笆ｶ 蛻励・-4縲・ 繝ｬ繧ｳ繝ｼ繝画焚=4 / 蜷郁ｨ・45.00 / 蟷ｳ蝮・11.25 / 譛蟆・8.00 / 譛螟ｧ=15.00\n\n笆ｶ 蛻励・-9縲・ 繝ｬ繧ｳ繝ｼ繝画焚=4 / 蜷郁ｨ・78.00 / 蟷ｳ蝮・19.50 / 譛蟆・15.00 / 譛螟ｧ=25.00\n\n套 繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｯ譛譁ｰ蟷ｴ 2021 蟷ｴ縺ｮ繝・・繧ｿ縺ｧ險育ｮ励＠縺ｾ縺呻ｼ亥・蟷ｴ蠎ｦ蜷郁ｨ医ｒ驕ｿ縺代ｋ縺溘ａ・峨・n\n東 蟷ｴ鮨｢髫守ｴ壼・縺梧ｨｪ謖√■蠖｢蠑上・縺溘ａ縲∝・蟷ｴ鮨｢蟶ｯ繧貞粋邂励＠縺・'_metric_sum' 蛻励ｒ謖・ｨ吶→縺励※菴ｿ逕ｨ縺励∪縺吶・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ _metric_sum / axis蛻・ 驛ｽ驕灘ｺ懃恁 / 蟇ｾ雎｡蟷ｴ: 2021・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 譚ｱ蛹・隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・")
+笨・PASS  蟷ｴ繝輔ぅ繝ｫ繧ｿ+讓ｪ謖√■: 蛹玲ｵｷ驕薙・蜈ｨ譛滄俣蜷郁ｨ亥､ '蛹玲ｵｷ驕・ 70.00' 縺後Λ繝ｳ繧ｭ繝ｳ繧ｰ縺ｫ蜷ｫ縺ｾ繧後↑縺・ (facts_yr_wide[:600]="縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励軽ear縲・ 繝ｬ繧ｳ繝ｼ繝画焚=4 / 蜷郁ｨ・8,082.00 / 蟷ｳ蝮・2,020.50 / 譛蟆・2,020.00 / 譛螟ｧ=2,021.00\n\n笆ｶ 蛻励・-4縲・ 繝ｬ繧ｳ繝ｼ繝画焚=4 / 蜷郁ｨ・45.00 / 蟷ｳ蝮・11.25 / 譛蟆・8.00 / 譛螟ｧ=15.00\n\n笆ｶ 蛻励・-9縲・ 繝ｬ繧ｳ繝ｼ繝画焚=4 / 蜷郁ｨ・78.00 / 蟷ｳ蝮・19.50 / 譛蟆・15.00 / 譛螟ｧ=25.00\n\n套 繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｯ譛譁ｰ蟷ｴ 2021 蟷ｴ縺ｮ繝・・繧ｿ縺ｧ險育ｮ励＠縺ｾ縺呻ｼ亥・蟷ｴ蠎ｦ蜷郁ｨ医ｒ驕ｿ縺代ｋ縺溘ａ・峨・n\n東 蟷ｴ鮨｢髫守ｴ壼・縺梧ｨｪ謖√■蠖｢蠑上・縺溘ａ縲∝・蟷ｴ鮨｢蟶ｯ繧貞粋邂励＠縺・'_metric_sum' 蛻励ｒ謖・ｨ吶→縺励※菴ｿ逕ｨ縺励∪縺吶・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ _metric_sum / axis蛻・ 驛ｽ驕灘ｺ懃恁 / 蟇ｾ雎｡蟷ｴ: 2021・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 譚ｱ蛹・隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 髱呈｣ｮ\n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・￠縺ｾ縺帙ｓ縲・n\n縲舌Λ繝ｳ繧ｭ繝ｳ繧ｰ: 驛ｽ驕灘ｺ懃恁 蛻･ _metric_sum")
+笨・PASS  year蛻励↑縺・竊・蜈ｨ蜷郁ｨ医〒蛹玲ｵｷ驕・ 350 縺悟・繧・ (facts_no_yr[:300]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=6 / 蜷郁ｨ・605.00 / 蟷ｳ蝮・100.83 / 譛蟆・80.00 / 譛螟ｧ=130.00\n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 譚ｱ蛹・隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 髱呈｣ｮ\n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺・)
+笨・PASS  蜈ｨ蝗ｽ陦・竊・TOP5縺ｫ蜈ｨ蝗ｽ縺悟性縺ｾ繧後↑縺・ (facts_zk[:500]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=6 / 蜷郁ｨ・785,000.00 / 蟷ｳ蝮・130,833.33 / 譛蟆・35,000.00 / 譛螟ｧ=500,000.00\n\n東 髮・ｨ郁｡鯉ｼ亥・蝗ｽ/險・邱乗焚遲会ｼ峨ｒ繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ蟇ｾ雎｡縺九ｉ髯､螟悶＠縺ｾ縺励◆・亥盾閠・ 蜈ｨ蝗ｽ蛟､=500,000.00・峨・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 驛ｨ蛻・ョ繝ｼ繧ｿ・・蝨ｰ蝓・ 髢｢譚ｱ, 荳ｭ驛ｨ, 霑醍柄, 荵晏ｷ槭・豐也ｸ・ｒ謖√▽・噂n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 螟ｧ髦ｪ蠎・ 諢帷衍逵・ 譚ｱ莠ｬ驛ｽ, 遖丞ｲ｡逵圭n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・￠縺ｾ縺帙ｓ縲・n\n縲舌Λ繝ｳ繧ｭ繝ｳ繧ｰ: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医曾n  TOP5: 譚ｱ莠ｬ驛ｽ: 90,000.00 / 螟ｧ髦ｪ蠎・ 70,000.00 / 諢帷衍逵・ 50,')
+笨・PASS  蜈ｨ蝗ｽ陦・竊・蜿り・､縺ｨ縺励※蜈ｨ蝗ｽ蛟､縺瑚｡ｨ遉ｺ縺輔ｌ繧・ (facts_zk[-300:]='蝨ｰ蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・￠縺ｾ縺帙ｓ縲・n\n縲舌Λ繝ｳ繧ｭ繝ｳ繧ｰ: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医曾n  TOP5: 譚ｱ莠ｬ驛ｽ: 90,000.00 / 螟ｧ髦ｪ蠎・ 70,000.00 / 諢帷衍逵・ 50,000.00 / 蛹玲ｵｷ驕・ 40,000.00 / 遖丞ｲ｡逵・ 35,000.00\n  BOTTOM5: 遖丞ｲ｡逵・ 35,000.00 / 蛹玲ｵｷ驕・ 40,000.00 / 諢帷衍逵・ 50,000.00 / 螟ｧ髦ｪ蠎・ 70,000.00 / 譚ｱ莠ｬ驛ｽ: 90,000.00\n  蜈ｨ繧ｫ繝・ざ繝ｪ蜷郁ｨ・ 285,000.00 / 繧ｫ繝・ざ繝ｪ蟷ｳ蝮・ 57,000.00 / 繧ｫ繝・ざ繝ｪ謨ｰ: 5\n  窶ｻ 蜿り・ 蜈ｨ蝗ｽ蛟､=500,000.00')
+笨・PASS  蜈ｨ蝗ｽ陦・竊・譚ｱ莠ｬ驛ｽ縺卦OP縺ｫ蜈･繧・ (facts_zk[:500]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=6 / 蜷郁ｨ・785,000.00 / 蟷ｳ蝮・130,833.33 / 譛蟆・35,000.00 / 譛螟ｧ=500,000.00\n\n東 髮・ｨ郁｡鯉ｼ亥・蝗ｽ/險・邱乗焚遲会ｼ峨ｒ繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ蟇ｾ雎｡縺九ｉ髯､螟悶＠縺ｾ縺励◆・亥盾閠・ 蜈ｨ蝗ｽ蛟､=500,000.00・峨・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 驛ｨ蛻・ョ繝ｼ繧ｿ・・蝨ｰ蝓・ 髢｢譚ｱ, 荳ｭ驛ｨ, 霑醍柄, 荵晏ｷ槭・豐也ｸ・ｒ謖√▽・噂n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 螟ｧ髦ｪ蠎・ 諢帷衍逵・ 譚ｱ莠ｬ驛ｽ, 遖丞ｲ｡逵圭n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・￠縺ｾ縺帙ｓ縲・n\n縲舌Λ繝ｳ繧ｭ繝ｳ繧ｰ: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医曾n  TOP5: 譚ｱ莠ｬ驛ｽ: 90,000.00 / 螟ｧ髦ｪ蠎・ 70,000.00 / 諢帷衍逵・ 50,')
+笨・PASS  縲瑚ｨ医崎｡後′繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺九ｉ髯､螟悶＆繧後ｋ  (top_lines=['  TOP5: 譚ｱ莠ｬ驛ｽ: 90,000.00 / 螟ｧ髦ｪ蠎・ 70,000.00'])
+笨・PASS  謗｡逕ｨ諠・ｱ: metric蛻怜錐縺悟・蜉帙↓蜷ｫ縺ｾ繧後ｋ  (facts_zk[:600]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=6 / 蜷郁ｨ・785,000.00 / 蟷ｳ蝮・130,833.33 / 譛蟆・35,000.00 / 譛螟ｧ=500,000.00\n\n東 髮・ｨ郁｡鯉ｼ亥・蝗ｽ/險・邱乗焚遲会ｼ峨ｒ繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ蟇ｾ雎｡縺九ｉ髯､螟悶＠縺ｾ縺励◆・亥盾閠・ 蜈ｨ蝗ｽ蛟､=500,000.00・峨・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 驛ｨ蛻・ョ繝ｼ繧ｿ・・蝨ｰ蝓・ 髢｢譚ｱ, 荳ｭ驛ｨ, 霑醍柄, 荵晏ｷ槭・豐也ｸ・ｒ謖√▽・噂n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 螟ｧ髦ｪ蠎・ 諢帷衍逵・ 譚ｱ莠ｬ驛ｽ, 遖丞ｲ｡逵圭n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・￠縺ｾ縺帙ｓ縲・n\n縲舌Λ繝ｳ繧ｭ繝ｳ繧ｰ: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医曾n  TOP5: 譚ｱ莠ｬ驛ｽ: 90,000.00 / 螟ｧ髦ｪ蠎・ 70,000.00 / 諢帷衍逵・ 50,000.00 / 蛹玲ｵｷ驕・ 40,000.00 / 遖丞ｲ｡逵・ 35,000.00\n  BOTTOM5: 遖丞ｲ｡逵・ 35,000.00 / 蛹玲ｵｷ驕・ 40,000.00 / 諢帷衍逵・ 50,000.00')
+笨・PASS  謗｡逕ｨ諠・ｱ: axis蛻怜錐縺悟・蜉帙↓蜷ｫ縺ｾ繧後ｋ  (facts_zk[:600]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=6 / 蜷郁ｨ・785,000.00 / 蟷ｳ蝮・130,833.33 / 譛蟆・35,000.00 / 譛螟ｧ=500,000.00\n\n東 髮・ｨ郁｡鯉ｼ亥・蝗ｽ/險・邱乗焚遲会ｼ峨ｒ繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ蟇ｾ雎｡縺九ｉ髯､螟悶＠縺ｾ縺励◆・亥盾閠・ 蜈ｨ蝗ｽ蛟､=500,000.00・峨・n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 驛ｨ蛻・ョ繝ｼ繧ｿ・・蝨ｰ蝓・ 髢｢譚ｱ, 荳ｭ驛ｨ, 霑醍柄, 荵晏ｷ槭・豐也ｸ・ｒ謖√▽・噂n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蛹玲ｵｷ驕・ 螟ｧ髦ｪ蠎・ 諢帷衍逵・ 譚ｱ莠ｬ驛ｽ, 遖丞ｲ｡逵圭n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・￠縺ｾ縺帙ｓ縲・n\n縲舌Λ繝ｳ繧ｭ繝ｳ繧ｰ: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医曾n  TOP5: 譚ｱ莠ｬ驛ｽ: 90,000.00 / 螟ｧ髦ｪ蠎・ 70,000.00 / 諢帷衍逵・ 50,000.00 / 蛹玲ｵｷ驕・ 40,000.00 / 遖丞ｲ｡逵・ 35,000.00\n  BOTTOM5: 遖丞ｲ｡逵・ 35,000.00 / 蛹玲ｵｷ驕・ 40,000.00 / 諢帷衍逵・ 50,000.00')
+笨・PASS  蜈ｨ蟷ｴ鮨｢蛻励′隍・焚 竊・逕ｷ螂ｳ繧帝勁螟悶＠縺ｦ蜈ｨ蟷ｴ鮨｢_險医ｒ謗｡逕ｨ  (wm_multi='蜈ｨ蟷ｴ鮨｢_險・)
+笨・PASS  sanity: 蛟､縺・00荳・ｶ・・蝣ｴ蜷医↓隴ｦ蜻翫′蜃ｺ繧・ (facts_big[-300:]=' 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医曾n  TOP5: 譚ｱ莠ｬ驛ｽ: 5,000,000.00 / 螟ｧ髦ｪ蠎・ 3,000,000.00 / 蛹玲ｵｷ驕・ 2,000,000.00\n  BOTTOM5: 蛹玲ｵｷ驕・ 2,000,000.00 / 螟ｧ髦ｪ蠎・ 3,000,000.00 / 譚ｱ莠ｬ驛ｽ: 5,000,000.00\n  蜈ｨ繧ｫ繝・ざ繝ｪ蜷郁ｨ・ 10,000,000.00 / 繧ｫ繝・ざ繝ｪ蟷ｳ蝮・ 3,333,333.33 / 繧ｫ繝・ざ繝ｪ謨ｰ: 3\n\n笞 豕ｨ諢・ 荳贋ｽ榊､縺・5,000,000 縺ｨ髱槫ｸｸ縺ｫ螟ｧ縺阪＞縺ｧ縺吶ょ・驕ｸ謚槭′荳埼←蛻・↑蜿ｯ閭ｽ諤ｧ縺後≠繧翫∪縺呻ｼ域治逕ｨmetric蛻・ 鄂ｹ謔｣謨ｰ・峨り､・焚繧ｷ繝ｼ繝医・邨ｱ蜷医ｄ邇・莠ｺ蜿｣蛻励・豺ｷ蜈･縺後↑縺・°遒ｺ隱阪＠縺ｦ縺上□縺輔＞縲・)
+笨・PASS  蜈ｨ蝗ｽ 縺ｯ繝槭ャ繝・
+笨・PASS  險・縺ｯ繝槭ャ繝・
+笨・PASS  邱乗焚 縺ｯ繝槭ャ繝・
+笨・PASS  Total 縺ｯ繝槭ャ繝・
+笨・PASS  蜷郁ｨ・縺ｯ繝槭ャ繝・
+笨・PASS  譚ｱ莠ｬ驛ｽ 縺ｯ繝槭ャ繝√＠縺ｪ縺・
+笨・PASS  繧ｹ繧ｱ繝ｼ繝ｫ逡ｰ蟶ｸ縺ｮ蜈ｨ蟷ｴ鮨｢_x 繧呈賜髯､縺励∝・蟷ｴ鮨｢・域ｭ｣蟶ｸ蛟､・峨ｒ謗｡逕ｨ  (wm_scale='蜈ｨ蟷ｴ鮨｢')
+笨・PASS  縲・0荳・阪ｒ蜷ｫ繧蛻励・髯､螟悶＆繧後∝・蟷ｴ鮨｢繧呈治逕ｨ  (wm_p='蜈ｨ蟷ｴ鮨｢')
+笨・PASS  _ZENNENREI_MEDIAN_MAX 縺・200,000 莉･荳翫〒縺ゅｋ  (_ZENNENREI_MEDIAN_MAX=500000)
+笨・PASS  譛ｫ蟆ｾ繧ｹ繝壹・繧ｹ莉倥″縲悟・蟷ｴ鮨｢_x 縲阪ｒ蜈ｨ蟷ｴ鮨｢邉ｻ蛻励→縺励※隱崎ｭ・ (wm_sp='蜈ｨ蟷ｴ鮨｢_x ')
+笨・PASS  譛ｫ蟆ｾ蜈ｨ隗偵せ繝壹・繧ｹ莉倥″縲悟・蟷ｴ鮨｢_x縲縲阪ｒ蜈ｨ蟷ｴ鮨｢邉ｻ蛻励→縺励※隱崎ｭ・ (wm_zsp='蜈ｨ蟷ｴ鮨｢_x\u3000')
+笨・PASS  縲窟ll ages縲榊・繧貞・蟷ｴ鮨｢邉ｻ蛻励→縺励※隱崎ｭ倥＠蟷ｴ鮨｢蟶ｯfallback繧剃ｽｿ繧上↑縺・ (wm_aa='All ages')
+笨・PASS  縲悟・蟷ｴ鮨｢・育ｷ乗焚・峨阪ｒ蜈ｨ蟷ｴ鮨｢邉ｻ蛻励→縺励※隱崎ｭ・ (wm_ss='蜈ｨ蟷ｴ鮨｢・育ｷ乗焚・・)
+笨・PASS  47驛ｽ驕灘ｺ懃恁繝・・繧ｿ 竊・coverage=national  (cov_nat='national')
+笨・PASS  髢｢譚ｱ7驛ｽ逵後ョ繝ｼ繧ｿ 竊・coverage=髢｢譚ｱ  (cov_kt='髢｢譚ｱ')
+笨・PASS  3逵後ョ繝ｼ繧ｿ 竊・coverage=partial・亥・蝗ｽ/蝨ｰ譁ｹ繝悶Ο繝・け縺ｫ髱櫁ｩｲ蠖難ｼ・ (cov_partial='partial')
+笨・PASS  _build_numeric_facts 縺ｮ蜃ｺ蜉帙↓蝨ｰ逅・噪繧ｫ繝舌Ξ繝・ず繝悶Ο繝・け縺悟性縺ｾ繧後ｋ  (facts_kanto[:400]='縲娠ython邂怜・謨ｰ蛟､ 窶・繧ｹ繧ｱ繝ｼ繝ｫ: 髮・ｨ医せ繧ｱ繝ｼ繝ｫ荳肴・縲曾n窶ｻ 莉･荳九・謨ｰ蛟､縺ｯ螳溘ョ繝ｼ繧ｿ縺九ｉPython縺檎ｮ怜・縺励◆蛟､縺ｧ縺吶・LM縺ｯ縺薙・繝悶Ο繝・け縺ｮ蛟､縺ｮ縺ｿ繧剃ｽｿ逕ｨ縺励∝ｭ伜惠縺励↑縺・焚蛟､繧堤ｵｶ蟇ｾ縺ｫ逕滓・縺励↑縺・〒縺上□縺輔＞縲・n\n笆ｶ 蛻励檎ｽｹ謔｣謨ｰ縲・ 繝ｬ繧ｳ繝ｼ繝画焚=7 / 蜷郁ｨ・70,000.00 / 蟷ｳ蝮・10,000.00 / 譛蟆・10,000.00 / 譛螟ｧ=10,000.00\n\n・井ｽｿ逕ｨ繝・・繧ｿ: metric蛻・ 鄂ｹ謔｣謨ｰ / axis蛻・ 驛ｽ驕灘ｺ懃恁・噂n\n縲雁慍逅・噪繧ｫ繝舌Ξ繝・ず縲九％縺ｮ繝・・繧ｿ縺ｮ遽・峇: 髢｢譚ｱ(隧ｲ蠖・逵悟ｺ憺％)\n  蜷ｫ縺ｾ繧後ｋ蝨ｰ蝓・ 蜊・痩逵・ 蝓ｼ邇臥恁, 譚ｱ莠ｬ驛ｽ, 譬・惠逵・ 逾槫･亥ｷ晉恁, 鄒､鬥ｬ逵・ 闌ｨ蝓守恁\n縲主慍逅・ｯ・峇蛻ｶ邏・上Λ繝ｳ繧ｭ繝ｳ繧ｰ繝ｻ豈碑ｼ・・謠先｡医・蠢・★縺薙・遽・峇蜀・・縺ｿ縺ｧ螳滓命縺励※縺上□縺輔＞縲ゅョ繝ｼ繧ｿ縺ｫ蟄伜惠縺励↑縺・慍蝓溷錐繧貞・蜉帙＠縺ｦ縺ｯ縺・￠縺ｾ縺帙ｓ縲・n\n縲舌Λ繝ｳ繧ｭ繝ｳ繧ｰ: 驛ｽ驕灘ｺ懃恁 蛻･ 鄂ｹ謔｣謨ｰ 蜷郁ｨ医曾n  TOP5: 蜊・痩逵・ 10,00')
+笨・PASS  sm_detect: sheet_role=count  ((role=count))
+笨・PASS  sm_detect: axes 縺ｫ prefecture 蜷ｫ繧  ((axes={'prefecture': '驛ｽ驕灘ｺ懃恁蜷・, 'year': '險ｺ譁ｭ蟷ｴ', 'sex': '諤ｧ蛻･'}))
+笨・PASS  sm_detect: axes 縺ｫ year 蜷ｫ繧  ((axes={'prefecture': '驛ｽ驕灘ｺ懃恁蜷・, 'year': '險ｺ譁ｭ蟷ｴ', 'sex': '諤ｧ蛻･'}))
+笨・PASS  sm_detect: axes 縺ｫ sex 蜷ｫ繧  ((axes={'prefecture': '驛ｽ驕灘ｺ懃恁蜷・, 'year': '險ｺ譁ｭ蟷ｴ', 'sex': '諤ｧ蛻･'}))
+笨・PASS  sm_detect: national_values 縺ｫ蜈ｨ蝗ｽ縺悟性縺ｾ繧後ｋ  ((nat=['邱乗焚', '蜈ｨ蝗ｽ']))
+笨・PASS  sm_detect: defaults 縺ｫ sex=邱乗焚  ((defaults={'sex': '邱乗焚'}))
+笨・PASS  sm_detect: value_cols 縺ｫ鄂ｹ謔｣謨ｰ竊団ount  ((value_cols={'鄂ｹ謔｣謨ｰ': 'count'}))
+笨・PASS  execute_qp: python_topn 莉ｶ謨ｰ >= 3  ((topn=[{'rank': 1, 'label': '蛹玲ｵｷ驕・, 'value': 130}, {'rank': 2, 'label': '髱呈｣ｮ', 'value': 85}, {'rank': 3, 'label': '蟯ｩ謇・, 'value': 65}]))
+笨・PASS  execute_qp: TOP1 縺ｯ蛹玲ｵｷ驕・130  ((top1={'rank': 1, 'label': '蛹玲ｵｷ驕・, 'value': 130}))
+笨・PASS  execute_qp: 蜈ｨ蝗ｽ陦後′髯､螟悶＆繧後※縺・ｋ  ((excluded=True))
+笨・PASS  execute_qp: 蜈ｨ蝗ｽ(500)縺卦OPN縺ｫ蜷ｫ縺ｾ繧後↑縺・ ((topn_labels=['蛹玲ｵｷ驕・, '髱呈｣ｮ', '蟯ｩ謇・]))
+笨・PASS  execute_qp: year_used=2021  ((year_used=2021))
+笨・PASS  execute_qp(蟷ｴ譛ｪ謖・ｮ・: rank_scope=sum_all_years  ((rank_scope=sum_all_years))
+笨・PASS  execute_qp(蟷ｴ譛ｪ謖・ｮ・: TOP1=蛹玲ｵｷ驕・230・亥・蟷ｴ蜷郁ｨ茨ｼ・ ((top1={'rank': 1, 'label': '蛹玲ｵｷ驕・, 'value': 230}))
+笨・PASS  execute_qp(multisheet number): used_sheet=number  ((sheet=number))
+笨・PASS  execute_qp(multisheet number): TOP1=蛹玲ｵｷ驕・130  ((top1={'rank': 1, 'label': '蛹玲ｵｷ驕・, 'value': 130}))
+笨・PASS  execute_qp(multisheet rate): used_sheet=rate  ((sheet=rate))
+笨・PASS  execute_qp(multisheet rate): TOP1=蛹玲ｵｷ驕・5.5  ((top1={'rank': 1, 'label': '蛹玲ｵｷ驕・, 'value': 5.5}))
+笨・PASS  chart_from_result: topn 縺ｧ Figure 縺檎函謌舌＆繧後ｋ  ((fig=Figure))
+笨・PASS  pref_code: 繧ｳ繝ｼ繝・0(蜈ｨ蝗ｽ) 縺碁勁螟悶＆繧後ｋ  ((labels=['譚ｱ莠ｬ驛ｽ', '螟ｧ髦ｪ蠎・, '逾槫･亥ｷ晉恁', '蝓ｼ邇臥恁', '蛹玲ｵｷ驕・]))
+笨・PASS  pref_code: 繧ｳ繝ｼ繝・13 縺後梧擲莠ｬ驛ｽ縲阪↓螟画鋤縺輔ｌ繧・ ((labels=['譚ｱ莠ｬ驛ｽ', '螟ｧ髦ｪ蠎・, '逾槫･亥ｷ晉恁', '蝓ｼ邇臥恁', '蛹玲ｵｷ驕・]))
+笨・PASS  pref_code: 繧ｳ繝ｼ繝・27 縺後悟､ｧ髦ｪ蠎懊阪↓螟画鋤縺輔ｌ繧・ ((labels=['譚ｱ莠ｬ驛ｽ', '螟ｧ髦ｪ蠎・, '逾槫･亥ｷ晉恁', '蝓ｼ邇臥恁', '蛹玲ｵｷ驕・]))
+笨・PASS  pref_code: TOPN縺ｮ蛟､縺梧ｭ｣縺励＞・・OP1=譚ｱ莠ｬ驛ｽ 96778・・ ((top1={'rank': 1, 'label': '譚ｱ莠ｬ驛ｽ', 'value': 96778}))
+笨・PASS  pref_code: warnings 縺ｫ蜈ｨ蝗ｽ髯､螟悶Ο繧ｰ縺悟性縺ｾ繧後ｋ  ((warnings=['謨ｰ蛟､繧ｳ繝ｼ繝・0・亥・蝗ｽ逶ｸ蠖難ｼ峨ｒ 1 陦碁勁螟悶＠縺ｾ縺励◆縲・, '驛ｽ驕灘ｺ懃恁逡ｪ蜿ｷ繧帝・驕灘ｺ懃恁蜷阪↓螟画鋤縺励∪縺励◆・・IS X 0401・峨・]))
+笨・PASS  pref_code: excluded_national=True 縺瑚ｨｭ螳壹＆繧後ｋ  ((excluded_national=True))
+笨・PASS  is_numeric_pref_code: 1-47 縺ｮ蛻励・ True
+笨・PASS  is_numeric_pref_code: 譁・ｭ怜・驛ｽ驕灘ｺ懃恁蜷榊・縺ｯ False
+笨・PASS  pref_label: 13 竊・譚ｱ莠ｬ驛ｽ
+笨・PASS  pref_label: 27 竊・螟ｧ髦ｪ蠎・
+笨・PASS  pref_label: 0 竊・蜈ｨ蝗ｽ
+笨・PASS  pref_label: 髱槭さ繝ｼ繝画枚蟄怜・縺ｯ縺昴・縺ｾ縺ｾ
+笨・PASS  topn_trend: python_trend 繧ｭ繝ｼ縺悟ｭ伜惠縺吶ｋ  ((keys=['intent', 'python_topn', 'python_bottomn', 'used_sheet', 'used_value_col', 'used_axis_cols', 'applied_filters', 'excluded_national', 'year_used', 'rank_scope', 'rank_year', 'warnings', 'missing_axes', 'table', 'total_rows_before_filter', 'total_rows_after_filter', 'total_sum', 'total_mean', 'total_count', 'overview_stats', 'segments', 'strategy_facts', 'python_trend', 'trend_year_col']))
+笨・PASS  topn_trend: 3繧ｫ繝・ざ繝ｪ縺瑚ｿ斐ｋ  ((n=3))
+笨・PASS  topn_trend: TOP1=譚ｱ莠ｬ驛ｽ  ((top1={'rank': 1, 'label': '譚ｱ莠ｬ驛ｽ', 'value': 96.0}))
+笨・PASS  topn_trend: 譚ｱ莠ｬ驛ｽ縺ｮ謗ｨ遘ｻ縺・蟷ｴ蛻・≠繧・ ((trend_tokyo=[{'year': '2019', 'value': 90}, {'year': '2020', 'value': 95}, {'year': '2021', 'value': 96}]))
+笨・PASS  topn_trend: 譚ｱ莠ｬ驛ｽ 2021蟷ｴ=96  ((trend_tokyo=[{'year': '2019', 'value': 90}, {'year': '2020', 'value': 95}, {'year': '2021', 'value': 96}]))
+笨・PASS  topn_trend: intent=topn_trend 縺・result 縺ｫ險倬鹸縺輔ｌ繧・ ((intent=topn_trend))
+笨・PASS  chart topn_trend: Figure 縺檎函謌舌＆繧後ｋ  ((fig=Figure))
+笨・PASS  policy-A1: rank_scope=sum_all_years  ((rank_scope=sum_all_years))
+笨・PASS  policy-A1: TOP1=譚ｱ莠ｬ驛ｽ 281・・蟷ｴ蜷郁ｨ茨ｼ・ ((top1={'rank': 1, 'label': '譚ｱ莠ｬ驛ｽ', 'value': 281}))
+笨・PASS  policy-A1: 蜈ｨ蝗ｽ髯､螟・(0陦後′蜷ｫ縺ｾ繧後↑縺・  ((labels=['譚ｱ莠ｬ驛ｽ', '螟ｧ髦ｪ蠎・, '逾槫･亥ｷ晉恁', '蝓ｼ邇臥恁', '蛹玲ｵｷ驕・]))
+笨・PASS  policy-A2: rank_scope=year  ((rank_scope=year))
+笨・PASS  policy-A2: TOP1=譚ｱ莠ｬ驛ｽ 96・・021蜊伜ｹｴ・・ ((top1={'rank': 1, 'label': '譚ｱ莠ｬ驛ｽ', 'value': 96}))
+笨・PASS  policy-A2: year_used=2021  ((year_used=2021))
+笨・PASS  policy-B: rank_scope=trend_base_year  ((rank_scope=trend_base_year))
+笨・PASS  policy-B: rank_year=2021・域怙譁ｰ蟷ｴ閾ｪ蜍包ｼ・ ((rank_year=2021))
+笨・PASS  policy-B: TOP3=譚ｱ莠ｬ驛ｽ,螟ｧ髦ｪ蠎・逾槫･亥ｷ晉恁・・021蟷ｴ蝓ｺ貅厄ｼ・ ((labels=['譚ｱ莠ｬ驛ｽ', '螟ｧ髦ｪ蠎・, '逾槫･亥ｷ晉恁']))
+笨・PASS  policy-B: TOP1蝓ｺ貅門､=96.0・・021蟷ｴ蜊伜ｹｴ蛟､・・ ((top1={'rank': 1, 'label': '譚ｱ莠ｬ驛ｽ', 'value': 96.0}))
+笨・PASS  policy-B: 謗ｨ遘ｻ陦ｨ縺・蟷ｴ蛻・≠繧・ ((trend_lens=[3, 3, 3]))
+笨・PASS  policy-B: 譚ｱ莠ｬ驛ｽ縺ｮ謗ｨ遘ｻ2021蛟､(96.0)縺後ユ繧ｹ繝・2)縺ｨ荳閾ｴ  ((tokyo_2021_in_trend=[96]))
+笨・PASS  fmt_num: 567979.0 -> '567,979'
+笨・PASS  fmt_num: 0.0 -> '0'
+笨・PASS  fmt_num: 12.34 -> '12.34'
+笨・PASS  fmt_num: 12.30 -> '12.3'
+笨・PASS  fmt_num: 12.0 -> '12'
+笨・PASS  fmt_num: 1234.50 -> '1,234.5'
+笨・PASS  fmt_num: None -> '-'
+笨・PASS  fmt_num: float nan -> '-'
+笨・PASS  fmt_num: 雋謨ｰ -567979.0 -> '-567,979'
+笨・PASS  fmt_num: 謨ｴ謨ｰ 100 -> '100'
+笨・PASS  fmt_num: 1.005 -> '1.01' (荳ｸ繧・譯・
+笨・PASS  fmt_num: 1000000.0 -> '1,000,000'
+笨・PASS  trend_summary: intent菫晄戟  ((intent=trend_summary))
+笨・PASS  trend_summary: overview_stats 縺ゅｊ
+笨・PASS  trend_summary: python_trend 縺ゅｊ  ((keys=['蜈ｨ菴難ｼ育ｽｹ謔｣謨ｰ蜷郁ｨ茨ｼ・, '蛹玲ｵｷ驕・, '髱呈｣ｮ', '蟯ｩ謇・]))
+笨・PASS  trend_summary: '蜈ｨ菴・ in python_trend
+笨・PASS  trend_summary: 蟷ｴ謨ｰ=3
+笨・PASS  persona_segment: segments 縺ゅｊ  ((len=1))
+笨・PASS  persona_segment: 霆ｸ=驛ｽ驕灘ｺ懃恁蜷・
+笨・PASS  persona_segment: python_topn 縺ゅｊ
+笨・PASS  strategy_suggest: strategy_facts 縺ゅｊ  ((len=5))
+笨・PASS  strategy_suggest: year_change fact 蟄伜惠
+笨・PASS  strategy_suggest: top_bottom_gap fact 蟄伜惠
+笨・PASS  general_analysis: intent菫晄戟
+笨・PASS  general_analysis: overview_stats 縺ゅｊ
+笨・PASS  general_analysis: segments 縺ゅｊ
+笨・PASS  general_analysis: strategy_facts 縺ゅｊ
+笨・PASS  forced_intent: schema_memory 縺ｪ縺励〒繧・intent=trend_summary  ((intent=trend_summary))
+笨・PASS  forced_intent: target.sheet 縺瑚ｨｭ螳壹＆繧後ｋ
+笨・PASS  forced_intent: value_col 縺瑚ｨｭ螳壹＆繧後ｋ
+笨・PASS  unknown竊暖eneral_analysis: intent螟画鋤  ((intent=general_analysis))
+笨・PASS  unknown竊暖eneral_analysis: 邨先棡縺ｫ繝・・繧ｿ縺ゅｊ
+笨・PASS  trend_summary: 蜈ｨ蟷ｴ繝・・繧ｿ菴ｿ逕ｨ (9陦・  ((rows=9))
+笨・PASS  format_number: 567979.0 -> '567,979'
+笨・PASS  format_number: 12.7 -> '13' (謨ｴ謨ｰ荳ｸ繧・
+笨・PASS  format_number: 12.7 allow_decimal -> '12.7'
+笨・PASS  format_number: None -> '-'
+笨・PASS  format_number: 0 -> '0'
+笨・PASS  T1-trend: 蟷ｴ蛻･蜷郁ｨ医′6蟷ｴ蛻・・繧・ ((years=6, keys=['蜈ｨ菴難ｼ育ｽｹ謔｣謨ｰ蜷郁ｨ茨ｼ・, '蛹玲ｵｷ驕・, '螳ｮ蝓・]))
+笨・PASS  T1-trend: 2016蟷ｴ繝・・繧ｿ縺ゅｊ
+笨・PASS  T1-trend: 2021蟷ｴ繝・・繧ｿ縺ゅｊ
+笨・PASS  T1-trend: trend_metric 縺瑚ｨｭ螳壹＆繧後※縺・ｋ  ((metric=鄂ｹ謔｣謨ｰ))
+笨・PASS  T2-segment: segments 縺後≠繧・
+笨・PASS  T2-segment: 3鄒､縺ｫ蛻・牡縺輔ｌ縺ｦ縺・ｋ  ((n_segments=3))
+笨・PASS  T2-segment: 荳贋ｽ咲ｾ､縺ｫ mean 縺後≠繧・ ((mean=1100))
+笨・PASS  T2-segment: 荳贋ｽ咲ｾ､縺ｮ mean > 荳倶ｽ咲ｾ､縺ｮ mean
+笨・PASS  T2-segment: 荳贋ｽ咲ｾ､縺ｫ members 縺後≠繧・
+笨・PASS  T2-segment: member 縺ｫ label 縺後≠繧・
+笨・PASS  T2-segment: member 縺ｫ value 縺後≠繧具ｼ井ｻｶ謨ｰ縺ｧ縺ｪ縺乗欠讓吝､・・ ((value=1100))
+笨・PASS  T3a-strategy: strategy_insufficient 縺ｧ縺ｪ縺・
+笨・PASS  T3a-strategy: strategy_facts 縺後≠繧・ ((n_facts=5))
+笨・PASS  T3a-strategy: trend_facts 縺後≠繧・
+笨・PASS  T3a-strategy: segment_facts 縺後≠繧・
+笨・PASS  T3a-strategy: year_change fact 縺ゅｊ
+笨・PASS  T3a-strategy: segment_gap fact 縺ゅｊ
+笨・PASS  T3b-strategy: v1.0 縺ｧ evidence_level=weak (trend髱樒ｩｺ)  ((lv=weak))
+笨・PASS  T3b-strategy: strategy_debug_meta 蟄伜惠
+笨・PASS  T3b-strategy: reasons 縺檎ｩｺ縺ｧ縺ｪ縺・ ((reasons=['蟷ｴ谺｡謗ｨ遘ｻ繝・・繧ｿ縺・蟷ｴ蛻・ｻ･荳雁ｿ・ｦ√〒縺呻ｼ育樟蝨ｨ 0蟷ｴ蛻・ｼ・, '譛譁ｰ蟷ｴ縺檎音螳壹〒縺阪※縺・∪縺帙ｓ', '邇・欠讓呻ｼ育ｽｹ謔｣邇・ASR・峨′蟄伜惠縺励↑縺・◆繧√∽ｻｶ謨ｰ縺ｮ縺ｿ縺ｮ蛻・梵縺ｧ縺・]))
+笨・PASS  facts_sufficient: 蜊∝・縺ｪ繝・・繧ｿ縺ｧ ok=True
+笨・PASS  facts_sufficient: reasons 縺檎ｩｺ
+笨・PASS  facts_sufficient: 遨ｺ繝・・繧ｿ縺ｧ ok=False
+笨・PASS  facts_sufficient: 隍・焚 reasons  ((n=4))
+笨・PASS  T4-schema_summary: 繝・く繧ｹ繝医′遨ｺ縺ｧ縺ｪ縺・ ((len=89))
+笨・PASS  T4-schema_summary: 謖・ｨ吶′蜷ｫ縺ｾ繧後ｋ  ((text=驛ｽ驕灘ｺ懃恁蛻･縺後ｓ鄂ｹ謔｣謨ｰ 窶・2016・・021蟷ｴ縺ｮ繝・・繧ｿ
+
+棟 **謖・ｨ・** 蜈ｨ蟷ｴ鮨｢, 0-14豁ｳ
+
+東 **譌｢螳壽欠讓・** 蜈ｨ蟷ｴ鮨｢
+
+寮 蝨ｰ蝓・ 驛ｽ驕灘ｺ懃恁逡ｪ蜿ｷ
+
+套 蟷ｴ谺｡: 蟷ｴ))
+笨・PASS  T4-schema_summary: 蟷ｴ谺｡霆ｸ縺悟性縺ｾ繧後ｋ
+笨・PASS  T4-schema_summary: 遨ｺSM 竊・遨ｺ譁・ｭ怜・
+笨・PASS  T4-schema_summary: None 竊・遨ｺ譁・ｭ怜・
+笨・PASS  T5a-trend: 蟷ｴ蛻励↑縺・竊・data_insufficient
+笨・PASS  T5a-trend: 荳崎ｶｳ繝｡繝・そ繝ｼ繧ｸ  ((msg=蟷ｴ谺｡謗ｨ遘ｻ蛻・梵縺ｫ蠢・ｦ√↑蟷ｴ谺｡繝・・繧ｿ縺御ｸ崎ｶｳ縺励※縺・∪縺・)
+笨・PASS  T5b-trend: 蟷ｴ1遞ｮ鬘・竊・data_insufficient
+笨・PASS  T6a-segment: 繧ｫ繝・ざ繝ｪ縺ｪ縺・竊・data_insufficient
+笨・PASS  T6a-segment: 荳崎ｶｳ繝｡繝・そ繝ｼ繧ｸ  ((msg=繧ｻ繧ｰ繝｡繝ｳ繝亥・譫舌↓蠢・ｦ√↑繧ｫ繝・ざ繝ｪ繝・・繧ｿ縺御ｸ崎ｶｳ縺励※縺・∪縺・)
+笨・PASS  T6b-segment: 謖・ｨ吶↑縺・竊・譌ｩ譛溘Μ繧ｿ繝ｼ繝ｳ(warning)  ((warnings=['謖・ｨ吝・縺瑚ｦ九▽縺九ｊ縺ｾ縺帙ｓ']))
+笨・PASS  T7-rate_col: '鄂ｹ謔｣邇・ 竊・True
+笨・PASS  T7-rate_col: 'ASR' 竊・True
+笨・PASS  T7-rate_col: '10荳・ｺｺ蟇ｾ' 竊・True
+笨・PASS  T7-rate_col: '蜑ｲ蜷・ 竊・True
+笨・PASS  T7-rate_col: '蜈ｨ蟷ｴ鮨｢' 竊・False
+笨・PASS  T7-rate_col: '鄂ｹ謔｣謨ｰ' 竊・False
+笨・PASS  T8-render_insuf: 笞・・縺悟性縺ｾ繧後ｋ  ((answer=## 笞・・蟷ｴ谺｡謗ｨ遘ｻ蛻・梵縺ｫ蠢・ｦ√↑蟷ｴ谺｡繝・・繧ｿ縺御ｸ崎ｶｳ縺励※縺・∪縺・
+
+- 蟷ｴ谺｡蛻励′隕九▽縺九ｊ縺ｾ縺帙ｓ
+
+繝・・繧ｿ縺ｮ讒矩繝ｻ蛻怜錐繧偵＃遒ｺ隱阪＞縺溘□縺上°縲∝挨縺ｮ繝・・繧ｿ繧偵い繝・・繝ｭ繝ｼ繝峨＠縺ｦ縺・)
+笨・PASS  T8-render_insuf: 荳崎ｶｳ繝｡繝・そ繝ｼ繧ｸ蜷ｫ繧
+笨・PASS  S1-count_only: count_only=True  ((strategy_quality={'metric_type': 'count', 'scope': 'regional', 'count_only': True, 'needs_rate_or_asr': True, 'no_risk_axis': True, 'available_axes': ['prefecture', 'year'], 'banned_words': ['髮・ｸｭ驟榊・', '蜆ｪ蜈磯・蛻・, '驥咲せ驟榊・', '繝ｪ繧ｽ繝ｼ繧ｹ髮・ｸｭ', '鬮倥Μ繧ｹ繧ｯ', '菴弱Μ繧ｹ繧ｯ', '繝ｪ繧ｹ繧ｯ縺碁ｫ倥＞', '繝ｪ繧ｹ繧ｯ縺御ｽ弱＞', '鄂ｹ謔｣繝ｪ繧ｹ繧ｯ', '蜊ｱ髯ｺ', '繝上う繝ｪ繧ｹ繧ｯ螻､', '鬮倥Μ繧ｹ繧ｯ螻､', '繝ｪ繧ｹ繧ｯ螻､', '鬮倬ｽ｢閠・ｱ､', '闍･蟷ｴ螻､', '逕ｷ諤ｧ縺ｫ螟壹＞', '螂ｳ諤ｧ縺ｫ螟壹＞', '鬮倬ｽ｢閠・ｯｾ遲・, '闍･蟷ｴ閠・ｯｾ遲・, '闍･蟷ｴ閠・, '鬮倬ｽ｢閠・↓螟壹＞', '闍･蟷ｴ閠・↓螟壹＞', '蟷ｴ鮨｢螻､蛻･', '荳紋ｻ｣蛻･'], 'banned_logic': ['莉ｶ謨ｰ縺ｮ螟壼ｯ｡縺縺代〒蝨ｰ蝓溷━蜈磯・ｽ阪ｒ莉倥￠繧九％縺ｨ・井ｺｺ蜿｣蟾ｮ繧堤┌隕悶＠縺滄・蛻・ｼ・, '莉ｶ謨ｰ縺ｮ縺ｿ縺ｧ鄂ｹ謔｣繝ｪ繧ｹ繧ｯ縺ｮ鬮倅ｽ弱ｒ謗ｨ螳壹☆繧九％縺ｨ', '蟷ｴ鮨｢繝ｻ諤ｧ蛻･繝ｻ驛ｨ菴阪ョ繝ｼ繧ｿ縺檎┌縺・憾諷九〒繝ｪ繧ｹ繧ｯ螻､繧呈耳貂ｬ縺吶ｋ縺薙→', '蟷ｴ鮨｢髫守ｴ壹ョ繝ｼ繧ｿ縺檎┌縺・憾諷九〒迚ｹ螳壼ｹｴ鮨｢螻､縺ｸ縺ｮ譁ｽ遲悶ｒ謠先｡医☆繧九％縺ｨ', '莉ｶ謨ｰ繝ｩ繝ｳ繧ｭ繝ｳ繧ｰ縺ｮ縺ｿ縺ｧ譁ｽ遲悶・蝨ｰ蝓溷━蜈磯・ｽ阪ｒ豎ｺ繧√ｋ縺薙→・育紫繝ｻASR縺後↑縺・◆繧∽ｺｺ蜿｣隕乗ｨ｡繝舌う繧｢繧ｹ繧呈賜髯､縺ｧ縺阪↑縺・ｼ・], 'quality_notes': ['菴ｿ逕ｨ謖・ｨ吶′莉ｶ謨ｰ(count)縺ｮ縺ｿ縺ｧ縺吶ょ現逋る怙隕・㍼縺ｮ蜿り・欠讓吶→縺励※謇ｱ縺・∪縺吶らｽｹ謔｣繝ｪ繧ｹ繧ｯ縺ｮ謗ｨ螳夲ｼ磯ｫ倥＞/菴弱＞・峨・遖∵ｭ｢縺ｧ縺吶・, '蟷ｴ鮨｢繝ｻ諤ｧ蛻･繝ｻ驛ｨ菴阪・霆ｸ縺後↑縺・◆繧√√Μ繧ｹ繧ｯ螻､縺ｮ迚ｹ螳壹・縺ｧ縺阪∪縺帙ｓ縲・]}))
+笨・PASS  S1-count_only: needs_rate_or_asr=True
+笨・PASS  S1-count_only: banned_words 縺ｫ '髮・ｸｭ驟榊・' 蜷ｫ繧  ((banned=['髮・ｸｭ驟榊・', '蜆ｪ蜈磯・蛻・, '驥咲せ驟榊・', '繝ｪ繧ｽ繝ｼ繧ｹ髮・ｸｭ', '鬮倥Μ繧ｹ繧ｯ', '菴弱Μ繧ｹ繧ｯ', '繝ｪ繧ｹ繧ｯ縺碁ｫ倥＞', '繝ｪ繧ｹ繧ｯ縺御ｽ弱＞', '鄂ｹ謔｣繝ｪ繧ｹ繧ｯ', '蜊ｱ髯ｺ', '繝上う繝ｪ繧ｹ繧ｯ螻､', '鬮倥Μ繧ｹ繧ｯ螻､', '繝ｪ繧ｹ繧ｯ螻､', '鬮倬ｽ｢閠・ｱ､', '闍･蟷ｴ螻､', '逕ｷ諤ｧ縺ｫ螟壹＞', '螂ｳ諤ｧ縺ｫ螟壹＞', '鬮倬ｽ｢閠・ｯｾ遲・, '闍･蟷ｴ閠・ｯｾ遲・, '闍･蟷ｴ閠・, '鬮倬ｽ｢閠・↓螟壹＞', '闍･蟷ｴ閠・↓螟壹＞', '蟷ｴ鮨｢螻､蛻･', '荳紋ｻ｣蛻･']))
+笨・PASS  S1-count_only: quality_notes 縺碁撼遨ｺ
+笨・PASS  S2-rate: metric_type=rate  ((metric_type=rate))
+笨・PASS  S2-rate: count_only=False
+笨・PASS  S2-rate: banned_words 縺ｫ '髮・ｸｭ驟榊・' 蜷ｫ縺ｾ縺ｪ縺・
+笨・PASS  S3-asr: metric_type=asr  ((metric_type=asr))
+笨・PASS  S3-asr: count_only=False
+笨・PASS  S4-no_risk: no_risk_axis=True  ((no_risk_axis=True))
+笨・PASS  S4-no_risk: banned_words 縺ｫ '繝上う繝ｪ繧ｹ繧ｯ螻､' 蜷ｫ繧  ((banned=['髮・ｸｭ驟榊・', '蜆ｪ蜈磯・蛻・, '驥咲せ驟榊・', '繝ｪ繧ｽ繝ｼ繧ｹ髮・ｸｭ', '鬮倥Μ繧ｹ繧ｯ', '菴弱Μ繧ｹ繧ｯ', '繝ｪ繧ｹ繧ｯ縺碁ｫ倥＞', '繝ｪ繧ｹ繧ｯ縺御ｽ弱＞', '鄂ｹ謔｣繝ｪ繧ｹ繧ｯ', '蜊ｱ髯ｺ', '繝上う繝ｪ繧ｹ繧ｯ螻､', '鬮倥Μ繧ｹ繧ｯ螻､', '繝ｪ繧ｹ繧ｯ螻､', '鬮倬ｽ｢閠・ｱ､', '闍･蟷ｴ螻､', '逕ｷ諤ｧ縺ｫ螟壹＞', '螂ｳ諤ｧ縺ｫ螟壹＞', '鬮倬ｽ｢閠・ｯｾ遲・, '闍･蟷ｴ閠・ｯｾ遲・, '闍･蟷ｴ閠・, '鬮倬ｽ｢閠・↓螟壹＞', '闍･蟷ｴ閠・↓螟壹＞', '蟷ｴ鮨｢螻､蛻･', '荳紋ｻ｣蛻･']))
+笨・PASS  S4-no_risk: banned_words 縺ｫ '鬮倬ｽ｢閠・ｱ､' 蜷ｫ繧
+笨・PASS  S5-with_sex: no_risk_axis=False  ((no_risk_axis=False))
+笨・PASS  S5-with_sex: banned_words 縺ｫ '繝上う繝ｪ繧ｹ繧ｯ螻､' 蜷ｫ縺ｾ縺ｪ縺・
+笨・PASS  S-classify: '鄂ｹ謔｣謨ｰ' 竊・count
+笨・PASS  S-classify: '鄂ｹ謔｣邇・ 竊・rate
+笨・PASS  S-classify: 'ASR' 竊・asr
+笨・PASS  S-classify: '蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・ 竊・asr
+笨・PASS  S-classify: 'age_adjusted_rate' 竊・asr
+笨・PASS  S-classify: '蜈ｨ蟷ｴ鮨｢' 竊・count
+笨・PASS  S-classify: '' (遨ｺ) 竊・count
+笨・PASS  S-resolve: 鄂ｹ謔｣謨ｰ 竊・蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・asr)縺悟━蜈・ ((col=蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・ type=asr))
+笨・PASS  S-resolve: 蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・竊・縺昴・縺ｾ縺ｾ(asr)
+笨・PASS  G1-guide: status=insufficient
+笨・PASS  G1-guide: missing_data 縺ｫ '鄂ｹ謔｣邇・ 蜷ｫ繧  ((missing=['鄂ｹ謔｣邇・∪縺溘・蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・SR・・, '蟷ｴ鮨｢繝ｻ諤ｧ蛻･繝ｻ驛ｨ菴阪・蜀・ｨｳ繝・・繧ｿ', '莠ｺ蜿｣繝・・繧ｿ']))
+笨・PASS  G1-guide: missing_data 縺ｫ '蟷ｴ鮨｢' 蜷ｫ繧
+笨・PASS  G1-guide: missing_data 縺ｫ '莠ｺ蜿｣' 蜷ｫ繧
+笨・PASS  G1-guide: reasons 3莉ｶ莉･荳・ ((n_reasons=3))
+笨・PASS  G1-guide: how_to_add 3莉ｶ莉･荳・ ((n_methods=3))
+笨・PASS  G1-guide: alternatives 髱樒ｩｺ
+笨・PASS  G1-guide: recommended_sources 髱樒ｩｺ
+笨・PASS  G2-guide: missing_data 遨ｺ  ((missing=[]))
+笨・PASS  G3-guide: '蟷ｴ鮨｢' 縺・missing 縺ｫ辟｡縺・ｼ・ex縺後≠繧九・縺ｧ no_risk_axis 縺ｧ縺ｯ縺ｪ縺・ｼ・ ((missing=['鄂ｹ謔｣邇・∪縺溘・蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・SR・・, '莠ｺ蜿｣繝・・繧ｿ']))
+笨・PASS  G3-guide: '鄂ｹ謔｣邇・ 縺・missing 縺ｫ縺ゅｋ
+笨・PASS  G4-guide: 譎らｳｻ蛻嶺ｸ崎ｶｳ縺・missing 縺ｫ蜷ｫ縺ｾ繧後ｋ  ((missing=['鄂ｹ謔｣邇・∪縺溘・蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・SR・・, '蟷ｴ鮨｢繝ｻ諤ｧ蛻･繝ｻ驛ｨ菴阪・蜀・ｨｳ繝・・繧ｿ', '莠ｺ蜿｣繝・・繧ｿ', '隍・焚蟷ｴ縺ｫ繧上◆繧区凾邉ｻ蛻励ョ繝ｼ繧ｿ']))
+笨・PASS  G5-response: '荳崎ｶｳ縺励※縺・ｋ繝・・繧ｿ' 繧ｻ繧ｯ繧ｷ繝ｧ繝ｳ縺ゅｊ  ((response[:200]=## 笞・・謌ｦ逡･謠先｡医↓蠢・ｦ√↑譬ｹ諡繝・・繧ｿ縺御ｸ崎ｶｳ縺励※縺・∪縺・
+
+莉･荳九・轤ｹ縺御ｸ崎ｶｳ縺励※縺・ｋ縺溘ａ縲∽ｿ｡鬆ｼ諤ｧ縺ｮ鬮倥＞譁ｽ遲悶ｒ謠先｡医〒縺阪∪縺帙ｓ・・
+
+- 蟷ｴ谺｡謗ｨ遘ｻ繝・・繧ｿ縺・蟷ｴ蛻・ｻ･荳雁ｿ・ｦ√〒縺・
+
+### 搭 荳崎ｶｳ縺励※縺・ｋ繝・・繧ｿ
+
+- **鄂ｹ謔｣邇・∪縺溘・蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・SR・・*
+- **蟷ｴ鮨｢繝ｻ諤ｧ蛻･繝ｻ驛ｨ菴阪・蜀・ｨｳ繝・・繧ｿ**
+- **莠ｺ蜿｣繝・・繧ｿ**
+
+### 笶・縺ｪ縺懷ｿ・ｦ√°
+
+1. 鄂ｹ謔｣謨ｰ・井ｻｶ謨ｰ・峨・莠ｺ蜿｣隕乗ｨ｡縺ｮ蠖ｱ髻ｿ繧堤峩謗･蜿励￠繧九◆繧√∝慍蝓滄俣))
+笨・PASS  G5-response: '縺ｪ縺懷ｿ・ｦ√°' 繧ｻ繧ｯ繧ｷ繝ｧ繝ｳ縺ゅｊ
+笨・PASS  G5-response: '霑ｽ蜉譁ｹ豕・ 繧ｻ繧ｯ繧ｷ繝ｧ繝ｳ縺ゅｊ
+笨・PASS  G5-response: '謗ｨ螂ｨ繝・・繧ｿ繧ｽ繝ｼ繧ｹ' 繧ｻ繧ｯ繧ｷ繝ｧ繝ｳ縺ゅｊ
+笨・PASS  G5-response: '莉｣譖ｿ蛻・梵' 繧ｻ繧ｯ繧ｷ繝ｧ繝ｳ縺ゅｊ
+笨・PASS  G5-response: 繧ｬ繧､繝峨↑縺礼沿縺ｨ縺ｮ蟾ｮ: 繧ｬ繧､繝我ｻ倥″縺ｯ '謗ｨ螂ｨ' 繧貞性繧
+笨・PASS  G6-response: 譌ｧ繝輔か繝ｼ繝ｫ繝舌ャ繧ｯ: '遒ｺ隱堺ｺ矩・ 繧ｻ繧ｯ繧ｷ繝ｧ繝ｳ縺ゅｊ  ((response[:200]=## 笞・・謌ｦ逡･謠先｡医↓蠢・ｦ√↑譬ｹ諡繝・・繧ｿ縺御ｸ崎ｶｳ縺励※縺・∪縺・
+
+莉･荳九・轤ｹ縺御ｸ崎ｶｳ縺励※縺・ｋ縺溘ａ縲∽ｿ｡鬆ｼ諤ｧ縺ｮ鬮倥＞譁ｽ遲悶ｒ謠先｡医〒縺阪∪縺帙ｓ・・
+
+- 蟷ｴ谺｡謗ｨ遘ｻ繝・・繧ｿ縺・蟷ｴ蛻・ｻ･荳雁ｿ・ｦ√〒縺・
+
+### 庁 荳崎ｶｳ繧定｣懊≧縺溘ａ縺ｮ縺皮｢ｺ隱堺ｺ矩・
+
+1. 繝・・繧ｿ縺ｫ蟷ｴ谺｡蛻暦ｼ亥ｹｴ/year/險ｺ譁ｭ蟷ｴ縺ｪ縺ｩ・峨・蜷ｫ縺ｾ繧後※縺・∪縺吶°・・隍・焚蟷ｴ縺ｮ繝・・繧ｿ繧偵い繝・・繝ｭ繝ｼ繝峨＠縺ｦ縺上□縺輔＞縲・)
+笨・PASS  G7-pipeline: insufficiency_guide 縺・result 縺ｫ蟄伜惠  ((keys=['status', 'scope', 'missing_data', 'reasons', 'how_to_add', 'alternatives', 'recommended_sources', 'benefits_after_add', 'app_navigation', 'can_propose', 'cannot_propose', 'join_keys', 'join_key_note']))
+笨・PASS  M1-detect: asr=True  ((result={'asr': True, 'rate': True, 'count': True, 'best_type': 'asr', 'best_col': '蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・, 'best_sheet': 'Sheet2', 'details': [{'sheet': 'Sheet1', 'col': '鄂ｹ謔｣謨ｰ', 'type': 'count'}, {'sheet': 'Sheet1', 'col': '鄂ｹ謔｣邇・, 'type': 'rate'}, {'sheet': 'Sheet2', 'col': '蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・, 'type': 'asr'}]}))
+笨・PASS  M1-detect: rate=True
+笨・PASS  M1-detect: count=True
+笨・PASS  M1-detect: best_type=asr
+笨・PASS  M1-detect: details 縺ｫ 3 莉ｶ  ((n_details=3))
+笨・PASS  M2-detect: best_type=count
+笨・PASS  M2-detect: asr=False
+笨・PASS  M2-detect: rate=False
+笨・PASS  M3-upgrade: value_col 縺檎ｽｹ謔｣謨ｰ竊貞ｹｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・↓蛻・崛  ((used=蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・)
+笨・PASS  M3-upgrade: metric_upgraded=True
+笨・PASS  M3-upgrade: original_value_col=鄂ｹ謔｣謨ｰ
+笨・PASS  M3-upgrade: metric_type=asr  ((mt=asr))
+笨・PASS  M3-upgrade: count_only=False
+笨・PASS  M3-upgrade: selected_metric.type=asr
+笨・PASS  M4-upgrade: value_col 縺檎ｽｹ謔｣謨ｰ竊堤ｽｹ謔｣邇・↓蛻・崛  ((used=鄂ｹ謔｣邇・)
+笨・PASS  M4-upgrade: metric_type=rate
+笨・PASS  M5-no_upgrade: value_col=蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・縺ｮ縺ｾ縺ｾ
+笨・PASS  M5-no_upgrade: metric_upgraded 縺ｯ True 縺ｧ縺ｪ縺・
+笨・PASS  M6-count_insuf: metric_to_use=count
+笨・PASS  M6-count_insuf: available asr=False  ((avail={'asr': False, 'rate': False, 'count': True, 'best_type': 'count', 'best_col': '鄂ｹ謔｣謨ｰ', 'best_sheet': '_single', 'details': [{'sheet': '_single', 'col': '鄂ｹ謔｣謨ｰ', 'type': 'count'}]}))
+笨・PASS  M7-cross_sheet: value_col 縺悟ｹｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・↓蛻・崛  ((used=蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・)
+笨・PASS  M7-cross_sheet: used_sheet 縺窟SR繧ｷ繝ｼ繝医↓蛻・崛  ((sheet=ASR繧ｷ繝ｼ繝・)
+笨・PASS  M7-cross_sheet: metric_upgraded=True
+笨・PASS  M7-cross_sheet: strategy_metric_type=asr  ((mt=asr))
+笨・PASS  EV1: rate+region+year+pop+ok 竊・strong  (lv=strong)
+笨・PASS  EV2: asr+region+year+ok 竊・strong  (lv=strong)
+笨・PASS  EV3: count+region+year+ok 竊・medium  (lv=medium)
+笨・PASS  EV4: count+region 縺ｮ縺ｿ 竊・weak  (lv=weak)
+笨・PASS  EV5: count+facts遨ｺ 竊・insufficient  (lv=insufficient)
+笨・PASS  EV5b: count+facts譛・竊・weak  (lv=weak)
+笨・PASS  EV6: rate 縺縺・facts_ok=False 竊・weak  (lv=weak)
+笨・PASS  EV7: count+region+year+ok(pop辟｡) 竊・medium  (lv=medium)
+笨・PASS  EV8: strategy_evidence_level 縺瑚ｨｭ螳壹＆繧後ｋ  ((lv=medium))
+笨・PASS  EV8: count+region+year 竊・medium  ((lv=medium))
+笨・PASS  EV8: evidence_note 縺瑚ｨｭ螳壹＆繧後ｋ  ((note=窶ｻ蛹ｻ逋る怙隕・㍼蜿り・欠讓吶・繝ｼ繧ｹ蛻・梵・育ｽｹ謔｣邇・欠讓呎耳螂ｨ・・)
+笨・PASS  EV8: strategy_facts 縺檎ｩｺ縺ｧ縺ｪ縺・(medium 縺ｧ繧ら函謌・  ((n_facts=5))
+笨・PASS  EV8: strategy_debug_meta 縺瑚ｨｭ螳壹＆繧後ｋ (v1.0)  ((meta=<class 'dict'>))
+笨・PASS  EV9: rate+region+year 竊・strong  ((lv=strong))
+笨・PASS  EV9: evidence_note (strong rate/asr)  ((note=笨・莠ｺ蜿｣繝ｻ蟷ｴ鮨｢陬懈ｭ｣貂医∩・育紫/ASR繝吶・繧ｹ・・)
+笨・PASS  EV10: axes遨ｺ+count(3cat) 竊・weak  ((lv=weak))
+笨・PASS  EV10: weak 縺ｧ繧・strategy_facts 縺檎函謌舌＆繧後ｋ  ((facts=[{'type': 'top_bottom_gap', 'top_label': 'C', 'top_value': 300, 'bottom_label': 'A', 'bottom_value': 100, 'gap_ratio': 3.0}, {'type': 'segment_gap', 'top_segment': '荳贋ｽ咲ｾ､・井ｸ贋ｽ・3%・・, 'top_mean': 300, 'bottom_segment': '荳倶ｽ咲ｾ､・井ｸ倶ｽ・3%・・, 'bottom_mean': 100, 'diff_pct': 200.0}, {'type': 'variability', 'column': '莉ｶ謨ｰ', 'mean': 200, 'std': 100, 'cv_pct': 50.0}]))
+笨・PASS  EV10: evidence_note 縺ｫ蜿り・耳螳壹′蜷ｫ縺ｾ繧後ｋ  ((note=窶ｻ蜿り・耳螳夲ｼ育ｽｹ謔｣邇・欠讓吶ｒ霑ｽ蜉縺吶ｋ縺ｨ邊ｾ蠎ｦ蜷台ｸ奇ｼ・)
+笨・PASS  EV11: count+medium 竊・population_recommendation 險ｭ螳・ ((rec=莠ｺ蜿｣蟾ｮ陬懈ｭ｣縺ｮ縺溘ａ莠ｺ蜿｣繝・・繧ｿ霑ｽ蜉繧呈耳螂ｨ))
+笨・PASS  EV12: LABELS 縺ｫ strong/medium/weak/insufficient 蜈ｨ蟄伜惠
+笨・PASS  EV13: facts遨ｺ 竊・insufficient  (lv=insufficient)
+笨・PASS  EV14: trend遨ｺ+segment譛・竊・insufficient 縺ｧ縺ｯ縺ｪ縺・ (lv=medium)
+笨・PASS  EV15: asrW+region+year+ok 竊・strong  (lv=strong)
+笨・PASS  EV16: asrJ+region+year+ok 竊・strong  (lv=strong)
+笨・PASS  EV17a: 蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・荳也阜) 竊・asrW
+笨・PASS  EV17b: ASR-J(譏ｭ蜥・0蟷ｴ) 竊・asrJ
+笨・PASS  EV17c: 蟷ｴ鮨｢隱ｿ謨ｴ邇・竊・asr
+笨・PASS  EV17d: 鄂ｹ謔｣邇・竊・rate
+笨・PASS  EV17e: 鄂ｹ謔｣謨ｰ 竊・count
+笨・PASS  EV18a: asr 竊・True
+笨・PASS  EV18b: asrW 竊・True
+笨・PASS  EV18c: asrJ 竊・True
+笨・PASS  EV18d: rate 竊・True
+笨・PASS  EV18e: count 竊・False
+笨・PASS  EV19: _METRIC_PRIORITY 縺ｫ5隕∫ｴ
+笨・PASS  EV20a: count+region+year 竊・medium  ((lv=medium))
+笨・PASS  EV20b: count 竊・荳贋ｽ咲ｾ､繝ｩ繝吶Ν  (seg_names=['荳贋ｽ咲ｾ､・井ｸ贋ｽ・3%・・, '荳ｭ菴咲ｾ､・井ｸｭ螟ｮ蛟､蟶ｯ・・, '荳倶ｽ咲ｾ､・井ｸ倶ｽ・3%・・])
+笨・PASS  EV20c: 邨ｱ荳繝ｩ繝吶Ν・域立繝ｪ繧ｹ繧ｯ/髴隕∝玄蛻･縺ｪ縺暦ｼ・ (seg_names=['荳贋ｽ咲ｾ､・井ｸ贋ｽ・3%・・, '荳ｭ菴咲ｾ､・井ｸｭ螟ｮ蛟､蟶ｯ・・, '荳倶ｽ咲ｾ､・井ｸ倶ｽ・3%・・])
+笨・PASS  EV20d: count 竊・荳倶ｽ咲ｾ､繝ｩ繝吶Ν  (seg_names=['荳贋ｽ咲ｾ､・井ｸ贋ｽ・3%・・, '荳ｭ菴咲ｾ､・井ｸｭ螟ｮ蛟､蟶ｯ・・, '荳倶ｽ咲ｾ､・井ｸ倶ｽ・3%・・])
+笨・PASS  EV21a: rate 竊・strong  ((lv=strong))
+笨・PASS  EV21b: rate 竊・荳贋ｽ咲ｾ､繝ｩ繝吶Ν  (seg_names=['荳贋ｽ咲ｾ､・井ｸ贋ｽ・3%・・, '荳ｭ菴咲ｾ､・井ｸｭ螟ｮ蛟､蟶ｯ・・, '荳倶ｽ咲ｾ､・井ｸ倶ｽ・3%・・])
+笨・PASS  EV21c: 邨ｱ荳繝ｩ繝吶Ν・域立繝ｪ繧ｹ繧ｯ/髴隕∝玄蛻･縺ｪ縺暦ｼ・ (seg_names=['荳贋ｽ咲ｾ､・井ｸ贋ｽ・3%・・, '荳ｭ菴咲ｾ､・井ｸｭ螟ｮ蛟､蟶ｯ・・, '荳倶ｽ咲ｾ､・井ｸ倶ｽ・3%・・])
+笨・PASS  EV22: 繧ｫ繝・ざ繝ｪ<3 竊・segment遨ｺ  ((segs=[]))
+笨・PASS  EV23a: 蜊伜ｹｴ 竊・facts_ok=False  ((ok=False, reasons=['蟷ｴ谺｡謗ｨ遘ｻ繝・・繧ｿ縺・蟷ｴ蛻・ｻ･荳雁ｿ・ｦ√〒縺呻ｼ育樟蝨ｨ 1蟷ｴ蛻・ｼ・]))
+笨・PASS  EV23b: 蜊伜ｹｴ 竊・蟷ｴ谺｡謗ｨ遘ｻ荳崎ｶｳ逅・罰縺ゅｊ  ((reasons=['蟷ｴ谺｡謗ｨ遘ｻ繝・・繧ｿ縺・蟷ｴ蛻・ｻ･荳雁ｿ・ｦ√〒縺呻ｼ育樟蝨ｨ 1蟷ｴ蛻・ｼ・]))
+笨・PASS  EV24a: count skeleton 3繧ｻ繧ｰ繝｡繝ｳ繝・ ((n=3))
+笨・PASS  EV24b: count skeleton[0] 縺ｫ萓帷ｵｦ菴灘宛蜷ｫ繧  ((proposals=['鬮倬怙隕∝慍蝓溘∈縺ｮ蛹ｻ逋ゆｾ帷ｵｦ菴灘宛縺ｮ遒ｺ隱阪・諡｡蜈・ｼ亥現逋よｩ滄未謨ｰ繝ｻ蟆る摩蛹ｻ謨ｰ縺ｮ蜈・ｶｳ迥ｶ豕∵滑謠｡・・, '蜿苓ｨｺ繝ｻ讀懆ｨｺ繧｢繧ｯ繧ｻ繧ｹ縺ｮ邯ｭ謖√・謾ｹ蝟・ｼ亥ｾ・ｩ滓凾髢鍋洒邵ｮ繝ｻ莠育ｴ・ｽ灘宛譛驕ｩ蛹厄ｼ・]))
+笨・PASS  EV24c: rate skeleton[0] 縺ｫ讀懆ｨｺ蟆守ｷ壼性繧  ((proposals=['鬮倥Μ繧ｹ繧ｯ蝨ｰ蝓溘∈縺ｮ驥咲せ逧・↑讀懆ｨｺ蟆守ｷ壹・謨ｴ蛯呻ｼ域､懆ｨｺ邇・髄荳翫く繝｣繝ｳ繝壹・繝ｳ・・, '邊ｾ蟇・､懈渊縺ｮ蜿苓ｨｺ邇・髄荳頑命遲厄ｼ井ｺ梧ｬ｡讀懆ｨｺ縺ｸ縺ｮ繧｢繧ｯ繧ｻ繧ｹ謾ｹ蝟・ｼ・]))
+笨・PASS  EV25a: benefits_after_add 繝輔ぅ繝ｼ繝ｫ繝牙ｭ伜惠  ((type=<class 'list'>))
+笨・PASS  EV25b: app_navigation 繝輔ぅ繝ｼ繝ｫ繝牙ｭ伜惠  ((nav=['縲交沒・繝輔ぃ繧､繝ｫ霑ｽ蜉縲阪°繧韻SV/Excel繧偵い繝・・繝ｭ繝ｼ繝峨☆繧九→閾ｪ蜍慕ｵ仙粋縺輔ｌ縺ｾ縺・, '邨仙粋蠕後・蜷後§蛻・梵繝懊ち繝ｳ縺ｧ蜀榊・譫舌〒縺阪∪縺・]))
+笨・PASS  EV26a: count 竊・謨ｴ謨ｰ
+笨・PASS  EV26b: rate 竊・蟆乗焚1譯・
+笨・PASS  EV26c: metric_type=asr 竊・蟆乗焚1譯・
+笨・PASS  EV26d: _format_number count 竊・謨ｴ謨ｰ
+笨・PASS  EV26e: _format_number rate 竊・蟆乗焚1譯・
+笨・PASS  EV26f: _format_number asrW 竊・蟆乗焚1譯・
+笨・PASS  EV27a: count_only=True
+笨・PASS  EV27b: banned_words 縺ｫ鬮倥Μ繧ｹ繧ｯ蜷ｫ繧  ((banned=['髮・ｸｭ驟榊・', '蜆ｪ蜈磯・蛻・, '驥咲せ驟榊・', '繝ｪ繧ｽ繝ｼ繧ｹ髮・ｸｭ', '鬮倥Μ繧ｹ繧ｯ', '菴弱Μ繧ｹ繧ｯ', '繝ｪ繧ｹ繧ｯ縺碁ｫ倥＞', '繝ｪ繧ｹ繧ｯ縺御ｽ弱＞', '鄂ｹ謔｣繝ｪ繧ｹ繧ｯ', '蜊ｱ髯ｺ', '繝上う繝ｪ繧ｹ繧ｯ螻､', '鬮倥Μ繧ｹ繧ｯ螻､', '繝ｪ繧ｹ繧ｯ螻､', '鬮倬ｽ｢閠・ｱ､', '闍･蟷ｴ螻､', '逕ｷ諤ｧ縺ｫ螟壹＞', '螂ｳ諤ｧ縺ｫ螟壹＞', '鬮倬ｽ｢閠・ｯｾ遲・, '闍･蟷ｴ閠・ｯｾ遲・, '闍･蟷ｴ閠・, '鬮倬ｽ｢閠・↓螟壹＞', '闍･蟷ｴ閠・↓螟壹＞', '蟷ｴ鮨｢螻､蛻･', '荳紋ｻ｣蛻･']))
+笨・PASS  EV27c: banned_words 縺ｫ繝ｪ繧ｹ繧ｯ縺碁ｫ倥＞蜷ｫ繧  ((banned=['髮・ｸｭ驟榊・', '蜆ｪ蜈磯・蛻・, '驥咲せ驟榊・', '繝ｪ繧ｽ繝ｼ繧ｹ髮・ｸｭ', '鬮倥Μ繧ｹ繧ｯ', '菴弱Μ繧ｹ繧ｯ', '繝ｪ繧ｹ繧ｯ縺碁ｫ倥＞', '繝ｪ繧ｹ繧ｯ縺御ｽ弱＞', '鄂ｹ謔｣繝ｪ繧ｹ繧ｯ', '蜊ｱ髯ｺ', '繝上う繝ｪ繧ｹ繧ｯ螻､', '鬮倥Μ繧ｹ繧ｯ螻､', '繝ｪ繧ｹ繧ｯ螻､', '鬮倬ｽ｢閠・ｱ､', '闍･蟷ｴ螻､', '逕ｷ諤ｧ縺ｫ螟壹＞', '螂ｳ諤ｧ縺ｫ螟壹＞', '鬮倬ｽ｢閠・ｯｾ遲・, '闍･蟷ｴ閠・ｯｾ遲・, '闍･蟷ｴ閠・, '鬮倬ｽ｢閠・↓螟壹＞', '闍･蟷ｴ閠・↓螟壹＞', '蟷ｴ鮨｢螻､蛻･', '荳紋ｻ｣蛻･']))
+笨・PASS  EV28: segment_facts 縺ｫ metric_type=count
+笨・PASS  EV29a: EV20 result 縺ｫ skeleton 縺ゅｊ  ((type=<class 'list'>))
+笨・PASS  EV29b: skeleton[0] 縺ｫ proposals 繧ｭ繝ｼ  ((keys=['segment', 'proposals']))
+笨・PASS  EV30a: axis 縺ｫ prefecture 縺ｪ縺・竊・national
+笨・PASS  EV30b: prefecture 縺ゅｊ segments<3 竊・national
+笨・PASS  EV30c: prefecture 縺ゅｊ segments>=3 竊・regional
+笨・PASS  EV31a: national + count + 3years 竊・medium
+笨・PASS  EV31b: national + rate + 3years 竊・strong
+笨・PASS  EV31c: national + asr + 3years 竊・strong
+笨・PASS  EV31d: national + count + 1year 竊・weak
+笨・PASS  EV31e: national + count + 6years 竊・medium (譌ｧ: weak 繝舌げ菫ｮ豁｣)
+笨・PASS  EV31f: national + rate + 6years 竊・strong
+笨・PASS  EV32a: national + segments遨ｺ 竊・ok=True (繧ｻ繧ｰ繝｡繝ｳ繝井ｸ崎ｦ・  ((ok=True, reasons=[]))
+笨・PASS  EV32b: regional + segments遨ｺ 竊・ok=False (繧ｻ繧ｰ繝｡繝ｳ繝亥ｿ・ｦ・  ((ok=False, reasons=['繧ｻ繧ｰ繝｡繝ｳ繝医′3鄒､・井ｸ贋ｽ・荳ｭ菴・荳倶ｽ搾ｼ牙ｿ・ｦ√〒縺呻ｼ育樟蝨ｨ 0鄒､・・]))
+笨・PASS  EV33a: scope=national 竊・quality 縺ｫ scope 繧ｭ繝ｼ
+笨・PASS  EV33b: scope=national 竊・banned_words 縺ｫ驥咲せ蝨ｰ蝓・ ((banned=['髮・ｸｭ驟榊・', '蜆ｪ蜈磯・蛻・, '驥咲せ驟榊・', '繝ｪ繧ｽ繝ｼ繧ｹ髮・ｸｭ', '鬮倥Μ繧ｹ繧ｯ', '菴弱Μ繧ｹ繧ｯ', '繝ｪ繧ｹ繧ｯ縺碁ｫ倥＞', '繝ｪ繧ｹ繧ｯ縺御ｽ弱＞', '鄂ｹ謔｣繝ｪ繧ｹ繧ｯ', '蜊ｱ髯ｺ', '繝上う繝ｪ繧ｹ繧ｯ螻､', '鬮倥Μ繧ｹ繧ｯ螻､', '繝ｪ繧ｹ繧ｯ螻､', '鬮倬ｽ｢閠・ｱ､', '闍･蟷ｴ螻､', '逕ｷ諤ｧ縺ｫ螟壹＞', '螂ｳ諤ｧ縺ｫ螟壹＞', '鬮倬ｽ｢閠・ｯｾ遲・, '闍･蟷ｴ閠・ｯｾ遲・, '闍･蟷ｴ閠・, '鬮倬ｽ｢閠・↓螟壹＞', '闍･蟷ｴ閠・↓螟壹＞', '蟷ｴ鮨｢螻､蛻･', '荳紋ｻ｣蛻･', '縺薙・蝨ｰ蝓溘′謔ｪ縺・, '蝨ｰ蝓溘・蜆ｪ蜈磯・ｽ・, '驥咲せ蝨ｰ蝓・, '蜆ｪ蜈亥慍蝓・]))
+笨・PASS  EV33c: scope=national + no age 竊・banned_words 縺ｫ闍･蟷ｴ螻､  ((banned=['髮・ｸｭ驟榊・', '蜆ｪ蜈磯・蛻・, '驥咲せ驟榊・', '繝ｪ繧ｽ繝ｼ繧ｹ髮・ｸｭ', '鬮倥Μ繧ｹ繧ｯ', '菴弱Μ繧ｹ繧ｯ', '繝ｪ繧ｹ繧ｯ縺碁ｫ倥＞', '繝ｪ繧ｹ繧ｯ縺御ｽ弱＞', '鄂ｹ謔｣繝ｪ繧ｹ繧ｯ', '蜊ｱ髯ｺ', '繝上う繝ｪ繧ｹ繧ｯ螻､', '鬮倥Μ繧ｹ繧ｯ螻､', '繝ｪ繧ｹ繧ｯ螻､', '鬮倬ｽ｢閠・ｱ､', '闍･蟷ｴ螻､', '逕ｷ諤ｧ縺ｫ螟壹＞', '螂ｳ諤ｧ縺ｫ螟壹＞', '鬮倬ｽ｢閠・ｯｾ遲・, '闍･蟷ｴ閠・ｯｾ遲・, '闍･蟷ｴ閠・, '鬮倬ｽ｢閠・↓螟壹＞', '闍･蟷ｴ閠・↓螟壹＞', '蟷ｴ鮨｢螻､蛻･', '荳紋ｻ｣蛻･', '縺薙・蝨ｰ蝓溘′謔ｪ縺・, '蝨ｰ蝓溘・蜆ｪ蜈磯・ｽ・, '驥咲せ蝨ｰ蝓・, '蜆ｪ蜈亥慍蝓・]))
+笨・PASS  EV33d: scope=national 竊・quality_notes 縺ｫ蜈ｨ蝗ｽ髮・ｨ・
+笨・PASS  EV34a: guide 縺ｫ scope=national
+笨・PASS  EV34b: guide 縺ｫ can_propose 髱樒ｩｺ  ((can_propose=['蜿苓ｨｺ邇・隼蝟・ｼ亥女險ｺ蟆守ｷ壹・莠育ｴ・い繧ｯ繧ｻ繧ｹ縺ｮ譛驕ｩ蛹厄ｼ・, '邊ｾ讀懊ヵ繧ｩ繝ｭ繝ｼ邇・髄荳奇ｼ亥・蜿苓ｨｺ繝ｻ邊ｾ蟇・､懈渊縺ｮ螳御ｺ・紫謾ｹ蝟・ｼ・, '蝠鍋匱豢ｻ蜍包ｼ亥捉遏･繝√Ε繝阪Ν縺ｮ螟夊ｧ貞喧・・, '蛹ｻ逋よ署萓帑ｽ灘宛縺ｮ騾ｼ霑ｫ蟇ｾ遲厄ｼ亥・蝗ｽ逧・↑萓帷ｵｦ繝舌Λ繝ｳ繧ｹ遒ｺ隱搾ｼ・, '繝・・繧ｿ逶｣隕紋ｽ灘宛・亥ｹｴ谺｡逡ｰ蟶ｸ讀懃衍・・]))
+笨・PASS  EV34c: guide 縺ｫ cannot_propose 髱樒ｩｺ
+笨・PASS  EV34d: guide benefits 縺ｫ scope譏・ｼ險蜿・
+笨・PASS  EV34e: national 竊・繧ｻ繧ｰ繝｡繝ｳ繝井ｸ崎ｶｳ繧・missing 縺ｫ蜷ｫ縺ｾ縺ｪ縺・ ((missing=['鄂ｹ謔｣邇・∪縺溘・蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・SR・・, '蟷ｴ鮨｢髫守ｴ壼挨繝ｻ驛ｨ菴榊挨繝・・繧ｿ・域命遲悶ち繝ｼ繧ｲ繝・ヨ邊ｾ蠎ｦ蜷台ｸ顔畑・・, '莠ｺ蜿｣繝・・繧ｿ']))
+笨・PASS  EV35a: national skeleton 竕 regional skeleton
+笨・PASS  EV35b: national skeleton 縺ｫ蜿苓ｨｺ蟆守ｷ・ ((proposals=蜿苓ｨｺ蟆守ｷ壹・謾ｹ蝟・ｼ井ｺ育ｴ・い繧ｯ繧ｻ繧ｹ繝ｻ讀懆ｨｺ蜿嶺ｻ倅ｽ灘宛縺ｮ蜉ｹ邇・喧・・邊ｾ讀懊ヵ繧ｩ繝ｭ繝ｼ邇・・蜷台ｸ奇ｼ育ｲｾ蟇・､懈渊縺ｮ螳御ｺ・紫繝｢繝九ち繝ｪ繝ｳ繧ｰ縺ｨ譛ｪ蜿苓ｨｺ閠・ヵ繧ｩ繝ｭ繝ｼ・・諠・ｱ謠蝉ｾ帙メ繝｣繝阪Ν縺ｮ螟夊ｧ貞喧・医Γ繝・ぅ繧｢繝ｻ閾ｪ豐ｻ菴灘ｺ・ｱ繝ｻ縺九°繧翫▽縺大現邨檎罰縺ｮ蜻ｨ遏･・・))
+笨・PASS  EV35c: national skeleton 縺ｫ邊ｾ讀懊ヵ繧ｩ繝ｭ繝ｼ
+笨・PASS  EV36a: count-only 竊・蜊ｱ髯ｺ in banned_words
+笨・PASS  EV36b: no_risk_axis 竊・闍･蟷ｴ閠・in banned_words
+笨・PASS  EV36c: no_risk_axis 竊・荳紋ｻ｣蛻･ in banned_words
+笨・PASS  EV37a: regional + 繧ｻ繧ｰ繝｡繝ｳ繝井ｸ崎ｶｳ 竊・missing 縺ｫ繧ｫ繝・ざ繝ｪ  ((missing=['鄂ｹ謔｣邇・∪縺溘・蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・SR・・, '蟷ｴ鮨｢繝ｻ諤ｧ蛻･繝ｻ驛ｨ菴阪・蜀・ｨｳ繝・・繧ｿ', '莠ｺ蜿｣繝・・繧ｿ', '3莉ｶ莉･荳翫・繧ｫ繝・ざ繝ｪ・磯・驕灘ｺ懃恁遲会ｼ・]))
+笨・PASS  EV37b: regional 竊・can_propose 遨ｺ
+笨・PASS  EV38a: EV20 result 縺ｫ strategy_scope 繧ｭ繝ｼ  ((keys=['intent', 'python_topn', 'python_bottomn', 'used_sheet', 'used_value_col', 'used_axis_cols', 'applied_filters', 'excluded_national', 'year_used', 'rank_scope', 'rank_year', 'warnings', 'missing_axes', 'table', 'total_rows_before_filter', 'total_rows_after_filter', 'total_sum', 'total_mean', 'total_count', 'overview_stats']))
+笨・PASS  EV38b: EV20 result scope = regional  ((scope=regional))
+笨・PASS  EV39a: national scope (蟷ｴ縺ｮ縺ｿ霆ｸ)  ((scope=national))
+笨・PASS  EV39b: national + count + 6years 竊・medium (not weak)  ((level=medium))
+笨・PASS  EV39c: debug_meta 縺ｫ scope
+笨・PASS  EV40a: strategy_quality scope=national
+笨・PASS  EV40b: strategy_quality banned_words 縺ｫ驥咲せ蝨ｰ蝓・
+笨・PASS  EV41a: _STRATEGY_TEMPLATES_NATIONAL 縺ｫ count 繧ｭ繝ｼ
+笨・PASS  EV41b: _STRATEGY_TEMPLATES_NATIONAL 縺ｫ rate 繧ｭ繝ｼ
+笨・PASS  EV41c: _STRATEGY_TEMPLATES_NATIONAL 縺ｫ asr 繧ｭ繝ｼ
+笨・PASS  EV41d: national count/high 縺ｫ蜿苓ｨｺ蟆守ｷ・ ((high=['蜿苓ｨｺ蟆守ｷ壹・謾ｹ蝟・ｼ井ｺ育ｴ・い繧ｯ繧ｻ繧ｹ繝ｻ讀懆ｨｺ蜿嶺ｻ倅ｽ灘宛縺ｮ蜉ｹ邇・喧・・, '邊ｾ讀懊ヵ繧ｩ繝ｭ繝ｼ邇・・蜷台ｸ奇ｼ育ｲｾ蟇・､懈渊縺ｮ螳御ｺ・紫繝｢繝九ち繝ｪ繝ｳ繧ｰ縺ｨ譛ｪ蜿苓ｨｺ閠・ヵ繧ｩ繝ｭ繝ｼ・・]))
+笨・PASS  EV42a: regional + rate + region + year + ok 竊・strong
+笨・PASS  EV42b: regional + count + region + year + ok 竊・medium
+笨・PASS  EV42c: regional + count + no region 竊・weak
+笨・PASS  EV43a: _RA_SYSTEM 縺ｫ strategy_scope=national
+笨・PASS  EV43b: _RA_SYSTEM 縺ｫ 蜿苓ｨｺ蟆守ｷ・
+笨・PASS  MG1: 蜈ｱ騾・prefecture+year 竊・2繧ｭ繝ｼ讀懷・  (keys=['驛ｽ驕灘ｺ懃恁', 'year'])
+笨・PASS  MG2: axes蛻怜錐縺檎焚縺ｪ繧・竊・繝ｪ繝阪・繝縺励※繧ｭ繝ｼ讀懷・  (keys=['逵悟錐'])
+笨・PASS  MG3: 蜈ｱ騾壼・縺ｪ縺・竊・遨ｺ繝ｪ繧ｹ繝・ (keys=[])
+笨・PASS  MG4: 2縺､縺ｮ莠呈鋤DS 竊・邨仙粋ID逕滓・  (id=dataset_20260224_185210_5fc232)
+笨・PASS  MG4: 邨仙粋DF 縺ｫ 鄂ｹ謔｣謨ｰ+豁ｻ莠｡謨ｰ 縺悟ｭ伜惠  (cols=['驛ｽ驕灘ｺ懃恁', 'year', '鄂ｹ謔｣謨ｰ', '豁ｻ莠｡謨ｰ'])
+笨・PASS  MG4: 邨仙粋DF 縺ｮ陦梧焚 == 2 (outer join)  (rows=2)
+笨・PASS  MG5: 蜈ｱ騾壹く繝ｼ縺ｪ縺・竊・concat 縺ｧ邨仙粋謌仙粥  (id=dataset_20260224_185210_7e6421)
+笨・PASS  MG5: concat邨先棡 竊・陦梧焚 = 4 (2+2)  (rows=4)
+笨・PASS  MG6: 1莉ｶ縺ｮ縺ｿ 竊・None 霑泌唆
+笨・PASS  MG7: _active_dataset_entry 縺檎ｵ仙粋DS繧定ｿ斐☆  (name=梼 邨仙粋: orig_A + orig_B)
+笨・PASS  MG8: 3縺､縺ｮDS 竊・邨仙粋謌仙粥  (id=dataset_20260224_185210_7e9b5f)
+笨・PASS  MG8: 3縺､縺ｮDS 竊・邨仙粋蠕・縺､縺ｮval蛻励′蟄伜惠  (cols=['蝨ｰ蝓・, 'val1', 'val2', 'val3'])
+笨・PASS  WK1: 諤･貂帛屓蠕ｩ繝代ち繝ｼ繝ｳ讀懷・  (pattern=諤･貂帛屓蠕ｩ, drop=2019, rec=2020)
+笨・PASS  WK1: drop_year=2019  (drop_year=2019)
+笨・PASS  WK1: recovery_year=2020  (recovery_year=2020)
+笨・PASS  WK1: 繝輔ぉ繝ｼ繧ｺ=險ｺ譁ｭ驕・ｻｶ蝗槫ｾｩ譛・ (phase=險ｺ譁ｭ驕・ｻｶ蝗槫ｾｩ譛・
+笨・PASS  WK2: 騾｣邯壼｢怜刈繝代ち繝ｼ繝ｳ讀懷・  (pattern=騾｣邯壼｢怜刈, recent=5)
+笨・PASS  WK2: 繝輔ぉ繝ｼ繧ｺ=繝ｪ繧ｹ繧ｯ荳頑・譛・ (phase=繝ｪ繧ｹ繧ｯ荳頑・譛・
+笨・PASS  WK3: 讓ｪ縺ｰ縺・ヱ繧ｿ繝ｼ繝ｳ讀懷・  (pattern=讓ｪ縺ｰ縺・
+笨・PASS  WK3: 繝輔ぉ繝ｼ繧ｺ=螳牙ｮ壽悄  (phase=螳牙ｮ壽悄)
+笨・PASS  WK4: 1蟷ｴ繝・・繧ｿ 竊・繝代ち繝ｼ繝ｳ 縺ｪ縺・ (pattern=縺ｪ縺・
+笨・PASS  WK5: national+count+6Y 竊・medium (scope謾ｹ蝟・  (level=medium)
+笨・PASS  WK5c: regional + count + no pref + no facts_ok 竊・weak  (level=weak)
+笨・PASS  SV1: insufficient
+笨・PASS  SV1: strategy_insufficient=True
+笨・PASS  SV1: strategy_facts 遨ｺ
+笨・PASS  SV1: debug_meta 蟄伜惠
+笨・PASS  SV2: insufficient 繝・Φ繝励Ξ縺ｫ 閥 蜷ｫ繧
+笨・PASS  SV2: 荳崎ｶｳ逅・罰繧ｻ繧ｯ繧ｷ繝ｧ繝ｳ縺ゅｊ
+笨・PASS  SV2: 霑ｽ蜉繝・・繧ｿ謠先｡医≠繧・
+笨・PASS  SV2: 莉｣譖ｿ蜿ｯ閭ｽ蛻・梵縺ゅｊ
+笨・PASS  SV3: strong
+笨・PASS  SV3: debug_meta.root_level=strong
+笨・PASS  SV3: evidence_note (strong)
+笨・PASS  SV4: medium
+笨・PASS  SV4: debug_meta 投 metric_type 縺ゅｊ
+笨・PASS  SV4: evidence_note 縺ｫ蛹ｻ逋る怙隕・㍼ or 鄂ｹ謔｣邇・
+笨・PASS  SV5: strict竊痴trong
+笨・PASS  SV5: approx竊知edium
+笨・PASS  MG9: multi-sheet Excel 竊・邨仙粋ID逕滓・  (id=dataset_20260224_185210_765086)
+笨・PASS  MG9: 蜈ｨ繧ｪ繝ｪ繧ｸ繝翫Ν繧ｷ繝ｼ繝井ｿ晄戟 (鄂ｹ謔｣謨ｰ + 鄂ｹ謔｣邇・+ 豁ｻ莠｡謨ｰ + _merged)  (sheets=['鄂ｹ謔｣謨ｰ', '鄂ｹ謔｣邇・, '豁ｻ莠｡謨ｰ', '_merged'])
+笨・PASS  MG9: schema_memory 縺ｫ鄂ｹ謔｣謨ｰ/鄂ｹ謔｣邇・豁ｻ莠｡謨ｰ/_merged 繧ｷ繝ｼ繝域ュ蝣ｱ  (sm_sheets=['鄂ｹ謔｣謨ｰ', '鄂ｹ謔｣邇・, '豁ｻ莠｡謨ｰ', '_merged'])
+笨・PASS  MG9: 鄂ｹ謔｣邇・す繝ｼ繝医・ role=rate 縺御ｿ晄戟縺輔ｌ繧・ (rate_sheet_info={'role': 'rate', 'value_cols': ['鄂ｹ謔｣邇・], 'columns': ['驛ｽ驕灘ｺ懃恁', 'year', '鄂ｹ謔｣邇・], 'n_rows': 2})
+笨・PASS  MG9: _merged value_cols 縺ｫ鄂ｹ謔｣謨ｰ+鄂ｹ謔｣邇・豁ｻ莠｡謨ｰ (merged DF縺ｫ蟄伜惠縺吶ｋ蛻励・縺ｿ)  (merged_value_cols=['鄂ｹ謔｣謨ｰ', '鄂ｹ謔｣邇・, '豁ｻ莠｡謨ｰ'])
+笨・PASS  MG9: merged DF 縺ｫ鄂ｹ謔｣邇・・縺悟ｭ伜惠 (multi-sheet join 縺ｧ菫晄戟)  (cols=['驛ｽ驕灘ｺ懃恁', 'year', '鄂ｹ謔｣謨ｰ', '鄂ｹ謔｣邇・, '豁ｻ莠｡謨ｰ'])
+笨・PASS  VN1a: 驛ｽ驕灘ｺ懃恁 竊・region  (map={'region': '驛ｽ驕灘ｺ懃恁', 'year': 'year', 'sex': '諤ｧ蛻･', 'site': '驛ｨ菴・})
+笨・PASS  VN1b: year 竊・year  (map={'region': '驛ｽ驕灘ｺ懃恁', 'year': 'year', 'sex': '諤ｧ蛻･', 'site': '驛ｨ菴・})
+笨・PASS  VN1c: 諤ｧ蛻･ 竊・sex  (map={'region': '驛ｽ驕灘ｺ懃恁', 'year': 'year', 'sex': '諤ｧ蛻･', 'site': '驛ｨ菴・})
+笨・PASS  VN1d: 驛ｨ菴・竊・site  (map={'region': '驛ｽ驕灘ｺ懃恁', 'year': 'year', 'sex': '諤ｧ蛻･', 'site': '驛ｨ菴・})
+笨・PASS  VN2a: region=True  (axes={'region': True, 'year': True, 'sex': True, 'site': True, 'age_group': False})
+笨・PASS  VN2b: age_group=False・亥ｹｴ鮨｢蛻励↑縺暦ｼ・ (axes={'region': True, 'year': True, 'sex': True, 'site': True, 'age_group': False})
+笨・PASS  VN3a: 莠呈鋤OK・亥酔荳霆ｸ繧ｻ繝・ヨ・・ (compat={'ok': True, 'reason': '', 'dup_a': 0, 'dup_b': 0, 'join_rows': 4})
+笨・PASS  VN4a: 螟壼ｯｾ螟哢G・医く繝ｼ驥崎､・ｼ・ (reason=荳｡DF 縺ｫ繧ｭ繝ｼ驥崎､・≠繧・(dfA=2陦・ dfB=2陦・縲ょ､壼ｯｾ螟夂ｵ仙粋縺ｮ諱舌ｌ 竊・莠呈鋤NG)
+笨・PASS  VN5a: 谺謳康G・医く繝ｼ蛻励↓NaN・・ (reason=繧ｭ繝ｼ蛻・'驛ｽ驕灘ｺ懃恁' 縺ｫ谺謳阪≠繧・(dfA=1, dfB=0))
+笨・PASS  VN6a: has_asr=True  (flags={'has_asr': True, 'has_rate': True, 'has_count': True, 'has_pop': False, 'candidates': [{'sheet': '鄂ｹ謔｣謨ｰ', 'col': 'year', 'type': 'count', 'df':   驛ｽ驕灘ｺ懃恁  year  鄂ｹ謔｣謨ｰ
+0  蛹玲ｵｷ驕・ 2020  100, 'axis_map': {'region': '驛ｽ驕灘ｺ懃恁', 'year': 'year'}}, {'sheet': '鄂ｹ謔｣謨ｰ', 'col': '鄂ｹ謔｣謨ｰ', 'type': 'count', 'df':   驛ｽ驕灘ｺ懃恁  year  鄂ｹ謔｣謨ｰ
+0  蛹玲ｵｷ驕・ 2020  100, 'axis_map': {'region': '驛ｽ驕灘ｺ懃恁', 'year': 'year'}}, {'sheet': '鄂ｹ謔｣邇・, 'col': 'year', 'type': 'count', 'df':   驛ｽ驕灘ｺ懃恁  year  鄂ｹ謔｣邇・ｼ・er10荳・ｺｺ・・
+0  蛹玲ｵｷ驕・ 2020          55.0, 'axis_map': {'region': '驛ｽ驕灘ｺ懃恁', 'year': 'year'}}, {'sheet': '鄂ｹ謔｣邇・, 'col': '鄂ｹ謔｣邇・ｼ・er10荳・ｺｺ・・, 'type': 'rate', 'df':   驛ｽ驕灘ｺ懃恁  year  鄂ｹ謔｣邇・ｼ・er10荳・ｺｺ・・
+0  蛹玲ｵｷ驕・ 2020          55.0, 'axis_map': {'region': '驛ｽ驕灘ｺ懃恁', 'year': 'year'}}, {'sheet': '蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・, 'col': 'year', 'type': 'count', 'df':   驛ｽ驕灘ｺ懃恁  year  蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・
+0  蛹玲ｵｷ驕・ 2020     48.0, 'axis_map': {'region': '驛ｽ驕灘ｺ懃恁', 'year': 'year'}}, {'sheet': '蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・, 'col': '蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・, 'type': 'asr', 'df':   驛ｽ驕灘ｺ懃恁  year  蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・
+0  蛹玲ｵｷ驕・ 2020     48.0, 'axis_map': {'region': '驛ｽ驕灘ｺ懃恁', 'year': 'year'}}]})
+笨・PASS  VN6b: has_rate=True
+笨・PASS  VN6c: has_count=True
+笨・PASS  VN7a: vNext莠呈鋤OK + rate 竊・strong  (level=strong)
+笨・PASS  VN7b: vNext莠呈鋤NG + rate 竊・strong縺ｫ縺ｪ繧峨↑縺・ (level=medium)
+笨・PASS  VN7c: vNext莠呈鋤OK + count 竊・medium・・ate/asr縺ｧ縺ｯ縺ｪ縺・ｼ・ (level=medium)
+笨・PASS  VN8a: 蜈ｨ蝗ｽ + asr + year竕･2 竊・strong (national)  (level=strong)
+笨・PASS  VN8b: regional + asr + pref縺ｪ縺・竊・strong 縺ｫ縺ｪ繧峨↑縺・ (level=weak)
+笨・PASS  VN9a: year=1蟷ｴ + asr 竊・strong縺ｫ縺ｪ繧峨↑縺・ (level=weak)
+笨・PASS  VN10a: count + regional + facts OK 竊・medium  (level=medium)
+笨・PASS  VN11a: 蜷御ｸ繧ｷ繝ｼ繝・asr 閾ｪ蜍暮∈謚・ (choice=asr, col=蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・
+笨・PASS  VN11b: evidence_can_be_strong=True  (blockers=[])
+笨・PASS  VN12a: 蛻･繧ｷ繝ｼ繝・rate 縺ｫ莠呈鋤蛻・崛  (type=rate, sheet=鄂ｹ謔｣邇・
+笨・PASS  VN12b: evidence_can_be_strong=True  (blockers=[])
+笨・PASS  VN13a: 螟壼ｯｾ螟・竊・evidence_can_be_strong=False  (blockers=['蟷ｴ谺｡縺・蟷ｴ蛻・＠縺九≠繧翫∪縺帙ｓ・・蟷ｴ莉･荳雁ｿ・ｦ・ｼ・, "繧ｷ繝ｼ繝・'鄂ｹ謔｣邇・ 縺ｮ rate 謖・ｨ吶→莠呈鋤諤ｧ縺後≠繧翫∪縺帙ｓ: 荳｡DF 縺ｫ繧ｭ繝ｼ驥崎､・≠繧・(dfA=2陦・ dfB=2陦・縲ょ､壼ｯｾ螟夂ｵ仙粋縺ｮ諱舌ｌ 竊・莠呈鋤NG"])
+笨・PASS  VN14a: pref霆ｸ縺ｪ縺・竊・evidence_can_be_strong=False  (blockers=['驛ｽ驕灘ｺ懃恁・・ref・芽ｻｸ縺後≠繧翫∪縺帙ｓ・亥・蝗ｽ縺ｮ縺ｿ・・, "蛻・崛蜈・繧ｷ繝ｼ繝・'_single' 縺ｫ驛ｽ驕灘ｺ懃恁霆ｸ縺後≠繧翫∪縺帙ｓ"])
+笨・PASS  VN15a: year=1蟷ｴ 竊・evidence_can_be_strong=False  (blockers=['蟷ｴ谺｡縺・蟷ｴ蛻・＠縺九≠繧翫∪縺帙ｓ・・蟷ｴ莉･荳雁ｿ・ｦ・ｼ・])
+笨・PASS  VN16a: pref 竊・region  (map={'region': 'pref', 'year': '險ｺ譁ｭ蟷ｴ', 'sex': 'gender', 'site': 'cancer_site'})
+笨・PASS  VN16b: 險ｺ譁ｭ蟷ｴ 竊・year  (map={'region': 'pref', 'year': '險ｺ譁ｭ蟷ｴ', 'sex': 'gender', 'site': 'cancer_site'})
+笨・PASS  VN17a: asr + evidence_can_be_strong=True 竊・strong  (level=strong)
+笨・PASS  SP1a: available_metrics 縺ｫ asr=True  (metrics={'asr': True, 'rate': False, 'count': True})
+笨・PASS  SP1b: available_metrics 縺ｫ count=True  (metrics={'asr': True, 'rate': False, 'count': True})
+笨・PASS  SP1c: available_axes 縺ｫ prefecture=True  (axes={'prefecture': True, 'year': True, 'sex': False, 'site': False, 'age': False})
+笨・PASS  SP1d: sheet_catalog 縺ｫ _single 縺ゅｊ  (catalog_keys=['_single'])
+笨・PASS  SP2a: count 縺ｮ縺ｿ 竊・asr=False  (metrics={'asr': False, 'rate': False, 'count': True})
+笨・PASS  SP2b: count 縺ｮ縺ｿ 竊・rate=False  (metrics={'asr': False, 'rate': False, 'count': True})
+笨・PASS  RBM1a: asr蛻励ｒ蜆ｪ蜈磯∈謚・ (selected=asr)
+笨・PASS  RBM1b: axis_compatibility=True  (compat=True)
+笨・PASS  RBM1c: root_evidence_level=strong  (level=strong)
+笨・PASS  RBM2a: count 縺ｮ縺ｿ 竊・metric_selected=count  (selected=count)
+笨・PASS  RBM2b: count 縺ｮ縺ｿ 竊・evidence_level=medium  (level=medium)
+笨・PASS  RBM3a: 霆ｸ縺ｪ縺・竊・axis_compatibility=False  (compat=False)
+笨・PASS  DQR1a: year 縺ｪ縺・+ trend_summary 竊・blocker 縺ゅｊ  (blockers=['intent=trend_summary 縺ｯ蟷ｴ谺｡繝・・繧ｿ縺悟ｿ・ｦ√〒縺吶′縲∝ｹｴ蛻励′讀懷・縺輔ｌ縺ｦ縺・∪縺帙ｓ縲・])
+笨・PASS  DQR1b: quality_score = block  (score=block)
+笨・PASS  DQR2a: 豁｣蟶ｸ繝・・繧ｿ 竊・blocker 縺ｪ縺・ (blockers=[])
+笨・PASS  DQR2b: quality_score != block  (score=pass)
+笨・PASS  DQR3a: 遨ｺDataFrame 竊・blocker 縺ゅｊ  (blockers=['繝・・繧ｿ縺檎ｩｺ縺ｧ縺吶りｧ｣譫仙ｯｾ雎｡縺ｮ繝・・繧ｿ縺悟性縺ｾ繧後※縺・∪縺帙ｓ縲・])
+笨・PASS  TOPN1a: year譛ｪ謖・ｮ・竊・rank_scope=sum_all_years  (scope=sum_all_years)
+笨・PASS  TOPN2a: year=2021 竊・rank_scope=year  (scope=year)
+笨・PASS  TOPN_TREND1a: year譛ｪ謖・ｮ・竊・rank_scope=trend_base_year  (scope=trend_base_year)
+笨・PASS  TOPN_TREND1b: year譛ｪ謖・ｮ・竊・rank_year=max(year)=2021  (rank_year=2021)
+笨・PASS  STRAT1a: count 縺ｮ縺ｿ 竊・evidence_level != strong  (level=medium)
+笨・PASS  STRAT1b: count 縺ｮ縺ｿ 竊・evidence_level=medium or weak  (level=medium)
+笨・PASS  STRAT2a: asr+count 竊・謖・ｨ呵・蜍募・譖ｿ逋ｺ逕・ (upgraded=True, used_vc=蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・
+笨・PASS  STRAT2b: asr 蛻・崛蠕・竊・evidence_level 縺・insufficient 縺ｧ縺ｪ縺・ (level=strong, used_vc=蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇・
+笨・PASS  RAG-ST1a: run_rag_consistency_check 縺・dict 繧定ｿ斐☆  (type=<class 'dict'>)
+笨・PASS  RAG-ST1b: 霑斐ｊ蛟､縺ｫ matched_claims 繧ｭ繝ｼ縺ゅｊ  (keys=['matched_claims', 'conflicts', 'unknowns', 'sources', 'rag_available'])
+笨・PASS  RAG-ST1c: 霑斐ｊ蛟､縺ｫ conflicts 繧ｭ繝ｼ縺ゅｊ  (keys=['matched_claims', 'conflicts', 'unknowns', 'sources', 'rag_available'])
+笨・PASS  RAG-ST2a: 繝輔か繝ｼ繝槭ャ繝育ｵ先棡縺ｫ '遉ｾ蜀・AG謨ｴ蜷域ｧ' 繧貞性繧  (fmt[:100]=
+
+---
+### 答 遉ｾ蜀・AG謨ｴ蜷域ｧ繝√ぉ繝・け邨先棡
+
+#### 笨・荳閾ｴ・育､ｾ蜀・ｳ・侭縺ｧ陬丈ｻ倥￠・・
+
+- 蛹玲ｵｷ驕薙′譛螟壹→縺・≧蛯ｾ蜷代・RAG雉・侭縺ｨ荳閾ｴ
+
+#### 笶・陬懷ｼｷ縺悟ｿ・ｦ√↑諠・ｱ
+
+- 蟶ょ玄逕ｺ譚代Ξ繝吶Ν縺ｮ)
+笨・PASS  RAG-ST2b: matched_claims 縺悟・蜉帙↓蜷ｫ縺ｾ繧後ｋ  (fmt[:200]=
+
+---
+### 答 遉ｾ蜀・AG謨ｴ蜷域ｧ繝√ぉ繝・け邨先棡
+
+#### 笨・荳閾ｴ・育､ｾ蜀・ｳ・侭縺ｧ陬丈ｻ倥￠・・
+
+- 蛹玲ｵｷ驕薙′譛螟壹→縺・≧蛯ｾ蜷代・RAG雉・侭縺ｨ荳閾ｴ
+
+#### 笶・陬懷ｼｷ縺悟ｿ・ｦ√↑諠・ｱ
+
+- 蟶ょ玄逕ｺ譚代Ξ繝吶Ν縺ｮ隧ｳ邏ｰ縺ｯ譛ｪ遒ｺ隱・
+
+#### 梼 蜿ら・縺励◆遉ｾ蜀・枚譖ｸ
+
+- 遉ｾ蜀・Ξ繝昴・繝・024.pdf (p.4))
+笨・PASS  RAG-ST2c: rag_available=False 竊・蛻ｩ逕ｨ荳榊庄繝｡繝・そ繝ｼ繧ｸ
+笨・PASS  SPEC-T1a: topn year譛ｪ謖・ｮ・竊・topn邨先棡縺悟ｭ伜惠  (topn_count=3)
+笨・PASS  SPEC-T1b: topn year譛ｪ謖・ｮ・竊・TOP1縺悟圏豬ｷ驕・蜷育ｮ・30)  (top1={'rank': 1, 'label': '蛹玲ｵｷ驕・, 'value': 120})
+笨・PASS  SPEC-T2a: topn year=2021 竊・topn邨先棡縺悟ｭ伜惠  (topn_count=3)
+笨・PASS  SPEC-T2b: topn year=2021 竊・TOP1縺悟圏豬ｷ驕・120)  (top1={'rank': 1, 'label': '蛹玲ｵｷ驕・, 'value': 120}, year_used=None)
+笨・PASS  SPEC-T3a: trend_summary 竊・python_trend 縺悟ｭ伜惠  (trend_keys=['蜈ｨ菴難ｼ・ount蜷郁ｨ茨ｼ・, '蛹玲ｵｷ驕・, '髱呈｣ｮ', '蟯ｩ謇・])
+笨・PASS  SPEC-T3b: trend_summary 竊・蟷ｴ谺｡繝・・繧ｿ縺瑚､・焚蟷ｴ  (years=['2019', '2020', '2021'])
+笨・PASS  SPEC-T4a: metric auto-switch 竊・asrW 縺碁∈謚槭＆繧後ｋ  (selected=asrW, col=蟷ｴ鮨｢隱ｿ謨ｴ鄂ｹ謔｣邇㍉荳也阜)
+笨・PASS  SPEC-T4b: ASR菴ｿ逕ｨ譎・竊・evidence_level 縺・strong  (level=strong, metric=asrW)
+笨・PASS  SPEC-T5a: 遨ｺ縺ｮfacts 竊・facts insufficient  (ok=False, reasons=['蟷ｴ谺｡謗ｨ遘ｻ繝・・繧ｿ縺・蟷ｴ蛻・ｻ･荳雁ｿ・ｦ√〒縺呻ｼ育樟蝨ｨ 0蟷ｴ蛻・ｼ・, '譛譁ｰ蟷ｴ縺檎音螳壹〒縺阪※縺・∪縺帙ｓ', '譛譁ｰ蟷ｴ縺ｮ荳贋ｽ榊慍蝓・繧ｫ繝・ざ繝ｪ縺悟叙蠕励〒縺阪※縺・∪縺帙ｓ', '繧ｻ繧ｰ繝｡繝ｳ繝医′3鄒､・井ｸ贋ｽ・荳ｭ菴・荳倶ｽ搾ｼ牙ｿ・ｦ√〒縺呻ｼ育樟蝨ｨ 0鄒､・・])
+笨・PASS  SPEC-T5b: insufficiency_guide 縺ｫ missing_data 縺悟ｭ伜惠  (missing=['鄂ｹ謔｣邇・∪縺溘・蟷ｴ鮨｢隱ｿ謨ｴ邇・ｼ・SR・・, '蟷ｴ鮨｢繝ｻ諤ｧ蛻･繝ｻ驛ｨ菴阪・蜀・ｨｳ繝・・繧ｿ', '莠ｺ蜿｣繝・・繧ｿ', '隍・焚蟷ｴ縺ｫ繧上◆繧区凾邉ｻ蛻励ョ繝ｼ繧ｿ', '3莉ｶ莉･荳翫・繧ｫ繝・ざ繝ｪ・磯・驕灘ｺ懃恁遲会ｼ・])
+笨・PASS  SPEC-T5c: insufficiency_guide 縺ｫ how_to_add 縺悟ｭ伜惠  (how=['邇・ASR 繧貞性繧繝・・繧ｿ繧定ｿｽ蜉縺励※縺上□縺輔＞縲ゆｾ・ pref_cancer_rate.xlsx・磯・驕灘ｺ懃恁蛻･ 鄂ｹ謔｣邇・ASR/莠ｺ蜿｣・・, '蟷ｴ鮨｢蛻･・・豁ｳ髫守ｴ夂ｭ会ｼ峨・諤ｧ蛻･繝ｻ驛ｨ菴榊挨縺ｮ繧ｷ繝ｼ繝医∪縺溘・蛻励ｒ霑ｽ蜉縺励※縺上□縺輔＞縲ゆｾ・ age_group_incidence.xlsx・亥ｹｴ鮨｢髫守ｴ壼挨 鄂ｹ謔｣謨ｰ/邇・ｼ・, '驛ｽ驕灘ｺ懃恁蛻･縺ｮ莠ｺ蜿｣繝・・繧ｿ繧辰SV/Excel縺ｧ霑ｽ蜉縺励※縺上□縺輔＞縲ゆｾ・ population_pref.csv・磯・驕灘ｺ懃恁蛻･ 謗ｨ險井ｺｺ蜿｣・・, '隍・焚蟷ｴ蠎ｦ縺ｮ繝・・繧ｿ繧貞性繧繝輔ぃ繧､繝ｫ繧偵い繝・・繝ｭ繝ｼ繝峨＠縺ｦ縺上□縺輔＞縲ゆｾ・ cancer_2018_2023.xlsx・・018縲・023蟷ｴ縺ｮ譎らｳｻ蛻励ョ繝ｼ繧ｿ・・, '驛ｽ驕灘ｺ懃恁繧・慍蝓溘↑縺ｩ縲・莉ｶ莉･荳翫・繧ｫ繝・ざ繝ｪ繧貞性繧繝・・繧ｿ繧剃ｽｿ逕ｨ縺励※縺上□縺輔＞縲ゆｾ・ pref_cancer_count.xlsx・・7驛ｽ驕灘ｺ懃恁蛻･繝・・繧ｿ・・])
+笨・PASS  SPEC-T5d: insufficiency_guide 縺ｫ join_keys 縺悟ｭ伜惠  (keys=['驛ｽ驕灘ｺ懃恁', '蟷ｴ谺｡'])
+笨・PASS  SPEC-T6a: _SESSION_DEFAULTS 縺ｫ facts_cache 縺悟ｭ伜惠  (keys=['datasets', 'active_dataset', 'messages', 'artifacts', 'mode_hint', 'rag_bridge', 'file_uploader_key', 'pdf_warned', 'excel_sheet_pick', 'pending_meta_confirm', 'last_query_plan', 'last_result', 'sm_debug', 'forced_intent', 'dev_mode', 'selected_datasets', 'merged_dataset_id', 'supplementary_upload', 'facts_cache', 'run_log'])
+笨・PASS  SPEC-T6b: _SESSION_DEFAULTS 縺ｫ run_log 縺悟ｭ伜惠  (keys=['datasets', 'active_dataset', 'messages', 'artifacts', 'mode_hint', 'rag_bridge', 'file_uploader_key', 'pdf_warned', 'excel_sheet_pick', 'pending_meta_confirm', 'last_query_plan', 'last_result', 'sm_debug', 'forced_intent', 'dev_mode', 'selected_datasets', 'merged_dataset_id', 'supplementary_upload', 'facts_cache', 'run_log'])
+笨・PASS  SPEC-T6c: facts_cache 縺ｮ蛻晄悄蛟､縺・dict
+笨・PASS  SPEC-T6d: run_log 縺ｮ蛻晄悄蛟､縺・list
+笨・PASS  SPEC-T6e: schema_memory 縺ｫ dims 繧ｭ繝ｼ縺悟ｭ伜惠  (keys=['sheets', 'axes', 'defaults', 'special', 'notes', 'confidence', 'dims'])
+笨・PASS  SPEC-T6f: dims 縺・list 縺ｧ 3 隕∫ｴ (sex/site/age)  (dims=[{'type': 'sex', 'label': '諤ｧ蛻･', 'col': '', 'detected': False, 'confidence': 0.0}, {'type': 'site', 'label': '驛ｨ菴阪・繧ｫ繝・ざ繝ｪ', 'col': '', 'detected': False, 'confidence': 0.0}, {'type': 'age', 'label': '蟷ｴ鮨｢', 'col': '', 'detected': False, 'confidence': 0.0}])
+笨・PASS  SPEC-T7a: _smart_round(12.345, metric_type='rate') 竊・12.3  (got=12.3)
+笨・PASS  SPEC-T7b: _smart_round(12.345, metric_type='count') 竊・12  (got=12)
+笨・PASS  SPEC-T7c: _smart_round(0.456, metric_type='ratio') 竊・0.46  (got=0.46)
+笨・PASS  SPEC-T7d: _format_number(12345, metric_type='count') 竊・'12,345'  (got=12,345)
+笨・PASS  SPEC-T7e: _format_number(12.3, metric_type='asr') 竊・'12.3'  (got=12.3)
+笨・PASS  SPEC-T7f: _format_number(0.456, metric_type='ratio') 竊・'0.46'  (got=0.46)
+
+脂 蜈ｨ 516 莉ｶ繝代せ

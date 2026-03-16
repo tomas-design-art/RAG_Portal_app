@@ -1,0 +1,175 @@
+def _sk(name: str) -> str:
+def _init_session():
+def _get(name: str):
+def _set(name: str, value):
+def _detect_data_type(text: str) -> Optional[str]:
+def _text_to_dataframe(text: str, dtype: str) -> pd.DataFrame:
+def _extract_pdf_text(file_bytes: bytes) -> str:
+def _parse_uploaded_file(
+def _register_dataset(
+def _active_dataset_entry() -> Optional[Dict[str, Any]]:
+def _active_df() -> Optional[pd.DataFrame]:
+def _active_text() -> Optional[str]:
+def _find_merge_keys(
+def _merge_datasets(ds_ids: List[str]) -> Optional[str]:
+def _classify_sheet(
+def _llm_extract_description_context(
+def _llm_infer_sheet_metadata(
+def _llm_judge_merge(
+def _normalize_column_names(
+def _auto_merge_sheets(
+def _get_gemini_client():
+def _extract_excel_embedded_images(file_bytes: bytes) -> List[bytes]:
+def _extract_visual_context_gemini(file_bytes: bytes, filename: str) -> str:
+def _semantic_restore_excel(
+def _pick(key: str) -> str:
+def _semantic_restore_csv(
+def _format_meta_message(metadata: Dict[str, Any], name: str) -> str:
+def _harden_column_types(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, Any]]:
+def _sm_detect_sheet_info(
+def _infer_schema_memory(
+def _build_schema_summary_text(sm: Dict[str, Any]) -> str:
+def _build_schema_profile(
+def resolve_best_metric_and_sheet(
+def build_quality_report(
+def _score_plan(
+def _generate_alt_plan(
+def _build_query_plan(
+def _build_heuristic_plan(
+def _execute_overview_intent(
+def _exec_trend_summary(
+def _safe_year_text(y: Any) -> str:
+def _exec_persona_segment(
+def _build_seg_group(
+def _exec_strategy_suggest(
+def _exec_transform(
+def _exec_general_analysis(
+def _execute_query_plan(
+def _cat_label(cat_raw: Any) -> str:
+def _yr_str(y: Any) -> str:
+def _verify_topn_assertions(
+def _normalize_claim_number(raw: str) -> Optional[str]:
+def _trace_claims(
+def _add_num(val):
+def _snippet(num_str: str, text: str, ctx_chars: int = 20) -> str:
+def _compute_precision_kpi(
+def _store_precision_kpi(kpi: Dict[str, Any]):
+def _apply_quality_review(
+def _build_proposal_evidence_sources(result: Dict[str, Any]) -> List[Dict[str, str]]:
+def _extract_section(answer: str, section_title: str) -> Tuple[Optional[int], Optional[int]]:
+def _dedupe_exact_line(answer: str, target_line: str) -> str:
+def _is_strategy_insufficient(result: Dict[str, Any]) -> bool:
+def _is_strategy_national_count_mode(result: Dict[str, Any]) -> bool:
+def _normalize_blocked_reasons(reasons: Any) -> List[str]:
+def _polish_answer_structure(answer: str) -> str:
+def _enforce_proposal_evidence_links(answer: str, result: Dict[str, Any]) -> str:
+def _apply_count_only_constraint_post(answer: str, result: Dict[str, Any]) -> str:
+def _compute_rag_weighted_alignment(result: Dict[str, Any]) -> Dict[str, Any]:
+def _reorder_proposals_by_rag_signal(answer: str, result: Dict[str, Any]) -> str:
+def _needs_final_quality_retry(kpi: Dict[str, Any]) -> Tuple[bool, List[str]]:
+def _needs_unverified_retry(claim_report: Optional[Dict[str, Any]]) -> Tuple[bool, List[str]]:
+def _final_quality_refine(
+def _update_conversation_summary() -> None:
+def _get_conversation_summary() -> str:
+def _build_chat_context(max_turns: int = 3) -> str:
+def _build_analysis_artifacts(
+def _render_strategy_count_national_response(result: Dict[str, Any]) -> str:
+def _render_strategy_count_regional_response(result: Dict[str, Any]) -> str:
+def _render_answer(
+def _stable_unique_texts(items: Any) -> List[str]:
+def _quality_reason_sort_key(txt: str) -> Tuple[int, str]:
+def _generate_chart_from_result(
+def _infer_analysis_mode_from_text(text: str) -> str:
+def _infer_analysis_mode(entry: Dict[str, Any]) -> str:
+def _is_numeric_pref_code_col(series: "pd.Series") -> bool:
+def _pref_label_from_code(label: str) -> str:
+def _fmt_num(x: Any, max_decimals: int = 2) -> str:
+def _is_rate_col(col_name: str) -> bool:
+def _coerce_numeric(series: "pd.Series") -> "pd.Series":
+def _compute_metric_quality(
+def _metric_quality_ok_for_strong(mq: Dict[str, Any], *, need_trend: bool = False) -> Tuple[bool, List[str]]:
+def _format_metric_quality_debug(mq: Dict[str, Any]) -> str:
+def _compute_grain_stats(
+def _normalize_grain(
+def _aggregate(in_df: pd.DataFrame, gb: List[str]) -> pd.DataFrame:
+def _classify_metric_type(col_name: str) -> str:
+def _classify_metric_type_with_context(
+def _metric_is_rate_or_asr(metric_type: str) -> bool:
+def _resolve_preferred_metric(
+def _detect_schema_metrics(
+def _normalize_column_name(col: str) -> Optional[str]:
+def _normalize_columns(df: pd.DataFrame) -> Dict[str, str]:
+def _detect_metrics_in_sheets(
+def _infer_axis_set(df: pd.DataFrame) -> Dict[str, bool]:
+def _check_axis_compatibility(
+def _build_merged_analysis_df(
+def _choose_metric_with_compatibility(
+def _axis_signature(
+def _scope_router(signature: Dict[str, Any]) -> str:
+def _segment_axis_selector(
+def _determine_strategy_scope(
+def _calc_evidence_level(
+def _assess_strategy_quality(
+def _classify_metric_insufficiency(
+def _build_insufficiency_guide(
+def _smart_round(val: Any, value_col: str = "", *, metric_type: Optional[str] = None) -> Any:
+def _format_number(n: Any, *, allow_decimal: bool = False, metric_type: Optional[str] = None) -> str:
+def _build_strategy_proposal_skeleton(
+def _detect_year_pattern(by_year_total: List[Dict[str, Any]]) -> Dict[str, Any]:
+def _determine_medical_phase(pattern: Dict[str, Any]) -> str:
+def _build_trend_facts(
+def _agg_fn(series: "pd.Series") -> float:
+def _build_segment_facts(
+def _is_valid_seg_col(col: str) -> bool:
+def _build_group(name: str, group: "pd.Series") -> Dict[str, Any]:
+def _facts_is_sufficient(
+def _build_strategy_insufficient_response(
+def _detect_coverage(
+def _norm_pref(s: str) -> str:
+def _is_id_like_column(col_name: str) -> bool:
+def _find_axis_column(
+def _find_metric_column(
+def _find_best_metric_column(
+def _normalize_col(c: Any) -> str:
+def _is_zennen_col(c: Any) -> bool:
+def _resolve_metric_duplicate_suffix(df: pd.DataFrame, value_col: str) -> str:
+def _display_metric_name(value_col: str) -> str:
+def _find_wide_metric_columns(
+def _col_median(c: Any) -> float:
+def _find_best_axis_column(
+def _detect_available_axes(
+def _detect_available_metrics(
+def _build_availability_block(
+def _build_missing_data_lines(
+def _inject_missing_section(answer: str, missing_lines: str) -> str:
+def _replacer(m: re.Match) -> str:
+def _build_scale_annotation(meta: Optional[Dict[str, Any]]) -> str:
+def _build_numeric_facts(
+def _build_df_summary(
+def _build_text_summary(text: str, max_chars: int = 6000) -> str:
+def _build_data_summary(entry: Dict[str, Any]) -> str:
+def _get_llm(temperature: Optional[float] = None) -> ChatOpenAI:
+def _build_rag_search_queries(facts: Dict[str, Any], intent: str) -> List[str]:
+def run_rag_consistency_check(
+def _format_rag_validation_section(rag_validation: Dict[str, Any]) -> str:
+def _build_system_prompt(
+def _run_analysis_simple(
+def _run_analysis_agent(
+def run_analysis(
+def _try_generate_chart(
+def _fig_to_png_bytes(fig: plt.Figure) -> bytes:
+def _dataset_label(ds_id: str, entry: Dict[str, Any]) -> str:
+def _render_sidebar():
+def _add_message(role: str, content: str, **extra):
+def _render_messages():
+def _process_user_input(
+def _execute_analysis(question: str, entry: Dict[str, Any]):
+def _update_mascot(state: str, label: str):
+def progress_cb(label: str, step: int):
+def render_analysis_page():
+def _qa_callback(c_template, c_hint, c_intent):
+def _sr_progress(label: str):
+def _submit_chat():
+def _run_axis_detection_tests() -> None:
+def _check(name: str, condition: bool, detail: str = "") -> None:
+def _standalone():

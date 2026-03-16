@@ -109,6 +109,8 @@ _SESSION_DEFAULTS: Dict[str, Any] = {
     "conversation_summary_turn": 0, # 要約メモを最後に更新した時点のメッセージ数
     # --- §KPI 精度KPI計測 ---
     "precision_kpi_history": [],   # 精度KPIの履歴 (直近50件)
+    # --- §UX toast キュー (st.rerun() と共存するため session state 経由で表示) ---
+    "_pending_toast": None,        # (message, icon) | None
 }
 
 # ---------------------------------------------------------------------------
@@ -14286,6 +14288,8 @@ def _execute_analysis(question: str, entry: Dict[str, Any]):
                 metric_quality_text=_mq_debug_text,
                 grain_normalize_text=_gn_text,
             )
+            # rerun 後に表示されるよう session state 経由でキューイング
+            _set("_pending_toast", ("🎉 解析が完了しました！", "🎉"))
             return
 
         except Exception as e:
@@ -14334,6 +14338,8 @@ def _execute_analysis(question: str, entry: Dict[str, Any]):
     )
 
     _add_message("assistant", full_answer)
+    # rerun 後に表示されるよう session state 経由でキューイング
+    _set("_pending_toast", ("🎉 解析が完了しました！", "🎉"))
 
 
 # ===========================================================================
@@ -14346,6 +14352,15 @@ def render_analysis_page():
     単体ページとしても動作する。
     """
     _init_session()
+
+    # --- §UX: toast キュードレイン (st.rerun() 後に表示させるため先頭で処理) ---
+    _pt = _get("_pending_toast")
+    if _pt is not None:
+        _set("_pending_toast", None)
+        try:
+            st.toast(_pt[0], icon=_pt[1])
+        except Exception:
+            pass
 
     # --- サイドバー (データセット一覧・切替・リセットのみ) ---
     _render_sidebar()
@@ -14581,10 +14596,11 @@ def render_analysis_page():
                         _set("forced_intent", forced_intent)
                         # クイックアクションはテンプレ挿入のみ。自動実行しない。
                         st.session_state[_sk("chat_input")] = template_q
-                        st.toast(
+                        # st.rerun() の後でも表示できるよう session state 経由でキュー
+                        _set("_pending_toast", (
                             "📝 テンプレを入力欄に挿入しました（編集して送信してください）",
-                            icon="✍️",
-                        )
+                            "✍️",
+                        ))
                         st.rerun()
         else:
             st.info(
@@ -14814,6 +14830,13 @@ def render_analysis_page():
                             f"下のボタンで全件結合できます。",
                         )
 
+                try:
+                    st.toast(
+                        f"✅ 「{uploaded_file.name}」を読み込みました。解析の準備が完了しました。",
+                        icon="✅",
+                    )
+                except Exception:
+                    pass
                 st.rerun()
             except Exception as e:
                 logger.error(f"Schema memory pipeline failed: {e}")
@@ -14891,6 +14914,13 @@ def render_analysis_page():
                 if os.path.isfile(_ul_found_csv):
                     _ul_mascot_slot_csv.image(_ul_found_csv, width=120)
                 _ul_status_slot_csv.markdown(f"**✅ 「{uploaded_file.name}」の読み取りが完了しました**")
+                try:
+                    st.toast(
+                        f"✅ 「{uploaded_file.name}」を読み込みました。解析の準備が完了しました。",
+                        icon="✅",
+                    )
+                except Exception:
+                    pass
             # --- 追加データ投入モード: 結合提案 (CSV/PDF) ---
             if _is_supplementary:
                 _set("supplementary_upload", False)
@@ -14929,7 +14959,6 @@ def render_analysis_page():
             if os.path.isfile(_chat_browsing):
                 _chat_mascot_slot.image(_chat_browsing, width=120)
             _chat_status_slot.markdown("**📖 貼り付けデータを読み取り中…**")
-
         _process_user_input(chat_input)
 
         # --- マスコット: データ読み取り完了 → found ---

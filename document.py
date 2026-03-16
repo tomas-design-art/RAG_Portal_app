@@ -966,6 +966,14 @@ def render_document_page():
             _set("file_names", ok_names)
             _set("file_name", " / ".join(ok_names))
             _set("file_text", "\n\n".join(combined_parts))
+            if ok_names:
+                try:
+                    st.toast(
+                        "✅ ファイルを読み込みました。処理の準備が完了しました。",
+                        icon="✅",
+                    )
+                except Exception:
+                    pass
 
         file_text = _get("file_text")
         file_names = _get("file_names") or []
@@ -1000,6 +1008,10 @@ def render_document_page():
         _set("prompt_input", template)
         _set("show_hint", True)
         _set("mode", mode_val)
+        try:
+            st.toast("📝 テンプレートを入力欄にセットしました！", icon="📝")
+        except Exception:
+            pass
 
     # 上段2つ
     sc_col1, sc_col2 = st.columns(2)
@@ -1356,6 +1368,10 @@ def render_document_page():
                     _set("stats", stats)
                     _set_mascot_state("success")
                     _draw_activity_mascot("success", "✅ 文書作成が完了しました。")
+                    try:
+                        st.toast("🎉 文書作成が完了しました！", icon="🎉")
+                    except Exception:
+                        pass
 
                     # §8.2 ログ（入力本文は出さない）
                     logger.info(

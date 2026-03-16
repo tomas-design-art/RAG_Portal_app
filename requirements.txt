@@ -1,10 +1,10 @@
 # requirements.txt
-# 検索ん (SearchRAG) - 必要パッケージ一覧
-# Python 3.10+ 前提
-# 動作確認済: 2026-02-19
+# SearchRAG - Required Packages
+# Python 3.10+
+# Verified: 2026-02-19
 # ==========================================
 
-# --- LangChain 系 (v0.3 系で固定) ---
+# --- LangChain Series (v0.3) ---
 langchain>=0.3.27,<1.0
 langchain-core>=0.3.83,<1.0
 langchain-community>=0.3.31,<0.4
@@ -40,10 +40,12 @@ pandas>=2.3.0
 python-dotenv>=1.2.0
 pydantic>=2.12.0
 
-# --- Analysis (SPEC_02: なんでも解析さん) ---
+# --- Analysis (SPEC_02: Universal Analyst) ---
 matplotlib>=3.9.0
 openpyxl>=3.1.5
 xlrd>=2.0.1
 
-# --- Document (SPEC_03: 文書作成ちゃん) ---
+# --- Document (SPEC_03: Document Generator) ---
 python-docx>=1.1.0
+
+google-genai==1.66.0

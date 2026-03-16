@@ -203,6 +203,19 @@ st.markdown(
         color: #333333 !important;
         opacity: 1 !important;
     }
+    /* ── Toast 通知: 薄い黄色背景で目立つようにする ── */
+    [data-testid="stToast"] {
+        background-color: #fffde7 !important;
+        border: 1.5px solid #f9ca24 !important;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.18) !important;
+        border-radius: 8px !important;
+    }
+    [data-testid="stToast"] p,
+    [data-testid="stToast"] span {
+        color: #222222 !important;
+        font-size: 0.97rem !important;
+        font-weight: 500 !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -420,6 +433,10 @@ def _set_search_template(template: str, prompt_key: str, search_mode: str = SEAR
     st.session_state[prompt_key] = template
     st.session_state[f"{SS}search_mode"] = search_mode
     st.session_state[f"{SS}show_hint"] = True
+    try:
+        st.toast("📝 テンプレートをチャット欄にセットしました！", icon="📝")
+    except Exception:
+        pass
 
 
 def _dark_note(text: str):
@@ -861,6 +878,10 @@ def _render_chat(
                     "output_format": output_format,  # CSV ダウンロード判定用
                 }
                 _display_assistant_message(response_data, key_prefix=f"{key}_live")
+                try:
+                    st.toast("🎉 検索が完了しました！", icon="🎉")
+                except Exception:
+                    pass
 
                 # 表示用ログ（ユーザーが入力した生テキストを保存）
                 st.session_state[f"{SS}messages"].append({"role": "user",      "content": chat_message})
