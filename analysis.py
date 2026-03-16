@@ -20,6 +20,8 @@ import csv
 import io
 import os
 import re
+import time
+import unicodedata
 import logging
 from datetime import datetime
 from io import StringIO
@@ -93,23 +95,20 @@ _SESSION_DEFAULTS: Dict[str, Any] = {
     "facts_cache": {},             # 最新の Python 算出 facts キャッシュ
                                     #   trend_facts / segment_facts / strategy_facts / rag_check_facts
     "run_log": [],                 # 直近の解析実行ログ (使用列、フィルタ等)
+    # --- §9 Gemini 視覚ルート ---
+    "visual_context": "",          # Gemini 視覚解析結果テキスト (全ファイル連結)
+    "visual_context_files": {},    # {filename: report_text} ファイル別レポート
     # --- §v2.0 追加 (17項目改善) ---
-    "agent_enabled": True,         # じっくり解析 (常時有効)
+    "agent_enabled": True,         # じっくり解析 ON/OFF (デフォルト ON)
     "rag_selected_docs": [],       # RAGブリッジ: ユーザー選択済み文書リスト
     "rag_search_results": [],      # RAGブリッジ: 最新の検索結果候補リスト
     "pending_merge_confirm": None, # 結合確認待ち: {"dataset_ids": [...], "merge_type": str}
     "multi_file_mode": False,      # 複数ファイル投入宣言
-    "prompt_input": "",            # ショートカットボタンからのテンプレプロンプト
-    "prompt_clear_pending": False, # 次回再描画時に prompt_input をクリア
-    "show_hint": False,            # インラインヒント表示フラグ
     # --- §13 会話ラリー文脈引き継ぎ ---
     "conversation_summary": "",    # 直近N往復のLLM要約メモ (常時更新)
     "conversation_summary_turn": 0, # 要約メモを最後に更新した時点のメッセージ数
     # --- §KPI 精度KPI計測 ---
     "precision_kpi_history": [],   # 精度KPIの履歴 (直近50件)
-    # --- データセット別分析モード ---
-    "dataset_mode_recommendations": {},  # ds_id -> recommended mode key
-    "dataset_mode_overrides": {},        # ds_id -> selected mode key
 }
 
 # ---------------------------------------------------------------------------
@@ -333,28 +332,6 @@ def _register_dataset(
 
     datasets[ds_id] = entry
     _set("datasets", datasets)
-
-    # 通常アップロード時は結合モードを解除して新規データを優先する。
-    # （旧 merged_dataset_id が残ると _active_dataset_entry が結合データを優先し、
-    #   新しいファイルを読み込んでも解析対象が切り替わらないことがある。）
-    if not str(entry.get("name", "")).startswith("📎 結合:"):
-        _set("merged_dataset_id", None)
-
-    # データセットごとの推奨/選択モードを初期化
-    try:
-        _recommended_mode = _normalize_mode_key(_infer_analysis_mode(entry))
-    except Exception:
-        _recommended_mode = "general_ds"
-
-    _mode_recs = _get("dataset_mode_recommendations")
-    _mode_recs[ds_id] = _recommended_mode
-    _set("dataset_mode_recommendations", _mode_recs)
-
-    _mode_ovr = _get("dataset_mode_overrides")
-    if ds_id not in _mode_ovr:
-        _mode_ovr[ds_id] = _recommended_mode
-    _set("dataset_mode_overrides", _mode_ovr)
-
     _set("active_dataset", ds_id)
     return ds_id
 
@@ -373,14 +350,6 @@ def _active_dataset_entry() -> Optional[Dict[str, Any]]:
     if ds_id is None:
         return None
     return _get("datasets").get(ds_id)
-
-
-def _active_dataset_id() -> Optional[str]:
-    """現在有効なデータセットIDを返す。結合データを優先する。"""
-    merged_id = _get("merged_dataset_id")
-    if merged_id and merged_id in _get("datasets"):
-        return merged_id
-    return _get("active_dataset")
 
 
 def _active_df() -> Optional[pd.DataFrame]:
@@ -436,18 +405,233 @@ def _find_merge_keys(
                 if col_a not in keys:
                     keys.append(col_a)
 
-    # ② 列名の完全一致で共通カテゴリ列を追加
-    common_cols = set(df_a.columns) & set(df_b.columns)
-    for c in common_cols:
-        if c not in keys:
-            # カテゴリ列（非数値）のみ結合キー候補
-            if not pd.api.types.is_numeric_dtype(df_a[c]):
-                keys.append(c)
-            # 数値でも年列っぽい場合は追加
-            elif re.search(r"年|year|期|period", str(c), re.IGNORECASE):
-                keys.append(c)
+    # ② ホワイトリストのみを結合キーに採用（過剰結合防止）
+    key_whitelist = ["都道府県", "年", "性別", "部位", "年齢階級"]
+    for c in key_whitelist:
+        if c in df_a.columns and c in df_b.columns and c not in keys:
+            keys.append(c)
 
     return keys
+
+
+def _normalize_col_token(col: Any) -> str:
+    """列名揺れ吸収用の正規化トークンを作る。"""
+    s = unicodedata.normalize("NFKC", str(col)).strip().lower()
+    s = s.replace(" ", "").replace("　", "")
+    return s
+
+
+def _normalize_name_token(name: Any) -> str:
+    """シート名・識別子の揺れ吸収用トークン。"""
+    s = unicodedata.normalize("NFKC", str(name)).strip().lower()
+    s = s.replace(" ", "").replace("　", "")
+    return s
+
+
+_MERGE_COL_ALIASES: Dict[str, List[str]] = {
+    "都道府県": ["都道府県", "都道府県名", "prefecture", "pref", "pref_name"],
+    "年": ["年", "年次", "年度", "year", "yr"],
+    "性別": ["性別", "男女", "sex", "gender"],
+    "年齢階級": ["年齢", "年齢階級", "age", "agegroup", "age_group"],
+    "部位": ["部位", "部位名", "site", "cancer_site"],
+}
+
+
+def _normalize_merge_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """結合前に列名ゆれを吸収してキー一致率を上げる。"""
+    rename_map: Dict[str, str] = {}
+    token_to_col = {_normalize_col_token(c): c for c in df.columns}
+    for canonical, aliases in _MERGE_COL_ALIASES.items():
+        target_col = None
+        for a in aliases:
+            t = _normalize_col_token(a)
+            if t in token_to_col:
+                target_col = token_to_col[t]
+                break
+        if target_col and target_col != canonical:
+            rename_map[target_col] = canonical
+    if rename_map:
+        return df.rename(columns=rename_map)
+    return df
+
+
+def _ffill_category_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Excelのセル結合由来の空白をカテゴリ列で前方埋めする。"""
+    out = df.copy()
+    cat_cols = ["都道府県", "年", "性別", "部位", "年齢階級"]
+    for c in cat_cols:
+        if c in out.columns:
+            out[c] = out[c].ffill()
+    return out
+
+
+def _safe_suffix(name: str) -> str:
+    """列サフィックスとして安全な文字列にする。"""
+    s = re.sub(r"[^0-9A-Za-z_ぁ-んァ-ン一-龥]", "_", str(name))
+    s = re.sub(r"_+", "_", s).strip("_")
+    return s or "src"
+
+
+def _apply_source_suffix(df: pd.DataFrame, keys: List[str], source_name: str) -> pd.DataFrame:
+    """結合キー以外の列にソース名サフィックスを付与して衝突を回避する。"""
+    out = df.copy()
+    suffix = _safe_suffix(source_name)
+    rename_map: Dict[str, str] = {}
+    for c in out.columns:
+        if c in keys:
+            continue
+        if c.endswith(f"_{suffix}"):
+            continue
+        rename_map[c] = f"{c}_{suffix}"
+    if rename_map:
+        out = out.rename(columns=rename_map)
+    return out
+
+
+def _calc_nonnull_ratio(df: pd.DataFrame) -> float:
+    """DataFrame全体の非NULL率を返す。"""
+    if df.empty or df.shape[1] == 0:
+        return 0.0
+    total = df.shape[0] * df.shape[1]
+    if total <= 0:
+        return 0.0
+    return float(df.notna().sum().sum()) / float(total)
+
+
+def _sheet_priority_score(sheet_name: str) -> int:
+    """ロールバック時のシート優先順位。asr > rate > number。"""
+    s = _normalize_name_token(sheet_name)
+    if "asr" in s:
+        return 300
+    if "rate" in s:
+        return 200
+    if "number" in s:
+        return 100
+    return 0
+
+
+def _choose_best_single_sheet(candidates: List[Tuple[str, pd.DataFrame]]) -> Optional[Tuple[str, pd.DataFrame]]:
+    """品質劣化時に採用する最良単一シートを選ぶ。"""
+    if not candidates:
+        return None
+
+    def _score(item: Tuple[str, pd.DataFrame]) -> Tuple[float, float, float, int]:
+        name, df = item
+        num_cols = df.select_dtypes(include="number").shape[1]
+        return (
+            float(_sheet_priority_score(name)),
+            float(num_cols),
+            float(_calc_nonnull_ratio(df)),
+            float(len(df)),
+        )
+
+    return max(candidates, key=_score)
+
+
+def _coerce_numeric_signal_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """rate/asr/count 系の列を数値型に寄せる。"""
+    out = df.copy()
+    numeric_hint = re.compile(r"(rate|asr|count|ratio|率|件数|人数|人口|罹患|死亡|発生|割合|全年齢|0-4|5-9|10-14|15-19|20-24|25-29|30-34|35-39|40-44|45-49|50-54|55-59|60-64|65-69|70-74|75-79|80-84|85\+?)", re.IGNORECASE)
+    for c in out.columns:
+        cname = str(c)
+        if not numeric_hint.search(cname):
+            continue
+        s = out[c]
+        if pd.api.types.is_numeric_dtype(s):
+            continue
+        cleaned = s.astype(str)
+        cleaned = cleaned.str.replace(r"\s+", "", regex=True)
+        cleaned = cleaned.str.replace(",", "", regex=False).str.replace("%", "", regex=False)
+        cleaned = cleaned.str.replace("＊", "", regex=False).str.replace("*", "", regex=False)
+        cleaned = cleaned.str.replace("－", "-", regex=False).str.replace("—", "-", regex=False)
+        cleaned = cleaned.str.replace(r"^<\s*\d+(?:\.\d+)?$", "", regex=True)
+        cleaned = cleaned.str.replace(r"^(?:-|–|—|－|N/A|NA|nan|None|なし|不明|\.)$", "", regex=True)
+        cleaned = cleaned.str.replace(r"[^0-9+\-.]", "", regex=True)
+        cleaned = cleaned.replace({"": pd.NA, "+": pd.NA, "-": pd.NA, ".": pd.NA})
+        out[c] = pd.to_numeric(cleaned, errors="coerce")
+    return out
+
+
+def _is_year_like_scalar(v: Any) -> bool:
+    """単一値が年(2010-2030)らしいかを判定する。"""
+    try:
+        n = int(float(str(v).strip()))
+        return 2010 <= n <= 2030
+    except Exception:
+        return False
+
+
+def _detect_year_axis_by_values(df: pd.DataFrame) -> Optional[str]:
+    """列名ではなく列値から年次列を推定する。"""
+    best_col: Optional[str] = None
+    best_score = 0.0
+    for c in df.columns:
+        s = pd.to_numeric(df[c], errors="coerce")
+        nonnull = s.dropna()
+        if len(nonnull) < 3:
+            continue
+        in_range = ((nonnull >= 2010) & (nonnull <= 2030)).mean()
+        nuniq = int(nonnull.nunique())
+        score = float(in_range) + (0.1 if nuniq >= 2 else 0.0)
+        if in_range >= 0.6 and nuniq >= 2 and score > best_score:
+            best_score = score
+            best_col = c
+    return best_col
+
+
+def _heuristic_repair_header_misalignment(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, Any]]:
+    """ヘッダーずれをヒューリスティックに自己修復する。"""
+    info: Dict[str, Any] = {"applied": False, "reason": "", "rename_map": {}}
+    if df is None or df.empty or df.shape[1] == 0:
+        return df, info
+
+    col_labels = [str(c).strip() for c in df.columns]
+    has_year_label = any(re.fullmatch(r"\d{4}", c) and 2010 <= int(c) <= 2030 for c in col_labels)
+    if not has_year_label:
+        return df, info
+
+    # 1) 列名が実データとして食われている可能性が高い → 先頭行へ復元
+    header_row = {c: str(c).strip() for c in df.columns}
+    repaired = pd.concat([pd.DataFrame([header_row]), df], ignore_index=True)
+
+    # 2) 中身から列役割を推定して強制リネーム
+    year_col = _detect_year_axis_by_values(repaired)
+
+    sex_col = None
+    best_sex_ratio = 0.0
+    sex_pat = re.compile(r"^(男|女|総数|計|both|male|female)$", re.IGNORECASE)
+    for c in repaired.columns:
+        ss = repaired[c].astype(str).str.strip()
+        ratio = ss.apply(lambda x: bool(sex_pat.match(x))).mean()
+        if ratio > best_sex_ratio and ratio >= 0.2:
+            best_sex_ratio = float(ratio)
+            sex_col = c
+
+    count_col = None
+    if year_col is not None:
+        cols = list(repaired.columns)
+        yi = cols.index(year_col)
+        if yi + 1 < len(cols):
+            right = cols[yi + 1]
+            rr = pd.to_numeric(repaired[right], errors="coerce").dropna()
+            if len(rr) >= 3 and rr.median() >= 1000:
+                count_col = right
+
+    rename_map: Dict[Any, str] = {}
+    if year_col is not None:
+        rename_map[year_col] = "year"
+    if sex_col is not None and sex_col not in rename_map:
+        rename_map[sex_col] = "sex"
+    if count_col is not None and count_col not in rename_map:
+        rename_map[count_col] = "count"
+
+    if rename_map:
+        repaired = repaired.rename(columns=rename_map)
+        info["applied"] = True
+        info["reason"] = "year-like column labels detected"
+        info["rename_map"] = {str(k): v for k, v in rename_map.items()}
+
+    return repaired, info
 
 
 def _merge_datasets(ds_ids: List[str]) -> Optional[str]:
@@ -504,14 +688,21 @@ def _merge_datasets(ds_ids: List[str]) -> Optional[str]:
                 key = sn
                 if key in all_sheets:
                     key = f"{ename}_{sn}"
-                all_sheets[key] = sdf.copy() if hasattr(sdf, "copy") else sdf
+                normalized_df = sdf.copy() if hasattr(sdf, "copy") else sdf
+                normalized_df = _normalize_merge_columns(normalized_df)
+                normalized_df = _ffill_category_columns(normalized_df)
+                normalized_df = _coerce_numeric_signal_columns(normalized_df)
+                all_sheets[key] = normalized_df
                 # schema info もコピー
                 si = sm.get("sheets", {}).get(sn, {})
                 all_sm_sheets[key] = dict(si)  # copy
         else:
             df = entry.get("data")
             if df is not None:
-                all_sheets[ename] = df.copy()
+                normalized_df = _normalize_merge_columns(df.copy())
+                normalized_df = _ffill_category_columns(normalized_df)
+                normalized_df = _coerce_numeric_signal_columns(normalized_df)
+                all_sheets[ename] = normalized_df
                 # table の場合 _single シート情報を使う
                 for sn, si in sm.get("sheets", {}).items():
                     all_sm_sheets[ename] = dict(si)
@@ -533,11 +724,14 @@ def _merge_datasets(ds_ids: List[str]) -> Optional[str]:
     if merge_candidates:
         # 最も行数の多いシートをベースにする
         merge_candidates.sort(key=lambda x: len(x[1]), reverse=True)
-        _, base_df, base_si = merge_candidates[0]
-        merged_df = base_df
+        base_name, base_df, base_si = merge_candidates[0]
+        merged_df = base_df.copy()
+        before_ratio = _calc_nonnull_ratio(merged_df)
+        st.write(f"DEBUG: 結合ベース行数: {len(merged_df)}行")
 
         for i in range(1, len(merge_candidates)):
-            _, add_df, add_si = merge_candidates[i]
+            add_name, add_df, add_si = merge_candidates[i]
+            st.write(f"DEBUG: 結合対象 {add_name} 行数: {len(add_df)}行")
             keys = _find_merge_keys(
                 merged_df, add_df,
                 {"axes": merged_axes},
@@ -545,10 +739,11 @@ def _merge_datasets(ds_ids: List[str]) -> Optional[str]:
             )
             if keys:
                 try:
+                    add_df_for_merge = _apply_source_suffix(add_df, keys, add_name)
                     merged_df = pd.merge(
-                        merged_df, add_df, on=keys, how="outer",
-                        suffixes=("", f"_src{i}"),
+                        merged_df, add_df_for_merge, on=keys, how="outer",
                     )
+                    st.write(f"DEBUG: 結合後行数: {len(merged_df)}行")
                     merge_log.append(
                         f"シート結合: キー {keys} で outer join"
                     )
@@ -558,6 +753,7 @@ def _merge_datasets(ds_ids: List[str]) -> Optional[str]:
                             [merged_df, add_df],
                             ignore_index=True, sort=False,
                         )
+                        st.write(f"DEBUG: concat後行数: {len(merged_df)}行")
                         merge_log.append("concat で結合")
                     except Exception as e2:
                         merge_log.append(f"結合失敗: {e2}")
@@ -567,9 +763,30 @@ def _merge_datasets(ds_ids: List[str]) -> Optional[str]:
                         [merged_df, add_df],
                         ignore_index=True, sort=False,
                     )
+                    st.write(f"DEBUG: concat後行数: {len(merged_df)}行")
                     merge_log.append("共通キーなし → concat で結合")
                 except Exception as e:
                     merge_log.append(f"結合失敗: {e}")
+
+        # 品質ゲート: 非NULL率が極端に低い結合結果はロールバック
+        if merged_df is not None:
+            merged_ratio = _calc_nonnull_ratio(merged_df)
+            st.write(
+                f"DEBUG: 結合品質 nonnull_ratio={merged_ratio:.2%} "
+                f"(base={before_ratio:.2%})"
+            )
+            if merged_ratio < 0.10:
+                best = _choose_best_single_sheet([(sn, df) for sn, df, _ in merge_candidates])
+                if best is not None:
+                    best_name, best_df = best
+                    st.warning(
+                        "⚠️ 結合後の有効データ率が低すぎるため、"
+                        f"高品質単一シート「{best_name}」へ自動ロールバックしました。"
+                    )
+                    merge_log.append(
+                        f"品質ゲート作動: nonnull_ratio={merged_ratio:.2%} < 10%"
+                    )
+                    merged_df = best_df.copy()
 
     if merged_df is None or merged_df.empty:
         # 結合できなかった場合: 最初のシートをそのまま使う
@@ -620,6 +837,25 @@ def _merge_datasets(ds_ids: List[str]) -> Optional[str]:
     all_sheets["_merged"] = merged_df
 
     merged_name = " + ".join(merged_names)
+
+    # --- §9.2 結合時: 全ファイルの視覚レポートをマージ (上書きしない) ---
+    # ファイル別レポートにも既存分を引き継ぐ
+    file_reports: dict = _get("visual_context_files")
+    for did, entry in table_entries:
+        ename = entry.get("name", did)
+        _ev = (entry.get("metadata") or {}).get("visual_context", "")
+        if _ev and ename not in file_reports:
+            file_reports[ename] = _ev
+    _set("visual_context_files", file_reports)
+    # 統合レポートを再構築（既存+今回結合分の全件を保持）
+    _merged_visual_parts = []
+    for fn, rpt in file_reports.items():
+        if rpt:
+            _merged_visual_parts.append(f"━━━ {fn} の視覚レポート ━━━\n{rpt}")
+    if _merged_visual_parts:
+        merged_visual = "\n\n".join(_merged_visual_parts)
+        _set("visual_context", merged_visual)
+        st.session_state["ana_visual_context"] = merged_visual
 
     ds_id = _register_dataset(
         data=merged_df,
@@ -721,6 +957,7 @@ _SR_DESC_EXTRACT_PROMPT = """\
 
 def _classify_sheet(
     df: pd.DataFrame,
+    sheet_name: str = "",
     num_col_threshold: int = 1,
     num_ratio_threshold: float = 0.3,
     row_threshold: int = 3,
@@ -737,6 +974,11 @@ def _classify_sheet(
     numeric_ratio が閾値以上のシートは必ず data として扱い、
     説明抽出（semantic_context 抽出）の対象外とする。
     """
+    # 業務ルール: 主要データシート名は強制的に data 扱い
+    _sn = _normalize_name_token(sheet_name)
+    if any(k in _sn for k in ("number", "rate", "asr", "detail", "pop")):
+        return "data"
+
     if df.empty or df.shape[1] == 0:
         return "description"
     if len(df) < row_threshold:
@@ -929,50 +1171,345 @@ def _auto_merge_sheets(
     if not merge_info.get("mergeable", False):
         return None
 
-    merge_keys_raw = merge_info.get("merge_keys", [])
-    if not merge_keys_raw:
-        return None
+    # データ欠落防止のため常に outer を使用する
+    strategy = "outer"
 
-    strategy = merge_info.get("merge_strategy", "outer")
-    if strategy not in ("left", "right", "outer", "inner"):
-        strategy = "outer"
-
-    dfs = list(sheet_dfs.values())
-    if len(dfs) < 2:
+    items = list(sheet_dfs.items())
+    if len(items) < 2:
         return None
 
     try:
-        result = dfs[0]
-        for other_df in dfs[1:]:
-            # 共通キー列のうち両方に存在するものだけ使う
-            common_keys = [
-                k for k in merge_keys_raw
-                if k in result.columns and k in other_df.columns
-            ]
+        base_name, base_df = items[0]
+        result = _normalize_merge_columns(base_df)
+        base_ratio = _calc_nonnull_ratio(result)
+        st.write(f"DEBUG: 自動結合ベース行数: {len(result)}行")
+        for other_name, other_df in items[1:]:
+            other_df = _normalize_merge_columns(other_df)
+            st.write(f"DEBUG: 自動結合対象行数: {len(other_df)}行")
+            common_keys = _find_merge_keys(result, other_df)
             if not common_keys:
-                # フォールバック: 列名が同名のものを探す
-                shared = list(set(result.columns) & set(other_df.columns))
-                non_numeric_shared = [
-                    c for c in shared
-                    if result[c].dtype == "object" or other_df[c].dtype == "object"
-                ]
-                if non_numeric_shared:
-                    common_keys = non_numeric_shared[:3]
-                else:
-                    # merge不能 → concat
-                    result = pd.concat([result, other_df], ignore_index=True)
-                    continue
-            result = result.merge(other_df, on=common_keys, how=strategy)
+                # merge不能 → concat
+                result = pd.concat([result, other_df], ignore_index=True, sort=False)
+                st.write(f"DEBUG: 自動concat後行数: {len(result)}行")
+                continue
+            other_for_merge = _apply_source_suffix(other_df, common_keys, other_name)
+            result = result.merge(other_for_merge, on=common_keys, how=strategy)
+            st.write(f"DEBUG: 自動outer結合後行数: {len(result)}行")
+
+        merged_ratio = _calc_nonnull_ratio(result)
+        st.write(f"DEBUG: 自動結合品質 nonnull_ratio={merged_ratio:.2%} (base={base_ratio:.2%})")
+        if merged_ratio < 0.10:
+            best = _choose_best_single_sheet(list(sheet_dfs.items()))
+            if best is not None:
+                best_name, best_df = best
+                st.warning(
+                    "⚠️ 自動結合で有効データ率が低下したため、"
+                    f"単一シート「{best_name}」へフォールバックしました。"
+                )
+                return best_df.copy()
         return result
     except Exception as e:
         logger.warning(f"Auto-merge failed: {e}")
         return None
 
 
+# ===========================================================================
+# §9  Gemini 視覚ルート — 最強の軍師アーキテクチャ (SPEC §9.2)
+#     【現在】AI Studio (APIキー) + File API 方式
+# ===========================================================================
+#
+# ── 旧 Vertex AI 方式（コメントアウトで保存）────────────────────────────
+# def _get_gemini_client():  # Vertex AI / credentials.json 認証
+#     from google.genai import Client; import json
+#     cred_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "credentials.json")
+#     if os.path.isfile(cred_path):
+#         os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
+#     with open(cred_path, encoding="utf-8") as f:
+#         project_id = json.load(f).get("project_id", "dx-portal-production")
+#     # asia-northeast1 は gemini-1.5-flash 未対応のため us-central1 を使用
+#     return Client(vertexai=True, project=project_id, location="us-central1")
+#
+# response = client.models.generate_content(
+#     model="gemini-1.5-flash",
+#     contents=[types.Part.from_bytes(data=file_bytes, mime_type=mime_type), prompt]
+# )
+# ─────────────────────────────────────────────────────────────────────────
+
+
+def _get_mime_type(filename: str) -> str:
+    """ファイル拡張子から MIME タイプを判定する。"""
+    ext = filename.lower()
+    if ext.endswith(".xlsx"):
+        return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    elif ext.endswith(".xls"):
+        # 旧形式 (.xls) は別の MIME タイプ — .xlsx と混同すると 400 エラー
+        return "application/vnd.ms-excel"
+    elif ext.endswith(".csv"):
+        return "text/csv"
+    elif ext.endswith(".pdf"):
+        return "application/pdf"
+    return "application/octet-stream"
+
+
+def _gemini_vision_guided_parsing(file_bytes: bytes, filename: str) -> str:
+    """
+    Gemini API (AI Studio / File API 方式) でファイルを視覚解析する。
+
+    【現行アーキテクチャ】
+      - 認証: GEMINI_API_KEY 環境変数 (.env) → Client(api_key=...)
+      - Excel (.xls/.xlsx): Gemini が直接読めないため Pandas で全シートを
+        CSV テキストに変換してから text/csv としてアップロード
+      - CSV / PDF: そのままアップロード
+      - モデル: gemini-2.5-flash
+      - 全ステップを st.write でデバッグ出力
+      - 結果は ana_visual_context に永続化 (ファイル別保持 + 全体連結)
+
+    Returns:
+        視覚コンテキストレポート (テキスト)。失敗時は空文字列。
+    """
+    import tempfile
+    from google.genai import Client
+
+    st.write(f"DEBUG: AI Studio API に {len(file_bytes):,} bytes を送信準備中…")
+
+    # --- 1. AI Studio クライアント初期化 ---
+    api_key = os.environ.get("GEMINI_API_KEY", "")
+    if not api_key:
+        err_msg = "⚠️ GEMINI_API_KEY が .env に設定されていません"
+        st.error(err_msg)
+        logger.warning(err_msg)
+        return ""
+
+    try:
+        client = Client(api_key=api_key)
+        st.write("DEBUG: AI Studio クライアント初期化成功")
+    except Exception as e:
+        err_msg = f"⚠️ Gemini クライアント初期化失敗: {e}"
+        st.error(err_msg)
+        logger.warning(err_msg)
+        return ""
+
+    _lower = filename.lower()
+    _is_excel = _lower.endswith(".xlsx") or _lower.endswith(".xls")
+    tmp_path = None
+
+    try:
+        # --- 2. アップロード用ファイルの準備 ---
+        if _is_excel:
+            # Gemini File API は Excel を直接受け付けないため、
+            # Pandas で全シートを header=None で読み込み、CSV テキストに変換する
+            st.write("DEBUG: Excel → CSV テキストに変換中（全シート）…")
+            xls = pd.read_excel(io.BytesIO(file_bytes), sheet_name=None, header=None)
+            csv_parts = []
+            start_time = time.time()
+            timeout_sec = 90
+            timed_out = False
+            for sheet_name, df in xls.items():
+                if time.time() - start_time > timeout_sec:
+                    timed_out = True
+                    st.warning("⚠️ Excelの読み取りに時間がかかりすぎたため、一部のシートのみで解析を続行します。")
+                    break
+                csv_parts.append(f"==== SHEET NAME: {sheet_name} ====")
+                row_count = len(df)
+                if row_count <= 1000:
+                    # 小〜中規模シートは意味情報の欠落を避けるため全行を送る
+                    csv_parts.append(df.to_csv(index=False))
+                else:
+                    # 巨大シートは先頭100行で構造を伝えつつ注釈で全体規模を明示
+                    csv_parts.append(df.head(100).to_csv(index=False))
+                    csv_parts.append(f"... (中略: このシートは計 {row_count} 行のデータシートです) ...")
+            csv_text = "\n".join(csv_parts)
+            st.write(f"DEBUG: 変換完了 ({len(xls)} シート, {len(csv_text):,} 文字)")
+
+            with tempfile.NamedTemporaryFile(
+                delete=False, suffix=".csv", mode="w", encoding="utf-8-sig"
+            ) as tmp:
+                tmp.write(csv_text)
+                tmp_path = tmp.name
+            upload_mime = "text/csv"
+            # Excel 変換時はプロンプトにその旨を明示する
+            data_note = (
+                f"※ このデータは元々 Excel ファイル「{filename}」の全シートを "
+                "CSV に変換したものです。シート区切りは '==== SHEET NAME: <名前> ====' で示されています。\n\n"
+            )
+            if timed_out:
+                data_note += "※ 変換が長時間化したため、一部シートのみで解析しています。\n\n"
+        else:
+            # CSV / PDF / その他はそのまま送信
+            suffix = os.path.splitext(filename)[1] or ".bin"
+            with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+                tmp.write(file_bytes)
+                tmp_path = tmp.name
+            upload_mime = _get_mime_type(filename)
+            data_note = ""
+
+        st.write("DEBUG: Google サーバーへファイルをアップロード中…")
+        uploaded_file = client.files.upload(file=tmp_path, config={"mime_type": upload_mime})
+        st.write(f"DEBUG: アップロード成功！ (URI: {uploaded_file.uri})")
+
+        # --- 3. 軍師の解析スタート ---
+        prompt = (
+            "あなたは最強の軍師であり、データサイエンスの専門家です。\n"
+            + data_note
+            + "この資料ファイルを分析し、以下の2つを出力してください。\n\n"
+            "【1. header_idx (JSON)】\n"
+            "Pandas read_excel / read_csv で使うべきヘッダ行番号(0始まり)。\n"
+            "複数シートがある場合はシート名をキーにした辞書形式で指定。\n"
+            "セル結合・階層ヘッダがある場合はリストで複数行を指定。\n\n"
+            "【2. 視覚コンテキストレポート】\n"
+            "以下を網羅的に記述すること:\n"
+            "- シート全体のレイアウト構造（データ範囲、タイトル行、注釈行の位置）\n"
+            "- 複数シートがあればシート間の関係性の推定\n"
+            "- 列の意味・単位の推定\n"
+            "- データの主題（何のデータか）\n"
+            "- ASR (年齢調整罹患率/死亡率) 等の率指標が存在するか否か\n"
+            "- 数値列のスケール感（千人単位？率？実数？）\n\n"
+            "出力フォーマット:\n"
+            "```json\n{\"header_idx\": <int or dict[str,int|list]>}\n```\n"
+            "---\n"
+            "【視覚コンテキストレポート】\n"
+            "（上記の項目について自由記述）"
+        )
+
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=[uploaded_file, prompt],
+        )
+
+        # --- 4. 証拠隠滅（Google サーバー上のファイルを削除）---
+        try:
+            client.files.delete(name=uploaded_file.name)
+        except Exception:
+            pass
+
+        result_text = response.text if response.text else ""
+
+        if result_text:
+            st.write(f"DEBUG: Gemini 視覚レポート取得成功 ({len(result_text):,} 文字)")
+
+            # --- セッション永続化 (マージ対応: ファイル別に保持 + 全体連結) ---
+            file_reports: dict = _get("visual_context_files")
+            file_reports[filename] = result_text
+            _set("visual_context_files", file_reports)
+
+            merged_parts = []
+            for fn, rpt in file_reports.items():
+                merged_parts.append(f"━━━ {fn} の視覚レポート ━━━\n{rpt}")
+            merged_report = "\n\n".join(merged_parts)
+            _set("visual_context", merged_report)
+            st.session_state["ana_visual_context"] = merged_report
+
+            logger.info(
+                f"Gemini visual context: {len(result_text)} chars for {filename} "
+                f"(total merged: {len(merged_report)} chars)"
+            )
+        else:
+            st.warning(f"⚠️ Gemini から空の応答が返されました ({filename})")
+
+        return result_text
+
+    except Exception as e:
+        err_msg = f"⚠️ Gemini 視覚解析失敗 [{filename}]: {e}"
+        st.error(err_msg)
+        logger.warning(err_msg)
+        return ""
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            os.remove(tmp_path)
+
+
+# 後方互換エイリアス
+_extract_visual_context_gemini = _gemini_vision_guided_parsing
+
+
+def _extract_json_from_text(text: str) -> Optional[Dict[str, Any]]:
+    """
+    Gemini返答テキストから JSON オブジェクトを抽出する。
+
+    優先順位:
+      1) ```json ... ``` のコードブロック
+      2) ``` ... ``` 内の JSON らしきオブジェクト
+      3) 先頭 "{" から末尾 "}" までのフォールバック
+    """
+    if not text:
+        return None
+
+    candidates: List[str] = []
+
+    m = re.search(r"```json\s*(\{.*?\})\s*```", text, re.DOTALL | re.IGNORECASE)
+    if m:
+        candidates.append(m.group(1).strip())
+
+    m2 = re.search(r"```\s*(\{.*?\})\s*```", text, re.DOTALL)
+    if m2:
+        candidates.append(m2.group(1).strip())
+
+    first = text.find("{")
+    last = text.rfind("}")
+    if first != -1 and last != -1 and first < last:
+        candidates.append(text[first:last + 1].strip())
+
+    for c in candidates:
+        try:
+            obj = json.loads(c)
+            if isinstance(obj, dict):
+                return obj
+        except Exception:
+            continue
+    return None
+
+
+def _normalize_header_value(v: Any) -> Any:
+    """header 引数に使える形 (int/list[int]) に正規化する。"""
+    if isinstance(v, int):
+        return v if v >= 0 else None
+    if isinstance(v, str) and v.isdigit():
+        return int(v)
+    if isinstance(v, list):
+        out: List[int] = []
+        for x in v:
+            if isinstance(x, int) and x >= 0:
+                out.append(x)
+            elif isinstance(x, str) and x.isdigit():
+                out.append(int(x))
+        if out:
+            return out
+    return None
+
+
+def _resolve_sheet_header_idx(header_spec: Dict[str, Any], sheet_name: str) -> int | List[int]:
+    """シート名優先で header_idx を解決し、なければ _primary / default / 0 を使う。"""
+    if not header_spec:
+        return 0
+
+    normalized_name = _normalize_name_token(sheet_name)
+
+    # 1) 完全一致
+    if sheet_name in header_spec:
+        v = _normalize_header_value(header_spec.get(sheet_name))
+        if v is not None:
+            return v
+
+    # 2) ファジーマッチ（strip/lower/空白ゆれ吸収）
+    for k, raw_v in header_spec.items():
+        if _normalize_name_token(k) == normalized_name:
+            v = _normalize_header_value(raw_v)
+            if v is not None:
+                return v
+
+    for k in ("_primary", "default"):
+        v = _normalize_header_value(header_spec.get(k))
+        if v is not None:
+            return v
+
+    return 0
+
+
 def _semantic_restore_excel(
     raw_bytes: bytes,
     engine: str,
     filename: str,
+    visual_context_text: str = "",
     progress_callback=None,
 ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
     """
@@ -993,6 +1530,29 @@ def _semantic_restore_excel(
     xls = pd.ExcelFile(io.BytesIO(raw_bytes), engine=engine)
     all_sheets = xls.sheet_names
 
+    # ---- 0. Gemini 返答から header_idx 抽出 ----
+    header_spec: Dict[str, Any] = {}
+    if visual_context_text:
+        parsed = _extract_json_from_text(visual_context_text)
+        if parsed is None:
+            st.warning("⚠️ Geminiからヘッダー情報(JSON)を抽出できませんでした。デフォルトで読み込みます。")
+            logger.warning("Gemini header JSON extraction failed; using default header=0")
+        else:
+            # 想定フォーマット:
+            # 1) {"header_idx": 3}
+            # 2) {"header_idx": {"Sheet1": 2, "_primary": 3}}
+            # 3) {"Sheet1": 2, "_primary": 3}
+            h = parsed.get("header_idx", parsed)
+            if isinstance(h, dict):
+                header_spec = h
+            else:
+                hv = _normalize_header_value(h)
+                if hv is not None:
+                    header_spec = {"_primary": hv}
+                else:
+                    st.warning("⚠️ Geminiからヘッダー情報(JSON)を抽出できませんでした。デフォルトで読み込みます。")
+                    logger.warning("Gemini header_idx value is invalid; using default header=0")
+
     # ---- 1. 全シート読み込み + data/description 分類 ----
     sheet_dfs: Dict[str, pd.DataFrame] = {}
     data_sheets:  List[str] = []
@@ -1003,16 +1563,45 @@ def _semantic_restore_excel(
 
     for s in all_sheets:
         try:
-            df_s = pd.read_excel(xls, sheet_name=s)
+            header_idx = _resolve_sheet_header_idx(header_spec, s)
+            df_s = pd.read_excel(xls, sheet_name=s, header=header_idx)
+            df_s, _hdr_fix = _heuristic_repair_header_misalignment(df_s)
+            if _hdr_fix.get("applied"):
+                st.write(f"DEBUG: {s} ヘッダー自己修復を適用: {_hdr_fix.get('rename_map')}")
+            df_s = _normalize_merge_columns(df_s)
+            df_s = _ffill_category_columns(df_s)
+            df_s = _coerce_numeric_signal_columns(df_s)
+            st.write(f"DEBUG: {s} 読み込み行数: {len(df_s)}行 (header={header_idx})")
+            if progress_callback and header_spec:
+                progress_callback(f"シート「{s}」を header={header_idx} で読み込み")
             if df_s.empty or df_s.shape[0] == 0:
                 continue
             sheet_dfs[s] = df_s
-            if _classify_sheet(df_s) == "data":
+            if _classify_sheet(df_s, sheet_name=s) == "data":
                 data_sheets.append(s)
             else:
                 desc_sheets.append(s)
-        except Exception:
-            continue
+        except Exception as e:
+            logger.warning(f"Sheet read failed with header hint ({s}): {e}")
+            try:
+                # header指定が不適切だった場合のフェイルセーフ
+                df_s = pd.read_excel(xls, sheet_name=s, header=0)
+                df_s, _hdr_fix = _heuristic_repair_header_misalignment(df_s)
+                if _hdr_fix.get("applied"):
+                    st.write(f"DEBUG: {s} ヘッダー自己修復を適用: {_hdr_fix.get('rename_map')}")
+                df_s = _normalize_merge_columns(df_s)
+                df_s = _ffill_category_columns(df_s)
+                df_s = _coerce_numeric_signal_columns(df_s)
+                st.write(f"DEBUG: {s} 読み込み行数: {len(df_s)}行 (header=0 fallback)")
+                if df_s.empty or df_s.shape[0] == 0:
+                    continue
+                sheet_dfs[s] = df_s
+                if _classify_sheet(df_s, sheet_name=s) == "data":
+                    data_sheets.append(s)
+                else:
+                    desc_sheets.append(s)
+            except Exception:
+                continue
 
     if not sheet_dfs:
         raise ValueError("読み取り可能なシートがありません。")
@@ -1127,6 +1716,8 @@ def _semantic_restore_excel(
             for m in sheets_meta
         ],
         "merge_info": merge_info,
+        # 後段の schema_memory 生成で全シートを参照できるように保持
+        "_sheet_dfs": sheet_dfs,
     }
 
     return final_df, metadata
@@ -1527,6 +2118,14 @@ def _sm_detect_sheet_info(
             for candidate in ["全部位", "全体", "All sites", "Total"]:
                 if candidate in uniq:
                     defaults["site"] = candidate
+                    break
+    if "age" in detected_axes:
+        age_col = detected_axes["age"]
+        if df[age_col].dtype == "object":
+            uniq = df[age_col].dropna().unique().tolist()
+            for candidate in ["全年齢", "全体", "Total", "All ages"]:
+                if candidate in uniq:
+                    defaults["age"] = candidate
                     break
 
     return {
@@ -1931,6 +2530,16 @@ def _build_schema_profile(
         if col:
             canonical_axis_map[axis_key] = col
 
+    # フォールバック: year は列名で取れなくても、列値が年(2010-2030)なら採用
+    if "year" not in canonical_axis_map:
+        for _sn, _sdf in sheets.items():
+            if not isinstance(_sdf, pd.DataFrame) or _sdf.empty:
+                continue
+            _yc = _detect_year_axis_by_values(_sdf)
+            if _yc and _yc in _sdf.columns:
+                canonical_axis_map["year"] = _yc
+                break
+
     # --- sheet_catalog ---
     sheet_catalog: Dict[str, Dict[str, Any]] = {}
     sm_sheets = sm.get("sheets", {})
@@ -2121,13 +2730,22 @@ def build_quality_report(
     _year_intents = {"trend_summary", "topn_trend", "trend", "strategy_suggest",
                      "general_analysis"}
     if intent in _year_intents and not avail_axes.get("year"):
-        blockers.append(
-            f"intent={intent} は年次データが必要ですが、年列が検出されていません。"
-        )
-        suggested_actions.append(
-            "年(year)列を含むデータをアップロードするか、"
-            "同Excel内の別シートに年次データがあれば結合してください。"
-        )
+        # フォールバック: 列名ではなく列値から年次列を推定
+        _fallback_year = _detect_year_axis_by_values(df)
+        if _fallback_year:
+            avail_axes["year"] = True
+            axes["year"] = _fallback_year
+            warnings.append(
+                f"年列フォールバック: 列「{_fallback_year}」を年次列として自動認識しました。"
+            )
+        else:
+            blockers.append(
+                f"intent={intent} は年次データが必要ですが、年列が検出されていません。"
+            )
+            suggested_actions.append(
+                "年(year)列を含むデータをアップロードするか、"
+                "同Excel内の別シートに年次データがあれば結合してください。"
+            )
 
     # TOPN に pref が必要なのに pref 列が無い
     _pref_intents = {"topn", "topn_trend"}
@@ -2639,6 +3257,18 @@ def _execute_overview_intent(
     の共通実行ロジック。Python のみで統計量を抽出し、LLM へ渡す素材を作る。
     推測禁止: データから取れる範囲のみ。
     """
+    # --- 集計前フィルタ: 粒度統一（sex/site/age のデフォルト固定） ---
+    _sm_for_grain = result.get("_schema_memory") or {}
+    df, _grain_filter_info = _apply_grain_default_filters(
+        df, axes, _sm_for_grain, groupby_cols,
+    )
+    result["_grain_default_filter_info"] = _grain_filter_info
+    if _grain_filter_info.get("applied"):
+        st.write(
+            f"DEBUG: 粒度統一フィルタ適用 { _grain_filter_info.get('filters') } "
+            f"(行数 { _grain_filter_info.get('rows_before') } -> { _grain_filter_info.get('rows_after') })"
+        )
+
     num_cols = df.select_dtypes(include="number").columns.tolist()
     cat_cols = df.select_dtypes(include="object").columns.tolist()
 
@@ -3134,13 +3764,10 @@ def _exec_persona_segment(
                         continue  # §SEG-Z: NaN fallback は 0 にしない
                     first_val = float(_fv_raw)
                     latest_val = float(cat_metric[cat_val])
-                    change_pct = _safe_change_pct(
-                        first_val,
-                        latest_val,
-                        _seg_metric_type,
-                    )
-                    if change_pct is not None:
-                        cat_change[cat_val] = change_pct
+                    if first_val > 0:
+                        cat_change[cat_val] = round(
+                            (latest_val - first_val) / first_val * 100, 1
+                        )
         except Exception:
             pass
 
@@ -3305,7 +3932,13 @@ def _exec_strategy_suggest(
         return
 
     # ⓪ 指標タイプ分類 (Fix #5)
-    metric_type = _classify_metric_type(value_col)
+    #   value_col が "value" の場合でも、切替済みメタデータを最優先する。
+    metric_type = (
+        result.get("strategy_metric_type")
+        or result.get("metric_to_use")
+        or (result.get("selected_metric") or {}).get("type")
+        or _classify_metric_type(value_col)
+    )
     result["strategy_metric_type"] = metric_type
 
     # ⓪-b 利用可能指標の記録
@@ -3661,10 +4294,9 @@ def _exec_strategy_suggest(
     if len(byt) >= 2:
         latest = byt[-1]
         prev = byt[-2]
-        change_pct = _safe_change_pct(
-            prev.get("value"),
-            latest.get("value"),
-            metric_type,
+        change_pct = (
+            round((latest["value"] - prev["value"]) / prev["value"] * 100, 1)
+            if prev["value"] != 0 else None
         )
         facts.append({
             "type": "year_change",
@@ -3943,18 +4575,8 @@ def _execute_query_plan(
                 f"指定シートが見つからず先頭シート「{sheet_name}」を使用"
             )
         else:
-            # 後方互換: kind=excel だが sheets が空の登録データを救済。
-            # data に DataFrame があればそれを _single シート相当として使用する。
-            _excel_data = dataset_obj.get("data")
-            if isinstance(_excel_data, pd.DataFrame) and not _excel_data.empty:
-                df = _excel_data.copy()
-                sheet_name = "_single"
-                result["warnings"].append(
-                    "Excelシート情報が未登録のため、読み込み済みデータ本体を使用"
-                )
-            else:
-                result["warnings"].append("シートが見つかりません")
-                return result
+            result["warnings"].append("シートが見つかりません")
+            return result
     elif dataset_obj["kind"] == "table":
         df = dataset_obj["data"].copy()
         sheet_name = "_single"
@@ -4007,6 +4629,11 @@ def _execute_query_plan(
 
     # --- 軸列名の解決 ---
     axes = schema_memory.get("axes", {})
+    if not axes.get("year"):
+        _yc = _detect_year_axis_by_values(df)
+        if _yc:
+            axes["year"] = _yc
+            result["warnings"].append(f"年列フォールバック適用: {_yc}")
     groupby_cols: List[str] = []
     for gb in groupby_keys:
         if gb in axes:
@@ -4102,7 +4729,7 @@ def _execute_query_plan(
         "trend_summary", "persona_segment", "strategy_suggest", "general_analysis",
     }
     if year_col and year_col in df.columns:
-        if intent in _NO_YEAR_FILTER_INTENTS:
+        if intent in _NO_YEAR_FILTER_INTENTS and not has_year_filter:
             # 概要系 / 推移系: 全年データを保持。年フィルタはかけない。
             result["applied_filters"]["year"] = f"全年（{intent}）"
         elif intent == "topn" and not has_year_filter:
@@ -4226,51 +4853,15 @@ def _execute_query_plan(
     }
     if intent in _OVERVIEW_INTENTS:
         # ===================================================================
-        # §MERGED-DF: flat/combined シート優先、なければ number+rate+asr JOIN
-        #   _detect_metrics_in_sheets が merged df 内の ASR/rate 列を
-        #   「同一シート内」として検出 → cross-sheet compat 判定をバイパス
+        # §NO-MERGE: 複数シートは結合せず、独立ソースとして扱う。
+        #   指標切替は _choose_metric_with_compatibility でシート単位に行う。
         # ===================================================================
         if dataset_obj["kind"] == "excel":
             _all_sh = dataset_obj.get("sheets", {}) or {}
             if len(_all_sh) > 1:
-                _mdf, _mname = _build_merged_analysis_df(_all_sh, schema_memory)
-                if _mdf is not None and not _mdf.empty and _mname != sheet_name:
-                    # merged df が ASR/rate 列を持つかチェック
-                    _has_upgrade_col = any(
-                        _metric_is_rate_or_asr(_classify_metric_type(str(c)))
-                        for c in _mdf.columns
-                    )
-                    if _has_upgrade_col:
-                        df = _mdf.copy()
-                        sheet_name = _mname
-                        result["used_sheet"] = sheet_name
-                        result["total_rows_before_filter"] = len(df)
-                        # dataset_obj に登録してメトリック検出の対象に含める
-                        _all_sh[_mname] = df
-                        # value_col が merged df 内に存在しない場合は再取得
-                        if value_col not in df.columns:
-                            _fb_vc = next(
-                                (c for c in df.select_dtypes(include="number").columns
-                                 if _classify_metric_type(str(c)) == "count"),
-                                df.select_dtypes(include="number").columns[0]
-                                if len(df.select_dtypes(include="number").columns) else None,
-                            )
-                            if _fb_vc:
-                                value_col = _fb_vc
-                                result["used_value_col"] = value_col
-                        if value_col and value_col in df.columns:
-                            if not pd.api.types.is_numeric_dtype(df[value_col]):
-                                df[value_col] = pd.to_numeric(df[value_col], errors="coerce")
-                        # axes の pref / year を merged df 列から補完
-                        _m_amap = _normalize_columns(df)
-                        if not axes.get("prefecture") and _m_amap.get("region"):
-                            axes["prefecture"] = _m_amap["region"]
-                        if not axes.get("year") and _m_amap.get("year"):
-                            axes["year"] = _m_amap["year"]
-                        result.setdefault("warnings", []).append(
-                            f"§MERGED-DF: {len(_all_sh)-1} シートを結合した統合DF"
-                            f" '{_mname}' ({df.shape[0]}行) を分析に採用"
-                        )
+                result.setdefault("warnings", []).append(
+                    "§NO-MERGE: 複数シートは結合せず、独立参照モードで解析します"
+                )
 
         # --- 戦略分析の指標優先選択 (ASR > rate > count) ---
         if intent in ("strategy_suggest", "general_analysis"):
@@ -4308,6 +4899,7 @@ def _execute_query_plan(
                 axes=axes,
             )
             result["vNext_metric_choice"] = metric_choice
+            result["independent_metric_sources"] = metric_choice.get("independent_sources", [])
 
             if metric_choice["upgrade_reason"]:
                 # 切替が発生
@@ -4406,6 +4998,46 @@ def _execute_query_plan(
                     if blk not in [w for w in result["warnings"]]:
                         result["warnings"].append(f"[vNext] {blk}")
 
+            # ③ Wide→Long自動変換（ASR/rateの横持ち年次列を year/value に正規化）
+            _df_before_melt = len(df)
+            df, axes, value_col, _melt_info = _maybe_melt_wide_year_df(
+                df, axes, value_col,
+                metric_type_hint=metric_choice.get("metric_type"),
+            )
+            if _melt_info.get("applied"):
+                result["used_value_col"] = value_col
+                # groupby から year 列を除外し、存在しない列を整理
+                _new_year_col = axes.get("year")
+                groupby_cols = [
+                    c for c in groupby_cols
+                    if c in df.columns and c != _new_year_col
+                ]
+                result["warnings"].append(
+                    f"§WIDE-LONG: 年次列 {', '.join(_melt_info.get('year_cols', [])[:8])} を"
+                    f" year/value に変換 ({_df_before_melt}→{len(df)}行)"
+                )
+
+            # ④ 明示年指定がある場合、スワップ後DFにも年フィルタを適用
+            _rq_year = filters.get("year")
+            _year_after_swap = axes.get("year")
+            if _rq_year is not None and _year_after_swap and _year_after_swap in df.columns:
+                try:
+                    _year_num = pd.to_numeric(df[_year_after_swap], errors="coerce")
+                    if float(_rq_year) in _year_num.dropna().values:
+                        df = df[_year_num == float(_rq_year)]
+                        result["year_used"] = int(float(_rq_year))
+                        result["rank_year"] = int(float(_rq_year))
+                        result["applied_filters"]["year"] = int(float(_rq_year))
+                        result["total_rows_after_filter"] = len(df)
+                    elif _rq_year in df[_year_after_swap].values:
+                        df = df[df[_year_after_swap] == _rq_year]
+                        result["year_used"] = _rq_year
+                        result["rank_year"] = _rq_year
+                        result["applied_filters"]["year"] = _rq_year
+                        result["total_rows_after_filter"] = len(df)
+                except Exception:
+                    result["warnings"].append(f"年={_rq_year}の再フィルタに失敗しました")
+
             # 選択結果を記録
             # §FIX-FINAL-MT: metric_choice["metric_type"] を優先する。
             # 年次列名 "2016" など _classify_metric_type では count と誤判定される
@@ -4428,9 +5060,12 @@ def _execute_query_plan(
             # §C: metric_switch_status — 指標自動切替の一元管理
             _reverted = metric_choice.get("autoswitch_reverted", False)
             _has_blockers = bool(metric_choice["strong_blockers"])
+            _has_rate_or_asr_any = bool(metric_choice.get("has_rate_or_asr_any", False))
             if _reverted:
                 _ms_status = "blocked"
             elif result.get("metric_upgraded"):
+                _ms_status = "success"
+            elif _has_rate_or_asr_any:
                 _ms_status = "success"
             elif _has_blockers:
                 _ms_status = "fallback"
@@ -4449,6 +5084,15 @@ def _execute_query_plan(
                     metric_choice.get("strong_blockers", [])
                 ),
             }
+
+            # ⑤ スワップ成功時のメタデータ(看板)を強制更新
+            if _ms_status == "success" and _metric_is_rate_or_asr(final_mt):
+                result["metric_to_use"] = final_mt
+                result["strategy_metric_type"] = final_mt
+                result["confidence_level"] = "strong"
+                result["metric_mode"] = "rate_based"
+            else:
+                result.setdefault("confidence_level", "weak")
 
             # §DEBUG: 分析ログ (print禁止 – logger + result["debug"] に格納)
             _topn_len = len(result.get("python_topn") or [])
@@ -4769,7 +5413,10 @@ _RA_SYSTEM = (
     "7. missing_axes がある場合は「この質問に必要なデータ列がありません」と明記。\n"
     "8. warnings がある場合はその内容を「■ 注意点」に記載。\n"
     "9. Markdown記法を適切に使用すること。\n"
-    "10. 数値は整数（カンマ区切り）で表示。率(%)等小数が意味を持つ場合のみ小数可。\n\n"
+    "10. 数値は整数（カンマ区切り）で表示。率(%)等小数が意味を持つ場合のみ小数可。\n"
+    "11. ⚠️【厳守】データが示す年次（例: 2016-2021年）を絶対に捏造・推測しないこと。"
+    "『2023年のデータ』など、データフレームに存在しない年次を勝手に記載してはならない。"
+    "必ずデータに存在する年次のみを記載すること。\n\n"
     "【ドメイン適合ルール】\n"
     "- データが医療・疫学系(罹患数/罹患率/ASR/検診等)の場合、施策は\n"
     "  「検診促進」「啓発活動」「医療資源配分」「ハイリスク層対策」等\n"
@@ -4796,11 +5443,8 @@ _RA_SYSTEM = (
     "  ・overview_stats の mean は母数が明示できる場合のみ記載可。\n"
     "    母数（何件・何カテゴリの平均か）が示せない場合、meanの記述は禁止。\n"
     "- metric_type=rate/asr/asrW/asrJ の場合:\n"
-    "  ・セグメントは「高値群」「中位群」「低値群」と表記する（高低は指標値の大小）。\n"
+    "  ・セグメントは「高リスク」「中リスク」「低リスク」と表記する。\n"
     "  ・countより率/ASRを優先して分析していることを冒頭に明記する。\n"
-    "  ・罹患率/ASRは原則として低い値ほど望ましい。低値のみを根拠に"
-    "『施策効果が薄れている』と記述してはならない。\n"
-    "  ・改善/悪化の解釈は、必ず年次推移や複数根拠の併記を要件とする。\n"
     "- strategy_proposal_skeleton が提示された場合は、その骨子に沿って施策案を具体化すること。\n"
     "  skeleton の proposals を直接引用しつつ、segment_facts の数値を根拠に具体化する。\n\n"
     "【分析スコープ別ルール（strategy_scope）】\n"
@@ -4856,7 +5500,9 @@ _RA_SYSTEM = (
     "- 「傾向」「セグメント」「提案」の3パートで簡潔にまとめる。\n\n"
     "回答フォーマット:\n"
     "■ 結論\n（質問への直接回答。TOP N リストなど）\n\n"
-    "■ 根拠データ\n（確定数値を表形式で提示）\n\n"
+    "■ 根拠データ\n（確定数値を表形式で提示）\n"
+    "- ランキング表ヘッダーは `| ランク | 地域（ラベル） | 値({指標名}) |` を使う。\n"
+    "  指標名は internal_evidence.metrics_type または internal_evidence.metrics_used を使う。\n\n"
     "■ 洞察\n（ランキング・推移の特徴・傾向。推測ではなくデータから読み取れること）\n\n"
     "■ 提案\n（具体的数値を2つ以上引用した上でアクション案を提示）\n\n"
     "■ 可視化\n（グラフや図表の読み方の補足。グラフが無い場合は省略可）\n\n"
@@ -5772,57 +6418,6 @@ def _apply_count_only_constraint_post(answer: str, result: Dict[str, Any]) -> st
     return _polish_answer_structure(replaced)
 
 
-def _enforce_metric_wording_consistency(answer: str, result: Dict[str, Any]) -> str:
-    """指標タイプと回答語彙のズレを最小限に補正する。"""
-    if not answer:
-        return answer
-
-    metric_type = (
-        result.get("strategy_metric_type")
-        or result.get("metric_to_use")
-        or _classify_metric_type(result.get("used_value_col", ""))
-    )
-    if not _metric_is_rate_or_asr(metric_type):
-        return answer
-
-    replaced = answer
-    replacements = {
-        "件数(count)ベース": "指標値（rate/ASR）ベース",
-        "件数ベース": "指標値（rate/ASR）ベース",
-        "件数のみ": "指標値のみ",
-        "件数ランキング": "指標値ランキング",
-        "件数が多い": "指標値が高い",
-    }
-    for old, new in replacements.items():
-        replaced = replaced.replace(old, new)
-    return replaced
-
-
-def _soften_weak_evidence_strategy(answer: str, result: Dict[str, Any]) -> str:
-    """weak 根拠時の断定調を抑え、参考提案トーンへ寄せる。"""
-    if not answer:
-        return answer
-    if result.get("intent") != "strategy_suggest":
-        return answer
-    if result.get("strategy_evidence_level") != "weak":
-        return answer
-
-    replaced = answer
-    replacements = {
-        "最優先で": "優先候補として",
-        "実施すべきです": "実施を検討してください",
-        "実施してください": "実施を検討してください",
-        "配分を決定": "配分を検討",
-    }
-    for old, new in replacements.items():
-        replaced = replaced.replace(old, new)
-
-    weak_note = "※件数ベース参考推定。人口規模差を補正していません"
-    if weak_note not in replaced:
-        replaced = replaced.rstrip() + "\n\n" + weak_note
-    return replaced
-
-
 def _compute_rag_weighted_alignment(result: Dict[str, Any]) -> Dict[str, Any]:
     """RAG一致/矛盾/不明から重み付き整合スコアを算出する。"""
     rc = result.get("rag_consistency") or {}
@@ -6074,29 +6669,6 @@ def _build_chat_context(max_turns: int = 3) -> str:
     return summary_part + raw_section
 
 
-def _infer_followup_forced_intent(user_query: str) -> Optional[str]:
-    """フォローアップ質問の意図を軽量ヒューリスティックで補正する。"""
-    q = str(user_query or "").strip()
-    if not q:
-        return None
-
-    ql = q.lower()
-    has_strategy_kw = any(k in q for k in ["施策", "対策", "戦略", "提案", "アクション", "方針"])
-    has_latest_kw = any(k in q for k in ["最新", "最新年", "直近", "足元", "最新データ"])
-    has_trend_kw = any(k in q for k in ["推移", "時系列", "トレンド", "年次"])
-    has_followup_kw = any(k in q for k in ["この結果", "この分析", "このデータ", "上記", "先ほど", "さっき", "それをもとに"])
-
-    # 英単語の軽量補助
-    if not has_strategy_kw:
-        has_strategy_kw = any(k in ql for k in ["strategy", "measure", "action", "proposal"])
-    if not has_latest_kw:
-        has_latest_kw = any(k in ql for k in ["latest", "recent", "current"])
-
-    if has_strategy_kw and (has_latest_kw or has_followup_kw or has_trend_kw):
-        return "strategy_suggest"
-    return None
-
-
 # ---------------------------------------------------------------------------
 # §AA  Analysis Artifacts — 根拠の単一ソース
 # ---------------------------------------------------------------------------
@@ -6301,11 +6873,8 @@ def _render_strategy_count_national_response(result: Dict[str, Any]) -> str:
         if len(by_year) >= 2:
             latest = by_year[-1]
             prev = by_year[-2]
-            if prev.get("value") is not None and latest.get("value") is not None:
-                chg = _safe_change_pct(prev.get("value"), latest.get("value"), "count")
-            else:
-                chg = None
-            if chg is not None:
+            if prev.get("value") not in (None, 0) and latest.get("value") is not None:
+                chg = round((latest["value"] - prev["value"]) / prev["value"] * 100, 1)
                 lines.append("")
                 lines.append(
                     f"直近では {prev.get('year')}→{latest.get('year')} で {chg:+.1f}% 変化しています。"
@@ -6475,12 +7044,94 @@ def _render_strategy_count_regional_response(result: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _render_deterministic_analysis_response(result: Dict[str, Any]) -> str:
+    """LLMを使わず、Python確定値のみで回答を組み立てる。"""
+    intent = result.get("intent", "unknown")
+    metric_col = result.get("used_value_col", "値")
+    metric_type = (
+        result.get("strategy_metric_type")
+        or result.get("metric_to_use")
+        or (result.get("selected_metric") or {}).get("type")
+        or _classify_metric_type(metric_col)
+    )
+    topn = result.get("python_topn") or []
+    trend = result.get("python_trend") or {}
+    warnings = result.get("warnings") or []
+    mss = result.get("metric_switch_status") or {}
+
+    lines: List[str] = [
+        "■ 結論",
+        "",
+    ]
+    if trend:
+        lines.append("Pythonで確定した年次推移データに基づき、主要な増減傾向を確認できます。")
+    elif topn:
+        lines.append("Pythonで確定したランキングデータに基づき、上位カテゴリを特定できます。")
+    else:
+        lines.append("確定値が不足しているため、追加分析が必要です。")
+
+    lines.extend(["", "■ 根拠データ", ""])
+    if topn:
+        _mss_for_hdr = result.get("metric_switch_status") or {}
+        _metric_hdr = (
+            _mss_for_hdr.get("selected_metric_type")
+            or result.get("used_value_col")
+            or metric_col
+            or "値"
+        )
+        _metric_hdr = str(_metric_hdr).replace("|", " ").strip()
+        lines.append(f"| ランク | 地域（ラベル） | 値({_metric_hdr}) |")
+        lines.append("|---:|---|---:|")
+        for r in topn[:10]:
+            v = _format_number(r.get("value"), metric_type=metric_type)
+            lines.append(f"| {r.get('rank', '-')} | {r.get('label', '-')} | {v} |")
+    else:
+        lines.append("- TOPランキングの確定値がありません。")
+
+    lines.extend(["", "■ 洞察", ""])
+    if trend:
+        for label, ts in trend.items():
+            lines.append(f"### {label}")
+            lines.append("")
+            lines.append("| 年 | 値 |")
+            lines.append("|---:|---:|")
+            for pt in ts:
+                val = _format_number(pt.get("value"), metric_type=metric_type)
+                lines.append(f"| {pt.get('year', '-')} | {val} |")
+            lines.append("")
+    else:
+        lines.append("- 年次推移データが不足しているため、時系列の洞察は限定的です。")
+
+    lines.extend(["■ 提案", ""])
+    if metric_type == "count":
+        lines.append("- 件数ベース分析です。率/ASRでの再検証を推奨します。")
+        lines.append("- 都道府県・性別・部位の粒度を固定し、比較軸を明示してください。")
+    else:
+        lines.append("- 率/ASRベースの比較が可能です。直近年と前年差分の監視を推奨します。")
+        lines.append("- 上位カテゴリに対して重点施策を検討してください。")
+
+    lines.extend(["", "■ 注意点", ""])
+    if mss.get("status") in ("fallback", "blocked"):
+        blocked = _normalize_blocked_reasons(mss.get("blocked_reason", []))
+        if blocked:
+            for b in blocked:
+                lines.append(f"- 指標切替制約: {b}")
+    if warnings:
+        for w in warnings[:8]:
+            lines.append(f"- {w}")
+    if not warnings and mss.get("status") not in ("fallback", "blocked"):
+        lines.append("- 本回答は Python確定値のみを使用しています。")
+
+    lines.append("")
+    lines.append(f"（計算方式: deterministic / intent={intent}）")
+    return "\n".join(lines)
+
+
 def _render_answer(
     user_query: str,
     query_plan: Dict[str, Any],
     result: Dict[str, Any],
     rag_evidence_block: str = "",
-    analysis_mode: str = "general_ds",
 ) -> str:
     """Python実行結果をLLMで文章化する。確定数値のみを使用。
 
@@ -6676,10 +7327,23 @@ def _render_answer(
         or result.get("metric_to_use")
         or _classify_metric_type(result.get("used_value_col", ""))
     )
-    if result.get("intent") == "strategy_suggest" and _metric_type_now == "count":
+    _mss_now = result.get("metric_switch_status") or {}
+    _rate_success_now = (
+        _mss_now.get("status") == "success"
+        and _metric_is_rate_or_asr(_mss_now.get("selected_metric_type", ""))
+    )
+    if result.get("intent") == "strategy_suggest" and _metric_type_now == "count" and not _rate_success_now:
         if result.get("strategy_scope") == "national":
             return _render_strategy_count_national_response(result)
         return _render_strategy_count_regional_response(result)
+
+    # 主要分析intentはLLMへ計算を丸投げせず、Python確定値のみで回答を生成する
+    _deterministic_intents = {
+        "trend_summary", "general_analysis", "topn", "topn_trend",
+        "compare", "summary", "distribution",
+    }
+    if result.get("intent") in _deterministic_intents:
+        return _render_deterministic_analysis_response(result)
 
     parts: List[str] = []
 
@@ -6705,6 +7369,14 @@ def _render_answer(
                 f"【指標切替理由】{result.get('metric_upgrade_reason', '')}")
             parts.append(
                 f"【元の指標列】{result.get('original_value_col', '?')}")
+
+    _ind_sources = result.get("independent_metric_sources") or []
+    if _ind_sources:
+        parts.append("\n【独立参照ソース（非結合）】")
+        for _src in _ind_sources:
+            parts.append(
+                f"  - シート={_src.get('sheet', '?')} / 指標={', '.join(_src.get('metrics', []))}"
+            )
 
     parts.append(f"【使用軸列】{result.get('used_axis_cols', [])}")
     parts.append(f"【適用フィルタ】{result.get('applied_filters', {})}")
@@ -6753,7 +7425,13 @@ def _render_answer(
         parts.append(f"【全カテゴリ合計】{_format_number(result.get('total_sum', 0), metric_type=_prompt_mt)}")
         parts.append(f"【カテゴリ平均】{_format_number(result.get('total_mean', 0), metric_type=_prompt_mt)}")
 
-    warnings = result.get("warnings", [])
+    warnings = list(result.get("warnings", []) or [])
+    _mss_for_warn = result.get("metric_switch_status") or {}
+    if _mss_for_warn.get("status") == "success" and _metric_is_rate_or_asr(_prompt_mt):
+        warnings = [
+            w for w in warnings
+            if "本分析は件数(count)ベースの参考分析です" not in str(w)
+        ]
     if warnings:
         parts.append("\n【⚠ 警告】")
         for w in warnings:
@@ -6975,6 +7653,11 @@ def _render_answer(
     # --- 根拠レベルブロック (v1.1 scope対応 4段階方式) ---
     _ev = result.get("strategy_evidence_level")
     _strategy_scope = result.get("strategy_scope", "")
+    _mss_for_ev = result.get("metric_switch_status") or {}
+    _is_rate_success = (
+        _mss_for_ev.get("status") == "success"
+        and _metric_is_rate_or_asr(_prompt_mt)
+    )
     if _ev:
         _ev_label = _EVIDENCE_LEVEL_LABELS.get(_ev, _ev)
         parts.append(f"\n【根拠レベル（evidence_level）】{_ev}  — {_ev_label}")
@@ -6982,20 +7665,35 @@ def _render_answer(
             _scope_ja = "全国集計" if _strategy_scope == "national" else "地域別"
             parts.append(f"  🗺️ 分析スコープ: {_strategy_scope}（{_scope_ja}）")
         if _ev == "medium":
-            parts.append(
-                "  ★ 本分析は件数(count)ベースの参考分析です。"
-                "件数ランキングで地域配分を断定する表現は避け、"
-                "「参考値として」等の表現を使用してください。"
-                "（根拠レベル表記はUI側で自動表示済み。回答文中に重複記載しないこと）"
-            )
+            if _is_rate_success:
+                parts.append(
+                    "  ★ 本分析は年齢調整罹患率(ASR)等の率指標に基づいた、"
+                    "信頼性の高い比較分析です。"
+                    "（根拠レベル表記はUI側で自動表示済み。回答文中に重複記載しないこと）"
+                )
+            else:
+                parts.append(
+                    "  ★ 本分析は件数(count)ベースの参考分析です。"
+                    "件数ランキングで地域配分を断定する表現は避け、"
+                    "「参考値として」等の表現を使用してください。"
+                    "（根拠レベル表記はUI側で自動表示済み。回答文中に重複記載しないこと）"
+                )
         elif _ev == "weak":
-            parts.append(
-                "  ★ 本分析は参考推定（weak）です。"
-                "フェーズ別推奨施策テンプレをベースに■ 提案を作成。"
-                "末尾に「※件数ベース参考推定」を必ず付与。"
-                "断定的な推奨は避け、すべて「参考として」等の表現を使う。"
-                "（根拠レベル表記はUI側で自動表示済み。回答文中に重複記載しないこと）"
-            )
+            if _is_rate_success:
+                parts.append(
+                    "  ★ 本分析は率指標ベースの参考推定（weak）です。"
+                    "フェーズ別推奨施策テンプレをベースに■ 提案を作成。"
+                    "断定的な推奨は避け、すべて「参考として」等の表現を使う。"
+                    "（根拠レベル表記はUI側で自動表示済み。回答文中に重複記載しないこと）"
+                )
+            else:
+                parts.append(
+                    "  ★ 本分析は参考推定（weak）です。"
+                    "フェーズ別推奨施策テンプレをベースに■ 提案を作成。"
+                    "末尾に「※件数ベース参考推定」を必ず付与。"
+                    "断定的な推奨は避け、すべて「参考として」等の表現を使う。"
+                    "（根拠レベル表記はUI側で自動表示済み。回答文中に重複記載しないこと）"
+                )
         if result.get("population_recommendation"):
             parts.append(f"  💡 {result['population_recommendation']}")
 
@@ -7034,9 +7732,8 @@ def _render_answer(
     )
 
     llm = _get_llm(temperature=0.5)
-    _render_system = _build_render_system_prompt(analysis_mode)
     resp = llm.invoke([
-        {"role": "system", "content": _render_system},
+        {"role": "system", "content": _RA_SYSTEM},
         {"role": "user", "content": (
             f"{chat_ctx}"
             f"{_combined_evidence}\n\n"
@@ -7045,10 +7742,13 @@ def _render_answer(
             f"【最重要指示】\n"
             f"1. ■ 根拠データ の表は internal_evidence の topn_table をそのまま転記。"
             f"新しい数値を絶対に作るな。value_display をそのまま使え。\n"
-            f"2. 数値は internal_evidence JSON に存在するもののみ使用。\n"
-            f"3. RAG証拠集合がある場合はそれを踏まえつつ、証拠にない事実は断定せず"
+            f"2. ランキング表のヘッダーは必ず"
+            f" `| ランク | 地域（ラベル） | 値({result.get('strategy_metric_type') or result.get('metric_to_use') or (result.get('metric_switch_status') or {}).get('selected_metric_type') or result.get('used_value_col', 'value')}) |`"
+            f" を使用すること。\n"
+            f"3. 数値は internal_evidence JSON に存在するもののみ使用。\n"
+            f"4. RAG証拠集合がある場合はそれを踏まえつつ、証拠にない事実は断定せず"
             f"「※RAG未検証」と付記。\n"
-            f"4. 直近の会話コンテキストがある場合はそれを踏まえて回答。\n"
+            f"5. 直近の会話コンテキストがある場合はそれを踏まえて回答。\n"
         )},
     ])
 
@@ -7276,86 +7976,6 @@ _MODE_LABELS: Dict[str, str] = {
     "survey":     "顧客理解アナリスト",
     "hr":         "業務改善コンサルタント",
 }
-
-_MODE_UI_LABELS: Dict[str, str] = {
-    "general_ds": "汎用（統計・傾向）",
-    "customer": "顧客理解（セグメント）",
-    "strategy": "戦略（施策・KPI）",
-    "marketing": "売上・顧客価値",
-    "ops": "業務効率・工数",
-    "medical": "医療運営",
-}
-
-_MODE_ALIASES: Dict[str, str] = {
-    "general": "general_ds",
-    "survey": "customer",
-    "hr": "ops",
-}
-
-
-def _normalize_mode_key(mode: Optional[str]) -> str:
-    """後方互換キーを含めてモードキーを正規化する。"""
-    if not mode:
-        return "general_ds"
-    mode = str(mode)
-    mode = _MODE_ALIASES.get(mode, mode)
-    if mode in _MODE_LABELS:
-        return mode
-    return "general_ds"
-
-
-def _get_dataset_recommended_mode(
-    ds_id: str,
-    entry: Optional[Dict[str, Any]] = None,
-) -> str:
-    rec_map = _get("dataset_mode_recommendations")
-    rec = rec_map.get(ds_id)
-    if rec:
-        return _normalize_mode_key(rec)
-    if entry is not None:
-        rec = _normalize_mode_key(_infer_analysis_mode(entry))
-    else:
-        rec = "general_ds"
-    rec_map[ds_id] = rec
-    _set("dataset_mode_recommendations", rec_map)
-    return rec
-
-
-def _get_dataset_selected_mode(
-    ds_id: str,
-    entry: Optional[Dict[str, Any]] = None,
-) -> str:
-    ovr_map = _get("dataset_mode_overrides")
-    selected = ovr_map.get(ds_id)
-    if selected:
-        return _normalize_mode_key(selected)
-    selected = _get_dataset_recommended_mode(ds_id, entry)
-    ovr_map[ds_id] = selected
-    _set("dataset_mode_overrides", ovr_map)
-    return selected
-
-
-def _set_dataset_selected_mode(ds_id: str, mode: str) -> None:
-    ovr_map = _get("dataset_mode_overrides")
-    ovr_map[ds_id] = _normalize_mode_key(mode)
-    _set("dataset_mode_overrides", ovr_map)
-
-
-def _resolve_entry_mode(entry: Optional[Dict[str, Any]]) -> str:
-    """現在のアクティブデータセットに対する有効モードを返す。"""
-    ds_id = _active_dataset_id()
-    if ds_id:
-        return _get_dataset_selected_mode(ds_id, entry)
-    if entry is not None:
-        return _normalize_mode_key(_infer_analysis_mode(entry))
-    return "general_ds"
-
-
-def _build_render_system_prompt(mode: str) -> str:
-    """回答文章化用の system prompt を、選択モード込みで構築する。"""
-    mode_key = _normalize_mode_key(mode)
-    role_prompt = _MODE_PROMPTS.get(mode_key, _MODE_PROMPTS["general_ds"])
-    return f"{role_prompt}\n\n{_RA_SYSTEM}"
 
 
 # ===========================================================================
@@ -7968,6 +8588,82 @@ def _normalize_grain(
     return df_agg, new_groupby, info
 
 
+_SEX_TOTAL_VALUE_RE = re.compile(r"^(総数|計|total|both)$", re.IGNORECASE)
+_SITE_TOTAL_VALUE_RE = re.compile(r"^(全部位|全体|total|all\s*sites?)$", re.IGNORECASE)
+_AGE_TOTAL_VALUE_RE = re.compile(r"^(全年齢|全\s*年齢|all\s*ages?|total)$", re.IGNORECASE)
+
+
+def _pick_default_axis_value(series: pd.Series, axis_key: str) -> Optional[str]:
+    """軸列のユニーク値から総計系デフォルト値を推定する。"""
+    if series is None or series.empty:
+        return None
+    vals = [str(v).strip() for v in series.dropna().unique().tolist()]
+    if not vals:
+        return None
+
+    pat = None
+    if axis_key == "sex":
+        pat = _SEX_TOTAL_VALUE_RE
+    elif axis_key == "site":
+        pat = _SITE_TOTAL_VALUE_RE
+    elif axis_key == "age":
+        pat = _AGE_TOTAL_VALUE_RE
+    if pat is None:
+        return None
+
+    for v in vals:
+        if pat.match(v):
+            return v
+    return None
+
+
+def _apply_grain_default_filters(
+    df: pd.DataFrame,
+    axes: Dict[str, str],
+    schema_memory: Dict[str, Any],
+    groupby_cols: List[str],
+) -> Tuple[pd.DataFrame, Dict[str, Any]]:
+    """集計前に粒度を統一するため、sex/site/age を総計系デフォルトで固定する。"""
+    out = df.copy()
+    info: Dict[str, Any] = {
+        "applied": False,
+        "filters": {},
+        "rows_before": len(df),
+        "rows_after": len(df),
+    }
+
+    defaults = (schema_memory or {}).get("defaults", {}) or {}
+    axis_to_default_key = {"sex": "sex", "site": "site", "age": "age"}
+
+    for axis_key, dkey in axis_to_default_key.items():
+        col = axes.get(axis_key)
+        if not col or col not in out.columns:
+            continue
+        # この軸で集計する場合は固定しない
+        if col in (groupby_cols or []):
+            continue
+
+        # schema_memory defaults を優先し、なければ列値から推定
+        default_val = defaults.get(dkey)
+        if default_val is None:
+            default_val = _pick_default_axis_value(out[col], axis_key)
+        if default_val is None:
+            continue
+
+        before = len(out)
+        mask = out[col].astype(str).str.strip() == str(default_val).strip()
+        filtered = out[mask]
+        # フィルタ後に空になる場合は適用しない（安全弁）
+        if filtered.empty:
+            continue
+        out = filtered
+        info["filters"][col] = str(default_val)
+        info["applied"] = True
+        info["rows_after"] = len(out)
+
+    return out, info
+
+
 # ---------------------------------------------------------------------------
 # §7-0a  指標優先度 (metric_priority)   ← Fix #5
 # ---------------------------------------------------------------------------
@@ -8222,38 +8918,6 @@ def _normalize_columns(df: pd.DataFrame) -> Dict[str, str]:
     return mapping
 
 
-def _safe_change_pct(
-    prev_val: Any,
-    latest_val: Any,
-    metric_type: Optional[str] = None,
-) -> Optional[float]:
-    """前年比(%)を安全に計算する。
-
-    分母が小さい場合の過大な変化率を抑制し、抑制時は None を返す。
-    """
-    try:
-        pv = float(prev_val)
-        lv = float(latest_val)
-    except Exception:
-        return None
-    if pd.isna(pv) or pd.isna(lv) or pv <= 0:
-        return None
-
-    raw = ((lv - pv) / pv) * 100.0
-    mt = str(metric_type or "").strip()
-    is_rate = _metric_is_rate_or_asr(mt)
-
-    min_prev = 10.0 if is_rate else 1.0
-    soft_cap = 500.0 if is_rate else 2000.0
-    hard_cap = 5000.0
-
-    if abs(raw) > hard_cap:
-        return None
-    if pv < min_prev and abs(raw) > soft_cap:
-        return None
-    return round(raw, 1)
-
-
 def _detect_metrics_in_sheets(
     sheets: Dict[str, pd.DataFrame],
     schema_memory: Optional[Dict[str, Any]] = None,
@@ -8317,7 +8981,8 @@ def _detect_metrics_in_sheets(
                     flags["has_asr"] = True
                 candidates.append({
                     "sheet": sname,
-                    "col": str(yc),
+                    # 列型を保持しないと int列(2016) を '2016' で参照して KeyError になる
+                    "col": yc,
                     "type": mt,
                     "df": sdf,
                     "axis_map": axis_map,
@@ -8608,6 +9273,8 @@ def _choose_metric_with_compatibility(
         "compatibility": None,
         "upgrade_reason": "",
         "strong_blockers": [],
+        "has_rate_or_asr_any": False,
+        "independent_sources": [],
     }
 
     # --- シート一覧を取得 ---
@@ -8621,6 +9288,26 @@ def _choose_metric_with_compatibility(
 
     # --- 全シートから指標候補を検出 ---
     metrics_info = _detect_metrics_in_sheets(all_sheets, schema_memory)
+    out["has_rate_or_asr_any"] = bool(
+        metrics_info.get("has_asr") or metrics_info.get("has_rate")
+    )
+
+    _sheet_metrics: Dict[str, Set[str]] = {}
+    for _cand in metrics_info.get("candidates", []):
+        _ct = str(_cand.get("type", ""))
+        if not _metric_is_rate_or_asr(_ct):
+            continue
+        _sn = str(_cand.get("sheet", ""))
+        _sheet_metrics.setdefault(_sn, set()).add(
+            f"{_cand.get('col')} ({_ct})"
+        )
+    out["independent_sources"] = [
+        {
+            "sheet": _sn,
+            "metrics": sorted(list(_mset)),
+        }
+        for _sn, _mset in sorted(_sheet_metrics.items())
+    ]
 
     # --- strong 条件チェック ---
     blockers: List[str] = []
@@ -8738,55 +9425,14 @@ def _choose_metric_with_compatibility(
                     out["metric_type"] = current_mt
                     out["value_col"] = current_value_col
             else:
-                # 別シート → 互換判定
-                # join キーを決定: 両方にある標準軸列
-                src_axis_map = _normalize_columns(
-                    all_sheets.get(current_sheet, pd.DataFrame())
+                # 別シート: 結合判定は行わず、独立参照モードで切替
+                out["metric_type"] = target_mt
+                out["value_col"] = target_col
+                out["sheet"] = target_sheet
+                out["upgrade_reason"] = (
+                    f"シート '{current_sheet}'({current_mt}) → "
+                    f"シート '{target_sheet}'({target_mt}) に独立参照切替"
                 )
-                tgt_axis_map = best_candidate["axis_map"]
-
-                # 共通の標準軸キーを探す
-                common_axes = set(src_axis_map.keys()) & set(tgt_axis_map.keys())
-                # join に使う元列名リスト
-                join_keys_src = [src_axis_map[a] for a in sorted(common_axes)]
-                join_keys_tgt = [tgt_axis_map[a] for a in sorted(common_axes)]
-
-                if not join_keys_src:
-                    blockers.append(
-                        f"シート '{current_sheet}' と '{target_sheet}' に"
-                        f"共通の軸列がありません"
-                    )
-                else:
-                    # 列名が異なってもキー値が対応するかチェック
-                    # → rename して統一
-                    rename_map = {
-                        tgt_axis_map[a]: src_axis_map[a]
-                        for a in sorted(common_axes)
-                        if tgt_axis_map[a] != src_axis_map[a]
-                    }
-                    _tgt_renamed = target_df.rename(columns=rename_map)
-
-                    compat = _check_axis_compatibility(
-                        all_sheets.get(current_sheet, pd.DataFrame()),
-                        _tgt_renamed,
-                        join_keys_src,
-                    )
-                    out["compatibility"] = compat
-
-                    if compat["ok"]:
-                        out["metric_type"] = target_mt
-                        out["value_col"] = target_col
-                        out["sheet"] = target_sheet
-                        out["upgrade_reason"] = (
-                            f"シート '{current_sheet}'({current_mt}) → "
-                            f"シート '{target_sheet}'({target_mt}) に互換切替 "
-                            f"(join_rows={compat['join_rows']})"
-                        )
-                    else:
-                        blockers.append(
-                            f"シート '{target_sheet}' の {target_mt} 指標と"
-                            f"互換性がありません: {compat['reason']}"
-                        )
 
     # pref 軸チェック for the chosen metric's sheet
     chosen_sheet = out["sheet"]
@@ -9606,7 +10252,7 @@ _STRATEGY_TEMPLATES: Dict[str, Dict[str, List[str]]] = {
     },
     "rate": {
         "high": [
-            "高値群地域への重点的な検診導線の整備（検診率向上キャンペーン）",
+            "高リスク地域への重点的な検診導線の整備（検診率向上キャンペーン）",
             "精密検査の受診率向上施策（二次検診へのアクセス改善）",
         ],
         "mid": [
@@ -9615,7 +10261,7 @@ _STRATEGY_TEMPLATES: Dict[str, Dict[str, List[str]]] = {
         ],
         "low": [
             "現行施策の品質維持・継続監視体制の確認",
-            "低値群地域のベストプラクティスの抽出と水平展開",
+            "低リスク地域のベストプラクティスの抽出と水平展開",
         ],
     },
 }
@@ -9652,7 +10298,7 @@ _STRATEGY_TEMPLATES_NATIONAL: Dict[str, Dict[str, List[str]]] = {
         ],
         "low": [
             "現行施策の品質維持・全国的な監視体制の確認",
-            "低値群のベストプラクティス抽出と全国展開",
+            "低リスク期のベストプラクティス抽出と全国展開",
         ],
     },
 }
@@ -10167,9 +10813,8 @@ def _build_segment_facts(
                         continue  # §SEG-Z: NaN はスキップ
                     fv = float(_fv_raw)
                     lv = float(cat_metric[cv])
-                    change_pct = _safe_change_pct(fv, lv, metric_type)
-                    if change_pct is not None:
-                        cat_change[cv] = change_pct
+                    if fv > 0:
+                        cat_change[cv] = round((lv - fv) / fv * 100, 1)
         except Exception:
             pass
 
@@ -10657,6 +11302,80 @@ def _resolve_metric_duplicate_suffix(df: pd.DataFrame, value_col: str) -> str:
     except Exception:
         return base
     return value_col
+
+
+def _detect_contiguous_year_columns(df: pd.DataFrame) -> List[Any]:
+    """横持ち年次列(2016,2017,...)を検出する。連続4桁年が3本以上の場合のみ返す。"""
+    year_pairs: List[Tuple[int, Any]] = []
+    for c in df.columns:
+        s = str(c).strip()
+        if not re.fullmatch(r"\d{4}", s):
+            continue
+        y = int(s)
+        if 1900 <= y <= 2100:
+            year_pairs.append((y, c))
+
+    if len(year_pairs) < 3:
+        return []
+
+    year_pairs = sorted(year_pairs, key=lambda t: t[0])
+    years = [y for y, _ in year_pairs]
+    is_contiguous = all((years[i] - years[i - 1]) == 1 for i in range(1, len(years)))
+    if not is_contiguous:
+        return []
+    return [c for _, c in year_pairs]
+
+
+def _maybe_melt_wide_year_df(
+    df: pd.DataFrame,
+    axes: Dict[str, str],
+    value_col: Any,
+    metric_type_hint: Optional[str] = None,
+) -> Tuple[pd.DataFrame, Dict[str, str], Any, Dict[str, Any]]:
+    """横持ち年次列を縦持ち(year/value)へ変換する。必要時のみ適用。"""
+    info: Dict[str, Any] = {
+        "applied": False,
+        "year_cols": [],
+        "rows_before": len(df),
+        "rows_after": len(df),
+    }
+
+    year_cols = _detect_contiguous_year_columns(df)
+    if not year_cols:
+        return df, axes, value_col, info
+
+    _year_axis = axes.get("year")
+    _force_for_wide_metric = value_col in year_cols
+    _is_rate_hint = _metric_is_rate_or_asr(metric_type_hint or "")
+    should_melt = _force_for_wide_metric or (_is_rate_hint and (not _year_axis or _year_axis not in df.columns))
+    if not should_melt:
+        return df, axes, value_col, info
+
+    work = df.copy()
+    if "value" in work.columns and "value" not in year_cols:
+        work = work.rename(columns={"value": "value_orig"})
+
+    id_vars = [c for c in work.columns if c not in year_cols]
+    if not id_vars:
+        return df, axes, value_col, info
+
+    melted = work.melt(
+        id_vars=id_vars,
+        value_vars=year_cols,
+        var_name="year",
+        value_name="value",
+    )
+    melted["year"] = pd.to_numeric(melted["year"], errors="coerce")
+    melted["value"] = pd.to_numeric(melted["value"], errors="coerce")
+    melted = melted[melted["year"].notna()].copy()
+
+    new_axes = dict(axes or {})
+    new_axes["year"] = "year"
+
+    info["applied"] = True
+    info["year_cols"] = [str(c) for c in year_cols]
+    info["rows_after"] = len(melted)
+    return melted, new_axes, "value", info
 
 
 def _display_metric_name(value_col: str) -> str:
@@ -11817,6 +12536,9 @@ def _build_system_prompt(
         "- Markdown記法を適切に使用すること。\n"
         "\n【数値誠実性ルール（絶対遵守）】\n"
         "- 実データに存在しない数値を生成してはいけない。\n"
+        "- ⚠️【厳守】データが示す年次（例: 2016-2021年）を絶対に捏造・推測しないこと。\n"
+        "  『2023年のデータ』など、データフレームに存在しない年次を勝手に記載してはならない。\n"
+        "  必ずデータに存在する年次のみを記載すること。\n"
         "- ランキング・集計値は【Python算出ランキング（必須使用）】ブロックの値のみを使用すること。\n"
         "- 数値が取得できなかった場合は 数値を生成せず、"
         "『数値取得に失敗しました。データ構造を確認してください』と出力すること。\n"
@@ -11846,6 +12568,28 @@ def _build_system_prompt(
         "- 全国範囲の場合は全国比較可能。部分データ（局所・地方ブロック）の場合はその地域内のみ提案・比較すること。\n"
     )
 
+    # --- §5 データサイエンティスト厳格条件分岐 (一般論での逃げ禁止) ---
+    priority_rules = (
+        "\n\n【データ優先度ルール（絶対遵守 — 一般論での逃げ禁止）】\n"
+        "分析時は以下の3段階優先度に従って厳密に条件分岐すること。\n\n"
+        "■ 優先1（完璧なデータ）:\n"
+        "  Pandasで読み込めた数値データ（ASR等の率指標含む）がある場合、\n"
+        "  一般論での推論（作文）を厳禁とし、数値に基づく冷徹な分析のみを行うこと。\n"
+        "  「一般的に〜」「通常〜」等の表現は禁止。すべて実データの数値を根拠にすること。\n\n"
+        "■ 優先2（視覚のみ）:\n"
+        "  数値抽出に失敗したが視覚レポート（Gemini解析）がある場合は、\n"
+        "  回答の冒頭で「数値化には失敗したが、視覚情報によれば〇〇の傾向がある」\n"
+        "  と正直に状況を報告した上で、視覚レポートから読み取れる範囲で分析すること。\n\n"
+        "■ 優先3（データ欠落）:\n"
+        "  どちらも無い場合のみ「データが読み取れません」と明示した上で、\n"
+        "  一般論としての暫定的な提案を行うこと。このケースでのみ一般論を許可する。\n\n"
+        "■ ASR不一致検出ルール:\n"
+        "  視覚レポートでASR（率指標）の存在が報告されているのに、\n"
+        "  Pandasで数値抽出できていない場合は、\n"
+        "  「視覚レポートではASR/率の列が確認されたが、Pandas数値抽出に失敗した」\n"
+        "  と具体的な不一致理由を明示すること。曖昧な表現は禁止。\n"
+    )
+
     if agent_step == "review":
         return (
             "あなたはレビュアーです。以下の Draft 回答をチェックしてください。\n"
@@ -11860,16 +12604,18 @@ def _build_system_prompt(
             "8. 【スケール注釈】数値に全国/都道府県/期間/単位が付記されているか\n"
             "9. 【不足データ矛盾禁止】「利用可能軸」✓の項目を「不足」と指摘していないか\n"
             "10. 【提案の数値裏付け】提案セクションに具体的数値が最低1つ含まれているか\n"
-            "11. 【不足データ書き換え禁止】Pythonが提供した【不足データ（列存在チェック済み）】以外の不足を追記・推測で書いていないか\n\n"
+            "11. 【不足データ書き換え禁止】Pythonが提供した【不足データ（列存在チェック済み）】以外の不足を追記・推測で書いていないか\n"
+            "12. 【データ優先度遵守】優先1(数値)→優先2(視覚のみ)→優先3(欠落)の分岐が正しいか\n\n"
             "不足点・改善点を簡潔にリストアップしてください。"
         )
     elif agent_step == "revise":
         return (
             base + kind_note
             + "\n\nあなたはレビューフィードバックを受けて最終回答を仕上げます。"
-            + output_format + rules
+            + output_format + rules + priority_rules
         )
-    return base + kind_note + output_format + rules
+
+    return base + kind_note + output_format + rules + priority_rules
 
 
 def _run_analysis_simple(
@@ -11889,17 +12635,49 @@ def _run_analysis_simple(
         f"❗上記ランキング・数値のみを使用すること。実データに存在しない数値を生成してはいけない。"
     ) if numeric_facts else ""
 
+    # --- §9.3 視覚コンテキストを Primary Map として注入 ---
+    visual_ctx = (
+        st.session_state.get("ana_visual_context")
+        or _get("visual_context")
+        or ""
+    )
+    visual_block = ""
+    if visual_ctx:
+        logger.info("✅ 視覚コンテキストを回答用LLMへ注入中...")
+        visual_block = (
+            f"\n\n【Geminiによる視覚コンテキストレポート（最優先マップ）】\n"
+            f"{visual_ctx}\n"
+            f"※ 数値の矛盾がある場合はデータルート（Python算出値）を優先すること。\n"
+            f"※ 視覚レポートでASR/率指標の存在が報告されているのにPython側で未取得の場合は\n"
+            f"  「視覚レポートでは確認されたが、Pandasでの数値抽出に失敗した」と明示すること。"
+        )
+
+    # --- §5 データ優先度判定 ---
+    has_numeric = bool(numeric_facts and numeric_facts.strip())
+    has_visual = bool(visual_ctx)
+    priority_header = ""
+    if has_numeric:
+        priority_header = "【データ優先度: 優先1 — 完璧なデータあり。一般論禁止・数値のみで分析】\n"
+    elif has_visual:
+        priority_header = "【データ優先度: 優先2 — 数値抽出失敗・視覚レポートのみ。正直に報告の上で分析】\n"
+    else:
+        priority_header = "【データ優先度: 優先3 — データ欠落。一般論での暫定提案を許可】\n"
+
     messages = [
         {"role": "system", "content": system},
         {"role": "user", "content": (
+            f"{priority_header}"
             f"以下のデータについて分析してください。\n\n"
             f"【データ要約】\n{summary}"
-            f"{facts_block}\n\n"
+            f"{facts_block}"
+            f"{visual_block}\n\n"
             f"【質問】\n{question}\n\n"
             f"❗注意: 【Python算出ランキング（必須使用）】ブロックに含まれる数値のみを使用すること。"
             f"数値が取得できない場合は『数値取得に失敗しました。データ構造を確認してください』と出力すること。"
         )},
     ]
+    if visual_ctx:
+        st.write(f"✅ 視覚コンテキスト（{len(visual_ctx)}文字）を回答用LLMへ注入中...")
     resp = llm.invoke(messages)
     return resp.content
 
@@ -11919,7 +12697,36 @@ def _run_analysis_agent(
         f"{numeric_facts}\n"
         f"❗上記ランキング・数値のみを使用すること。実データに存在しない数値を生成してはいけない。"
     ) if numeric_facts else ""
-    data_section = f"【データ要約】\n{summary}{facts_block}"
+
+    # --- §9.3 視覚コンテキストを Primary Map として注入 ---
+    visual_ctx = (
+        st.session_state.get("ana_visual_context")
+        or _get("visual_context")
+        or ""
+    )
+    visual_block = ""
+    if visual_ctx:
+        logger.info("✅ 視覚コンテキストを回答用LLMへ注入中...")
+        visual_block = (
+            f"\n\n【Geminiによる視覚コンテキストレポート（最優先マップ）】\n"
+            f"{visual_ctx}\n"
+            f"※ 数値の矛盾がある場合はデータルート（Python算出値）を優先すること。\n"
+            f"※ 視覚レポートでASR/率指標の存在が報告されているのにPython側で未取得の場合は\n"
+            f"  「視覚レポートでは確認されたが、Pandasでの数値抽出に失敗した」と明示すること。"
+        )
+
+    # --- §5 データ優先度判定 ---
+    has_numeric = bool(numeric_facts and numeric_facts.strip())
+    has_visual = bool(visual_ctx)
+    priority_header = ""
+    if has_numeric:
+        priority_header = "【データ優先度: 優先1 — 完璧なデータあり。一般論禁止・数値のみで分析】\n"
+    elif has_visual:
+        priority_header = "【データ優先度: 優先2 — 数値抽出失敗・視覚レポートのみ。正直に報告の上で分析】\n"
+    else:
+        priority_header = "【データ優先度: 優先3 — データ欠落。一般論での暫定提案を許可】\n"
+
+    data_section = f"【データ要約】\n{summary}{facts_block}{visual_block}"
 
     # ---- 会話文脈の取得 ----
     conv_ctx = _get_conversation_summary()
@@ -11928,10 +12735,13 @@ def _run_analysis_agent(
     if progress_callback:
         progress_callback("解析中…", 1)
     system_draft = _build_system_prompt(mode, kind=kind)
+    if visual_ctx:
+        st.write(f"✅ 視覚コンテキスト（{len(visual_ctx)}文字）を回答用LLMへ注入中...")
     draft_resp = llm.invoke([
         {"role": "system", "content": system_draft},
         {"role": "user", "content": (
             f"{conv_ctx}"
+            f"{priority_header}"
             f"以下のデータに基づき、質問に回答してください。\n\n"
             f"{data_section}\n\n"
             f"【質問】\n{question}\n\n"
@@ -11946,6 +12756,8 @@ def _run_analysis_agent(
     if progress_callback:
         progress_callback("検証中…", 2)
     system_review = _build_system_prompt(mode, agent_step="review", kind=kind)
+    if visual_ctx:
+        st.write(f"✅ 視覚コンテキスト（{len(visual_ctx)}文字）を回答用LLMへ注入中...")
     review_resp = llm.invoke([
         {"role": "system", "content": system_review},
         {"role": "user", "content": (
@@ -11961,6 +12773,8 @@ def _run_analysis_agent(
     if progress_callback:
         progress_callback("仕上げ中…", 3)
     system_revise = _build_system_prompt(mode, agent_step="revise", kind=kind)
+    if visual_ctx:
+        st.write(f"✅ 視覚コンテキスト（{len(visual_ctx)}文字）を回答用LLMへ注入中...")
     final_resp = llm.invoke([
         {"role": "system", "content": system_revise},
         {"role": "user", "content": (
@@ -12167,28 +12981,22 @@ def _fig_to_png_bytes(fig: plt.Figure) -> bytes:
 
 _QUICK_ACTIONS = [
     (
-        "📊 傾向を見る",
+        "📊 傾向・推移分析",
         "trend",
-        "このデータの全体的な傾向と、特に注目すべきポイントを教えてください",
+        "このデータの主要な傾向・推移を分析してください。",
         "trend_summary",
-        "データ全体の特徴や変化をAIが読み解きます",
-        "数値の増減、偏り、外れ値などを自動で検出します。\n「月別で見たい」「地域別に比較したい」など、切り口を足すとより深い分析になります。",
     ),
     (
-        "🧑‍🤝‍🧑 ペルソナ分析",
+        "🧑\u200d🤝\u200d🧑 セグメント分析",
         "persona",
-        "このデータから主要な顧客セグメントを3〜5つに分類し、それぞれの特徴を教えてください",
+        "このデータからペルソナやセグメントを分析・分類してください。",
         "persona_segment",
-        "データに含まれる人・顧客を特徴ごとにグループ分けします",
-        "似た特徴を持つ人をまとめて「こんなタイプの人がいます」と分類します。\n分類数を変えたいときは「3つに分けて」「もっと細かく」と書き足してください。",
     ),
     (
-        "🧠 施策を考える",
+        "🧠 施策・戦略提案",
         "strategy",
-        "このデータをもとに、【目的】を達成するための施策を提案してください。最新年データを基準に優先度を付け、年次推移がある場合は直近の推移も根拠として含めてください。対象（地域/属性）ごとに、実行順・KPI・期待効果を示してください。",
+        "このデータに基づいて具体的な施策・戦略案を提案してください。",
         "strategy_suggest",
-        "最新データと年次推移を根拠に、対象を絞った施策案を提案します",
-        "「最新年を基準に」「年次推移も加味して」「○○地域を優先して」などを追記すると、\n優先度・KPI・実行順まで含めた提案になります。",
     ),
 ]
 
@@ -12227,14 +13035,11 @@ def _render_sidebar():
     st.sidebar.markdown("#### 📂 データセット一覧")
 
     if not datasets:
-        st.sidebar.markdown(
-            "<p style='margin:0.2rem 0 0.6rem 0; color:#111111; font-size:0.95rem; line-height:1.5;'>"
-            "データセットはまだありません。<br>"
-            "チャットにCSV等を貼り付けるか、<br>"
-            "メイン画面の 📎 ファイル添付から<br>"
+        st.sidebar.caption(
+            "データセットはまだありません。\n"
+            "チャットにCSV等を貼り付けるか、\n"
+            "メイン画面の 📎 ファイル添付から\n"
             "アップロードしてください。"
-            "</p>",
-            unsafe_allow_html=True,
         )
     else:
         ds_ids = list(datasets.keys())
@@ -12358,6 +13163,24 @@ def _render_sidebar():
                         "解析結果に違和感があれば、"
                         "データ内容をご確認ください。"
                     )
+                # --- §9.2 視覚レポート表示 (ブラックボックス排除) ---
+                _vc_sidebar = (
+                    st.session_state.get("ana_visual_context")
+                    or _get("visual_context")
+                    or ""
+                )
+                if _vc_sidebar:
+                    st.sidebar.markdown("---")
+                    st.sidebar.markdown("**👁️ Gemini 視覚レポート:**")
+                    st.sidebar.markdown(
+                        _vc_sidebar[:2000]
+                        + ("…(省略)" if len(_vc_sidebar) > 2000 else "")
+                    )
+                else:
+                    st.sidebar.info(
+                        "⚠️ 視覚レポートが生成されていません"
+                        "（Gemini 未実行、または認証/通信エラー）"
+                    )
 
     # --- サイドバー: RAG 選択済み文書の表示 ---
     _sidebar_rag_docs = _get("rag_selected_docs") or []
@@ -12392,8 +13215,6 @@ def _render_sidebar():
             _set("messages", [])
             _set("artifacts", {})
             _set("mode_hint", None)
-            _set("dataset_mode_recommendations", {})
-            _set("dataset_mode_overrides", {})
             st.rerun()
 
 
@@ -12577,7 +13398,6 @@ def _process_user_input(
     3. 質問 → 解析パイプライン実行
     """
     df_registered = False
-    ds_id_registered: Optional[str] = None
     data_msg = None
     metadata = None
 
@@ -12589,7 +13409,6 @@ def _process_user_input(
         if merged_from:
             fname = f"{fname}[統合: {', '.join(merged_from)}]"
         ds_id = _register_dataset(df, kind="table", name=fname, metadata=metadata)
-        ds_id_registered = ds_id
         data_msg = (
             f"📄 ファイル「{fname}」を読み込みました。\n\n"
             f"- **データセットID:** {ds_id}\n"
@@ -12618,7 +13437,6 @@ def _process_user_input(
                     metadata = None
 
             ds_id = _register_dataset(data, kind=kind, name=fname, metadata=metadata)
-            ds_id_registered = ds_id
 
             if kind == "table":
                 df = data
@@ -12683,7 +13501,6 @@ def _process_user_input(
                 except Exception:
                     pass
                 ds_id = _register_dataset(df, kind="table", metadata=meta_for_text)
-                ds_id_registered = ds_id
                 data_msg = (
                     f"📊 データを読み込みました"
                     f"（{dtype.upper()}形式として検出）。\n\n"
@@ -12702,19 +13519,6 @@ def _process_user_input(
     # データ登録メッセージ
     if df_registered and data_msg:
         entry = _active_dataset_entry()
-
-        if ds_id_registered and entry is not None:
-            _recommended_mode = _get_dataset_recommended_mode(ds_id_registered, entry)
-            _selected_mode = _get_dataset_selected_mode(ds_id_registered, entry)
-            _recommended_label = _MODE_LABELS.get(_recommended_mode, "汎用データサイエンティスト")
-            _selected_label = _MODE_LABELS.get(_selected_mode, "汎用データサイエンティスト")
-            data_msg += (
-                "\n\n"
-                f"**🏷️ 推奨モード判定:** この資料は **{_recommended_label}** 向きと判断しました。"
-                f"現在の分析モードは **{_selected_label}** です。\n"
-                "**必要なら、画面上部の「分析モード」で変更できます。**"
-            )
-
         user_label = (
             user_input
             if user_input
@@ -12827,12 +13631,6 @@ def _execute_analysis(question: str, entry: Dict[str, Any]):
 
     # --- forced_intent の取得（クイックアクション由来）---
     forced_intent = _get("forced_intent")
-    # ワンショットで消費し、次回質問への意図リークを防止する。
-    _set("forced_intent", None)
-
-    # ボタン経由でなくても、最新年ベースの施策フォローアップを優先判定する。
-    if not forced_intent:
-        forced_intent = _infer_followup_forced_intent(question)
 
     # --- use_rag フラグ取得 ---
     use_rag = _get("rag_bridge")
@@ -13092,11 +13890,9 @@ def _execute_analysis(question: str, entry: Dict[str, Any]):
 
                 _update_mascot("analyzing", f"📝 「{_display_filename}」の回答を生成中…")
                 st.write(f"📝 「{_display_filename}」の回答を生成中…")
-                _analysis_mode = _resolve_entry_mode(entry)
                 answer = _render_answer(
                     question, query_plan, result,
                     rag_evidence_block=_rag_evidence_block,
-                    analysis_mode=_analysis_mode,
                 )
                 _strategy_insufficient = _is_strategy_insufficient(result)
                 _strategy_det_mode = bool(result.get("_deterministic_strategy_mode"))
@@ -13112,8 +13908,6 @@ def _execute_analysis(question: str, entry: Dict[str, Any]):
                 if result.get("intent") == "strategy_suggest" and not _skip_post_refine:
                     answer = _apply_count_only_constraint_post(answer, result)
                     answer = _enforce_proposal_evidence_links(answer, result)
-                answer = _enforce_metric_wording_consistency(answer, result)
-                answer = _soften_weak_evidence_strategy(answer, result)
                 answer = _polish_answer_structure(answer)
 
                 # --- §CT  Claim根拠トレーサ ---
@@ -13175,8 +13969,6 @@ def _execute_analysis(question: str, entry: Dict[str, Any]):
                             if result.get("intent") == "strategy_suggest":
                                 answer = _apply_count_only_constraint_post(answer, result)
                                 answer = _enforce_proposal_evidence_links(answer, result)
-                            answer = _enforce_metric_wording_consistency(answer, result)
-                            answer = _soften_weak_evidence_strategy(answer, result)
                             answer = _polish_answer_structure(answer)
                             answer, _claim_report = _trace_claims(
                                 answer,
@@ -13362,16 +14154,10 @@ def _execute_analysis(question: str, entry: Dict[str, Any]):
                 if _orig_col and _orig_col != _mss_col:
                     _mss_hdr += f"\n> 🔄 切替元: {_orig_col}"
 
-            # --- §10 現在モード冒頭表示（推奨との差分も表示） ---
-            _domain_mode = _resolve_entry_mode(entry)
+            # --- §10 推奨モード冒頭表示 ---
+            _domain_mode = _infer_analysis_mode(entry)
             _domain_label = _MODE_LABELS.get(_domain_mode, "汎用データサイエンス")
-            _recommend_line = f"> 🏷️ 現在モード: **{_domain_label}**"
-            _active_id = _active_dataset_id()
-            if _active_id:
-                _recommended_mode = _get_dataset_recommended_mode(_active_id, entry)
-                if _recommended_mode != _domain_mode:
-                    _recommended_label = _MODE_LABELS.get(_recommended_mode, "汎用データサイエンス")
-                    _recommend_line += f"\n> （推奨: {_recommended_label}）"
+            _recommend_line = f"> 🏷️ 推奨モード: **{_domain_label}**"
 
             # --- 最終出力直前の強制整形（提案根拠ID + count-only制約） ---
             if (
@@ -13381,8 +14167,6 @@ def _execute_analysis(question: str, entry: Dict[str, Any]):
             ):
                 answer = _apply_count_only_constraint_post(answer, result)
                 answer = _enforce_proposal_evidence_links(answer, result)
-            answer = _enforce_metric_wording_consistency(answer, result)
-            answer = _soften_weak_evidence_strategy(answer, result)
             answer = _polish_answer_structure(answer)
 
             full_answer = (
@@ -13517,7 +14301,7 @@ def _execute_analysis(question: str, entry: Dict[str, Any]):
             return
 
     # --- テキストデータ (PDF等) の場合: レガシーパイプライン ---
-    mode = _resolve_entry_mode(entry)
+    mode = _infer_analysis_mode(entry)
 
     status_container = st.status("解析中…", expanded=True)
     progress_msgs = []
@@ -13544,16 +14328,9 @@ def _execute_analysis(question: str, entry: Dict[str, Any]):
 
     mode_label = _MODE_LABELS.get(mode, "汎用分析")
     _domain_label_txt = _MODE_LABELS.get(mode, "汎用データサイエンス")
-    _mode_line = f"> 🏷️ 現在モード: **{_domain_label_txt}**"
-    _active_id = _active_dataset_id()
-    if _active_id:
-        _recommended_mode = _get_dataset_recommended_mode(_active_id, entry)
-        if _recommended_mode != mode:
-            _recommended_label = _MODE_LABELS.get(_recommended_mode, "汎用データサイエンス")
-            _mode_line += f"\n> （推奨: {_recommended_label}）"
     full_answer = (
         f"**分析モード：{mode_label}**\n"
-        f"{_mode_line}\n\n{answer}"
+        f"> 🏷️ 推奨モード: **{_domain_label_txt}**\n\n{answer}"
     )
 
     _add_message("assistant", full_answer)
@@ -13586,9 +14363,8 @@ def render_analysis_page():
         if mascot_img:
             st.image(mascot_img, width=120, caption="あいあい")
     with info_col:
-        st.markdown("### 🤖 なんでも解析さん")
         st.info(
-            "表データを貼り付けるだけでAIが解析します。\n\n"
+            "**なんでも解析さん** — 表データを貼り付けるだけでAIが解析します。\n\n"
             "📊 **主な使い方:** CSV / Excel / 表データをチャットに貼り付けるか、"
             "下の 📎 ファイル添付 からアップロードしてください。\n\n"
             "🤖 AIがデータの意味を自動理解し、品質チェック付きで分析します。\n\n"
@@ -13755,8 +14531,9 @@ def render_analysis_page():
 
     st.divider()
 
-    # --- §4 ショートカットボタン (データ存在時のみ、表データのみ対応) ---
+    # --- §4 クイックアクション (データ存在時のみ、表データのみ対応) ---
     entry = _active_dataset_entry()
+    quick_question = None
 
     # 解析中ファイル名を表示（データセットが選択されている場合）
     if entry is not None:
@@ -13790,66 +14567,25 @@ def render_analysis_page():
         if _info_parts:
             st.caption(" ｜ ".join(_info_parts))
 
-        # --- データ種別の推奨モード表示 + 軽量上書き ---
-        _active_id_for_mode = _active_dataset_id()
-        if _active_id_for_mode:
-            _recommended_mode = _get_dataset_recommended_mode(_active_id_for_mode, entry)
-            _selected_mode = _get_dataset_selected_mode(_active_id_for_mode, entry)
-            _recommended_label = _MODE_LABELS.get(_recommended_mode, "汎用データサイエンティスト")
-            _selected_label = _MODE_LABELS.get(_selected_mode, "汎用データサイエンティスト")
-
-            st.info(
-                f"🏷️ この資料は **{_recommended_label}** 向きと判断。"
-                f"現在は **{_selected_label}** で回答を生成します。",
-                icon="🎯",
-            )
-
-            _mode_options = ["general_ds", "customer", "strategy", "marketing", "ops", "medical"]
-            if _selected_mode not in _mode_options:
-                _selected_mode = "general_ds"
-            _mode_idx = _mode_options.index(_selected_mode)
-            _picked_mode = st.radio(
-                "分析モード（必要なときだけ変更）",
-                options=_mode_options,
-                index=_mode_idx,
-                format_func=lambda k: _MODE_UI_LABELS.get(k, k),
-                horizontal=True,
-                key=f"{_sk('mode_pick')}_{_active_id_for_mode}",
-            )
-            if _picked_mode != _selected_mode:
-                _set_dataset_selected_mode(_active_id_for_mode, _picked_mode)
-                st.toast(
-                    f"分析モードを **{_MODE_LABELS.get(_picked_mode, _picked_mode)}** に変更しました。",
-                    icon="🛠️",
-                )
-
     if entry is not None:
         if entry["kind"] in ("table", "excel"):
-            def _dark_note(text: str):
-                st.markdown(
-                    f'<p style="margin:0.2rem 0 0.7rem 0; color:#111111; font-size:0.95rem; line-height:1.45;">{text}</p>',
-                    unsafe_allow_html=True,
-                )
-
-            # ショートカットボタン (help= ツールチップ, on_click コールバック)
-            def _set_ana_template(tpl: str, hint_key: str, qa_forced_intent: str):
-                _set("prompt_input", tpl)
-                _set("show_hint", True)
-                _set("mode_hint", hint_key)
-                _set("forced_intent", qa_forced_intent)
-
             qa_cols = st.columns(len(_QUICK_ACTIONS))
-            for i, (label, hint, template_q, forced_intent, caption, help_lines) in enumerate(_QUICK_ACTIONS):
+            for i, (label, hint, template_q, forced_intent) in enumerate(_QUICK_ACTIONS):
                 with qa_cols[i]:
-                    st.button(
+                    if st.button(
                         label,
                         key=f"{_sk('qa')}_{hint}",
-                        help=help_lines,
-                        on_click=_set_ana_template,
-                        args=(template_q, hint, forced_intent),
                         use_container_width=True,
-                    )
-                    _dark_note(caption)
+                    ):
+                        _set("mode_hint", hint)
+                        _set("forced_intent", forced_intent)
+                        # クイックアクションはテンプレ挿入のみ。自動実行しない。
+                        st.session_state[_sk("chat_input")] = template_q
+                        st.toast(
+                            "📝 テンプレを入力欄に挿入しました（編集して送信してください）",
+                            icon="✍️",
+                        )
+                        st.rerun()
         else:
             st.info(
                 "📄 テキストデータ（PDF等）が読み込まれています。\n"
@@ -13857,23 +14593,6 @@ def render_analysis_page():
                 "統計分析・グラフ・セグメントが必要な場合は CSV / Excel をアップロードしてください。",
                 icon="ℹ️",
             )
-    else:
-        # データ未投入時: グレーアウト状態のボタンと案内
-        st.markdown(
-            "<p style='margin:0.2rem 0 0.8rem 0; color:#111111; font-size:0.96rem; line-height:1.45;'>"
-            "📊 データをアップロードまたは貼り付けると、ショートカットボタンが使えるようになります。"
-            "</p>",
-            unsafe_allow_html=True,
-        )
-        qa_cols_disabled = st.columns(len(_QUICK_ACTIONS))
-        for i, (label, hint, template_q, forced_intent, caption, help_lines) in enumerate(_QUICK_ACTIONS):
-            with qa_cols_disabled[i]:
-                st.button(
-                    label,
-                    key=f"{_sk('qa')}_{hint}",
-                    use_container_width=True,
-                    disabled=True,
-                )
 
     # --- チャット履歴表示 ---
     _render_messages()
@@ -13926,6 +14645,16 @@ def render_analysis_page():
             _ul_status_slot.markdown(f"**📖 「{uploaded_file.name}」を読み取り中…**")
             try:
                 with st.status("🧠 データを読み取り中…", expanded=True) as sm_status:
+                    # --- §9.2 Gemini 視覚ルート解析 (Pandas より先に実行) ---
+                    sm_status.write("👁️ Gemini 視覚解析中（Pandas解析の前に実行）…")
+                    _visual_ctx = _gemini_vision_guided_parsing(
+                        _raw, uploaded_file.name,
+                    )
+                    if _visual_ctx:
+                        sm_status.write("👁️ 視覚コンテキスト取得完了")
+                    else:
+                        sm_status.write("⚠️ 視覚レポート未取得（Pandas解析のみで続行）")
+
                     sm_status.write("Excel意味復元処理中…")
 
                     # --- §16 _semantic_restore_excel を使用 (意味復元型パス) ---
@@ -13934,37 +14663,24 @@ def render_analysis_page():
 
                     _primary_df, _sr_metadata = _semantic_restore_excel(
                         _raw, _engine, uploaded_file.name,
+                        visual_context_text=_visual_ctx,
                         progress_callback=_sr_progress,
                     )
 
-                    # 実シート群も保持しておく（指標選択で rate/ASR を利用可能にする）
-                    _all_sheets_ui: Dict[str, pd.DataFrame] = {}
-                    try:
-                        _book = pd.read_excel(
-                            io.BytesIO(_raw),
-                            sheet_name=None,
-                            engine=_engine,
-                        )
-                        for _sn, _sdf in _book.items():
-                            if not isinstance(_sdf, pd.DataFrame):
-                                continue
-                            _tmp = _sdf.copy()
-                            # Keep original sheet headers (trimmed) for semantic detection.
-                            _tmp.columns = [str(c).strip() for c in _tmp.columns]
-                            _all_sheets_ui[str(_sn)] = _tmp
-                    except Exception as _sheet_ex:
-                        logger.warning(f"Excel全シート保持に失敗: {_sheet_ex}")
-                        _all_sheets_ui = {}
+                    # 視覚レポートを metadata に格納
+                    if _visual_ctx:
+                        _sr_metadata["visual_context"] = _visual_ctx
 
                     sm_status.update(label="意味復元処理中…")
                     sm_status.write("schema_memory を生成中…")
 
                     # schema_memory 生成
+                    _all_sheet_dfs = _sr_metadata.get("_sheet_dfs") or {"_primary": _primary_df}
                     _ds_tmp = {
                         "kind": "excel",
                         "data": _primary_df,
                         "name": uploaded_file.name,
-                        "sheets": _all_sheets_ui if _all_sheets_ui else {"_primary": _primary_df},
+                        "sheets": _all_sheet_dfs,
                     }
                     _sm = _infer_schema_memory(_ds_tmp)
 
@@ -13984,7 +14700,7 @@ def render_analysis_page():
                     kind="excel",
                     name=uploaded_file.name,
                     metadata=_sr_metadata,
-                    sheets=_all_sheets_ui if _all_sheets_ui else {"_primary": _primary_df},
+                    sheets=_all_sheet_dfs,
                     schema_memory=_sm,
                 )
 
@@ -13995,8 +14711,10 @@ def render_analysis_page():
                 _oneliner = ""
                 if _summary_text:
                     _first_line = _summary_text.split("\n")[0].strip()
-                    if _first_line:
+                    if _first_line and _first_line.lower() not in ("unknown", "不明"):
                         _oneliner = f"：{_first_line}"
+                    elif _first_line:
+                        _oneliner = "：データ構造を自動認識"
 
                 # 表示メッセージ構築（要約付き）
                 _data_msg = (
@@ -14143,6 +14861,16 @@ def render_analysis_page():
                 _ul_mascot_slot_csv.image(_ul_browsing_csv, width=120)
             _ul_status_slot_csv.markdown(f"**📖 「{uploaded_file.name}」を読み取り中…**")
 
+            # --- §9.2 Gemini 視覚ルート解析 (CSV/PDF — Pandas解析より先に実行) ---
+            try:
+                _csv_raw = uploaded_file.read()
+                uploaded_file.seek(0)
+                _gemini_vision_guided_parsing(
+                    _csv_raw, uploaded_file.name,
+                )
+            except Exception as _ve:
+                logger.warning(f"Gemini visual analysis skipped for CSV/PDF: {_ve}")
+
             _process_user_input("", uploaded_file=uploaded_file)
 
             # --- マスコット: 読み込み結果判定 → found / error ---
@@ -14183,33 +14911,12 @@ def render_analysis_page():
                     )
             st.rerun()
 
-    # --- インラインヒント (SPEC_UX_UNIFIED §0.2) ---
-    if _get("show_hint"):
-        st.info('💡「  」内を聞きたいことに書き換えて送信 ― そのままでもOK')
-
-    # 同一実行で widget キーを更新すると例外になるため、
-    # クリア要求がある場合は入力欄の描画前に反映する。
-    if _get("prompt_clear_pending"):
-        _set("prompt_input", "")
-        _set("prompt_clear_pending", False)
-
-    # --- チャット入力 (フォーム: テンプレ挿入対応) ---
-    with st.form(key=_sk("chat_form"), clear_on_submit=False):
-        chat_input = st.text_area(
-            "CSV/TSVデータを貼り付けるか、質問を入力してください",
-            height=100,
-            key=_sk("prompt_input"),
-            placeholder="CSV/TSVデータを貼り付けるか、質問を入力してください",
-        )
-        send_clicked = st.form_submit_button(
-            "送信",
-            use_container_width=True,
-        )
-    if send_clicked and chat_input and chat_input.strip():
-        # 送信後にヒントとテンプレをクリア
-        _set("show_hint", False)
-        _set("prompt_clear_pending", True)
-
+    # --- チャット入力 ---
+    chat_input = st.chat_input(
+        "CSV/TSVデータを貼り付けるか、質問を入力してください",
+        key=_sk("chat_input"),
+    )
+    if chat_input:
         # --- マスコット: データ貼り付け検出時 → browsing ---
         _chat_is_data = _detect_data_type(chat_input) is not None
         _chat_mascot_slot = None
