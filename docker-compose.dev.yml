@@ -1,0 +1,61 @@
+# docker-compose.dev.yml
+# 開発用 — DB / Redis / MinIO をローカル起動。
+# 起動: docker compose -f docker-compose.dev.yml up -d
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: portal-postgres
+    environment:
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: portal_dev_pw
+      POSTGRES_DB: portal
+    ports:
+      - "5432:5432"
+    volumes:
+      - portal_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: portal-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - portal_redisdata:/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: portal-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: portal
+      MINIO_ROOT_PASSWORD: portal_dev_pw
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - portal_miniodata:/data
+
+  # 初回バケット作成
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      sleep 3;
+      mc alias set local http://minio:9000 portal portal_dev_pw;
+      mc mb --ignore-existing local/portal-corpus;
+      mc mb --ignore-existing local/portal-analysis;
+      echo 'MinIO buckets ready';
+      "
+
+volumes:
+  portal_pgdata:
+  portal_redisdata:
+  portal_miniodata:

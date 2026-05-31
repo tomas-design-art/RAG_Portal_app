@@ -27,6 +27,7 @@ from rag_core.config import (
     DB_BUILDING_DIR,
     DB_META_FILE,
     RAG_TOP_FOLDER_PATH,
+    BM25_TOKENS_CACHE_FILE,
 )
 
 logger = logging.getLogger("rag_core.embedder")
@@ -132,6 +133,42 @@ def needs_rebuild(folder_path: str | None = None) -> bool:
 # DB 構築 + 安全スワップ（SPEC §10.3）
 # --------------------------------------------------
 
+def _save_bm25_token_cache(docs: List[Document]) -> None:
+    """BM25 用のトークンキャッシュ (content_hash -> tokens) を保存する。
+
+    クエリ時の Janome 形態素解析コストを避けるため、ingest 時に
+    全チャンクのトークンを事前計算してディスクに置く。
+    既存キャッシュがあれば差分追記する（incremental_update 用）。
+    """
+    import hashlib
+    import pickle
+    try:
+        from rag_core.tokenizer import get_tokenizer
+        tokenize = get_tokenizer()
+
+        existing: dict = {}
+        if BM25_TOKENS_CACHE_FILE.exists():
+            try:
+                with open(BM25_TOKENS_CACHE_FILE, "rb") as f:
+                    payload = pickle.load(f)
+                if isinstance(payload, dict):
+                    existing = payload.get("tokens_map", {}) or {}
+            except Exception:
+                existing = {}
+
+        for d in docs:
+            key = hashlib.sha1(d.page_content.encode("utf-8", errors="ignore")).hexdigest()
+            if key not in existing:
+                existing[key] = tokenize(d.page_content)
+
+        BM25_TOKENS_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with open(BM25_TOKENS_CACHE_FILE, "wb") as f:
+            pickle.dump({"tokens_map": existing, "version": 1}, f)
+        logger.info(f"BM25トークンキャッシュ保存: {len(existing)} 件 → {BM25_TOKENS_CACHE_FILE.name}")
+    except Exception as e:  # pragma: no cover
+        logger.warning(f"BM25トークンキャッシュ保存失敗（処理続行）: {e}")
+
+
 def build_vectorstore(
     docs: List[Document],
     folder_path: str | None = None,
@@ -158,6 +195,13 @@ def build_vectorstore(
     """
     # ディレクトリ準備
     VECTORSTORE_DIR.mkdir(parents=True, exist_ok=True)
+
+    # 全再構築時は既存の BM25 トークンキャッシュも破棄
+    try:
+        if BM25_TOKENS_CACHE_FILE.exists():
+            BM25_TOKENS_CACHE_FILE.unlink()
+    except Exception:
+        pass
 
     # 前回の構築中ディレクトリが残っていれば事前に掃除しておく
     if DB_BUILDING_DIR.exists():
@@ -214,6 +258,9 @@ def build_vectorstore(
         }
         DB_META_FILE.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         logger.info(f"メタ情報保存完了: fingerprint={fingerprint[:12]}...")
+
+        # BM25 用トークンキャッシュを再構築
+        _save_bm25_token_cache(docs)
 
         # スワップ後は active ディレクトリから新規 PersistentClient で再接続して返す
         active_client = chromadb.PersistentClient(path=str(DB_ACTIVE_DIR))
@@ -303,6 +350,9 @@ def incremental_update_vectorstore(
             f"差分更新完了: 削除={deleted_count}ファイル, "
             f"追加={len(to_add)}ファイル({added_chunks}チャンク)"
         )
+
+        # BM25 トークンキャッシュに新規分を追記
+        _save_bm25_token_cache(chunks)
 
     return {
         "deleted": deleted_count,

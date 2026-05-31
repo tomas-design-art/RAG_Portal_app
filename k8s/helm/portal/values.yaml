@@ -1,0 +1,48 @@
+# Helm values — DX支援AIポータル
+replicaCount:
+  api: 2
+  worker: 2
+  frontend: 2
+
+image:
+  registry: ghcr.io/your-org
+  pullPolicy: IfNotPresent
+  api: portal-api:1.2.0
+  worker: portal-worker:1.2.0
+  frontend: portal-frontend:1.2.0
+
+env:
+  PORTAL_API_KEYS: ""               # 本番では Secret 経由
+  DATABASE_URL: ""                  # postgres://...
+  REDIS_URL: ""                     # redis://redis:6379/0
+  OPENAI_API_KEY: ""
+  OTEL_ENABLED: "false"
+
+frontend:
+  publicApiBase: https://api.portal.example.com
+  publicApiKey: ""
+
+service:
+  api:
+    type: ClusterIP
+    port: 8000
+  frontend:
+    type: ClusterIP
+    port: 3000
+
+ingress:
+  enabled: true
+  className: nginx
+  host: portal.example.com
+  tls: true
+
+resources:
+  api:
+    requests: { cpu: 200m, memory: 512Mi }
+    limits:   { cpu: "1",   memory: 1Gi }
+  worker:
+    requests: { cpu: 200m, memory: 1Gi }
+    limits:   { cpu: "2",   memory: 4Gi }
+  frontend:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits:   { cpu: 500m, memory: 512Mi }

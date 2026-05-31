@@ -32,7 +32,7 @@ from rag_core.retriever import (
     create_normal_search_retriever,
     create_deep_search_retriever,
 )
-from rag_core.answerer import generate_answer
+from rag_core.answerer import generate_answer, generate_answer_stream
 from rag_core.cache_manager import (
     get_cached_answer,
     store_cached_answer,
@@ -214,6 +214,90 @@ def direct_ask(
     except Exception as e:
         logger.error(f"direct_ask 失敗: {e}")
         return None
+
+
+async def direct_ask_stream(
+    question: str,
+    mode: str = "inquiry",
+    chat_history: List[Dict[str, str]] = None,
+    search_mode: str = SEARCH_MODE_ALL,
+):
+    """
+    真のLLMストリーミング版 direct_ask。
+
+    Yields:
+        ("token",   str)    — LLMトークン
+        ("sources", list)   — 参照文書リスト
+        ("done",    None)   — 終端
+        ("error",   str)    — エラー
+    """
+    from langchain_core.messages import HumanMessage, AIMessage
+
+    if chat_history is None:
+        chat_history = []
+
+    _ensure_db()
+
+    if _state["retriever"] is None:
+        yield ("error", "DB未構築。先にインデックスを構築してください。")
+        return
+
+    # キャッシュヒット時は一括送信（擬似ストリーミングなし）
+    meta = get_db_meta()
+    fp = meta.get("corpus_fingerprint", "")
+    cached = get_cached_answer(
+        question=question,
+        search_mode=search_mode,
+        answer_type=ANSWER_TYPE_NORMAL,
+        db_generation_id=fp,
+        model_name=MODEL,
+    )
+    if cached:
+        yield ("token", cached["answer"])
+        yield ("sources", cached.get("sources", []))
+        yield ("done", None)
+        return
+
+    lc_history = []
+    for msg in chat_history:
+        if msg.get("role") == "user":
+            lc_history.append(HumanMessage(content=msg["content"]))
+        else:
+            lc_history.append(AIMessage(content=msg["content"]))
+
+    retriever = _get_retriever_for_mode(mode)
+    full_answer_parts: List[str] = []
+    sources: list = []
+
+    async for kind, payload in generate_answer_stream(
+        question=question,
+        retriever=retriever,
+        chat_history=lc_history,
+        mode=mode,
+        search_mode=search_mode,
+    ):
+        if kind == "token":
+            full_answer_parts.append(payload)
+        elif kind == "sources":
+            sources = payload
+        yield (kind, payload)
+
+    # ストリーム完了後にキャッシュ保存
+    if full_answer_parts:
+        try:
+            store_cached_answer(
+                question=question,
+                search_mode=search_mode,
+                answer_type=ANSWER_TYPE_NORMAL,
+                db_generation_id=fp,
+                model_name=MODEL,
+                answer_data={
+                    "answer": "".join(full_answer_parts),
+                    "sources": sources,
+                },
+            )
+        except Exception as e:
+            logger.warning(f"direct_ask_stream: キャッシュ保存失敗（無視）: {e}")
 
 
 # --------------------------------------------------

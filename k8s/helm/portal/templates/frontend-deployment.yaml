@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-frontend
+  labels: { app: portal-frontend }
+spec:
+  replicas: {{ .Values.replicaCount.frontend }}
+  selector: { matchLabels: { app: portal-frontend } }
+  template:
+    metadata: { labels: { app: portal-frontend } }
+    spec:
+      containers:
+        - name: frontend
+          image: "{{ .Values.image.registry }}/{{ .Values.image.frontend }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports: [{ containerPort: 3000 }]
+          env:
+            - { name: NEXT_PUBLIC_API_BASE, value: "{{ .Values.frontend.publicApiBase }}" }
+            - { name: NEXT_PUBLIC_API_KEY,  value: "{{ .Values.frontend.publicApiKey }}" }
+          resources:
+{{ toYaml .Values.resources.frontend | indent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: portal-frontend }
+spec:
+  type: {{ .Values.service.frontend.type }}
+  selector: { app: portal-frontend }
+  ports:
+    - port: {{ .Values.service.frontend.port }}
+      targetPort: 3000
+{{- if .Values.ingress.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: portal-ingress
+  annotations:
+    kubernetes.io/ingress.class: {{ .Values.ingress.className }}
+spec:
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: { name: portal-api, port: { number: {{ .Values.service.api.port }} } }
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: portal-frontend, port: { number: {{ .Values.service.frontend.port }} } }
+{{- if .Values.ingress.tls }}
+  tls:
+    - hosts: [ {{ .Values.ingress.host }} ]
+      secretName: portal-tls
+{{- end }}
+{{- end }}

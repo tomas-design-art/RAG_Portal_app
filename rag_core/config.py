@@ -49,6 +49,12 @@ CHUNK_OVERLAP = int(os.getenv("RAG_CHUNK_OVERLAP", "50"))
 RETRIEVER_K = int(os.getenv("RAG_RETRIEVER_K", "5"))
 BM25_K = int(os.getenv("RAG_BM25_K", "5"))
 
+# BM25 トークナイザ: "janome" | "whitespace"
+BM25_TOKENIZER = os.getenv("RAG_BM25_TOKENIZER", "janome").strip().lower()
+
+# BM25 用トークンキャッシュ（ingest 時に生成、retriever 時に再利用）
+BM25_TOKENS_CACHE_FILE = VECTORSTORE_DIR / "bm25_tokens.pkl"
+
 # 通常検索パラメータ（軽く・速く・外しにくい）
 SEARCH_K_NORMAL    = int(os.getenv("RAG_SEARCH_K_NORMAL",    "6"))
 SEARCH_FETCH_K_NORMAL = int(os.getenv("RAG_SEARCH_FETCH_K_NORMAL", "20"))

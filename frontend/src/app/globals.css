@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* ライトモード固定 — ダークモードは使用しない */
+:root {
+  --background: #f0f2f6;
+  --foreground: #1e293b;
+  --card-bg: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: #f0f2f6;
+  color: #1e293b;
+  font-family: var(--font-geist-sans), "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* フォーム要素は常に白背景・濃い文字・読みやすいサイズ */
+input,
+textarea,
+select {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6b7280 !important;
+  opacity: 1;
+}
+
+/* カード */
+.card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}

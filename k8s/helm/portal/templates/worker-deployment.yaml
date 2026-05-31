@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-worker
+  labels: { app: portal-worker }
+spec:
+  replicas: {{ .Values.replicaCount.worker }}
+  selector: { matchLabels: { app: portal-worker } }
+  template:
+    metadata: { labels: { app: portal-worker } }
+    spec:
+      containers:
+        - name: worker
+          image: "{{ .Values.image.registry }}/{{ .Values.image.worker }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - { name: DATABASE_URL,   value: "{{ .Values.env.DATABASE_URL }}" }
+            - { name: REDIS_URL,      value: "{{ .Values.env.REDIS_URL }}" }
+            - { name: OPENAI_API_KEY, value: "{{ .Values.env.OPENAI_API_KEY }}" }
+          resources:
+{{ toYaml .Values.resources.worker | indent 12 }}

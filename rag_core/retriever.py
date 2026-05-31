@@ -6,6 +6,7 @@ SPEC §5 に準拠。
 """
 
 import logging
+import pickle
 from typing import List, Optional
 
 from langchain_core.documents import Document
@@ -19,7 +20,9 @@ from rag_core.config import (
     SEARCH_MODE_REGULATION,
     SEARCH_MODE_MINUTES,
     SEARCH_MODE_MANUAL,
+    BM25_TOKENS_CACHE_FILE,
 )
+from rag_core.tokenizer import get_tokenizer
 
 logger = logging.getLogger("rag_core.retriever")
 
@@ -111,10 +114,30 @@ def create_deep_search_retriever(db: Chroma) -> object:
     )
 
 
+def _load_token_cache() -> Optional[dict]:
+    """ingest 時に保存した BM25 トークンキャッシュ（content_hash -> tokens）を読む。"""
+    try:
+        if BM25_TOKENS_CACHE_FILE.exists():
+            with open(BM25_TOKENS_CACHE_FILE, "rb") as f:
+                payload = pickle.load(f)
+            tokens_map = payload.get("tokens_map") if isinstance(payload, dict) else None
+            if isinstance(tokens_map, dict):
+                return tokens_map
+    except Exception as e:  # pragma: no cover
+        logger.warning(f"BM25トークンキャッシュ読み込み失敗: {e}")
+    return None
+
+
+def _content_key(text: str) -> str:
+    import hashlib
+    return hashlib.sha1(text.encode("utf-8", errors="ignore")).hexdigest()
+
+
 def bm25_search(query: str, docs: List[Document], k: int | None = None) -> List[Document]:
     """
     BM25キーワード検索を実行する。
     rank_bm25が利用できない場合は空リストを返す。
+    トークナイズには Janome（config.BM25_TOKENIZER）を使用。
     """
     _k = k or BM25_K
     try:
@@ -126,15 +149,29 @@ def bm25_search(query: str, docs: List[Document], k: int | None = None) -> List[
     if not docs:
         return []
 
-    # トークン化（簡易的にスペース・改行分割）
-    tokenized_corpus = [doc.page_content.split() for doc in docs]
+    tokenize = get_tokenizer()
+    cache = _load_token_cache() or {}
+
+    tokenized_corpus: List[List[str]] = []
+    miss = 0
+    for doc in docs:
+        key = _content_key(doc.page_content)
+        toks = cache.get(key)
+        if toks is None:
+            toks = tokenize(doc.page_content)
+            miss += 1
+        tokenized_corpus.append(toks)
+    if miss:
+        logger.info(f"BM25 token cache miss: {miss}/{len(docs)}（オンザフライ計算）")
+
     bm25 = BM25Okapi(tokenized_corpus)
-    tokenized_query = query.split()
+    tokenized_query = tokenize(query)
+    if not tokenized_query:
+        return []
     scores = bm25.get_scores(tokenized_query)
 
-    # スコア降順でtop-k取得
-    ranked_indices = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:_k]
-    return [docs[i] for i in ranked_indices]
+    ranked_indices = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
+    return [docs[i] for i in ranked_indices[:_k] if scores[i] > 0]
 
 
 def hybrid_search(

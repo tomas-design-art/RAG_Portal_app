@@ -21,10 +21,14 @@ chromadb>=1.5.0
 
 # --- Retrieval ---
 rank-bm25>=0.2.2
+janome>=0.5.0  # 日本語形態素解析 (BM25トークナイザ)
 
 # --- Web Framework ---
 fastapi>=0.129.0
 uvicorn[standard]>=0.41.0
+python-multipart>=0.0.20
+sse-starlette>=2.1.0
+python-json-logger>=4.0.0
 
 # --- UI ---
 streamlit>=1.54.0
@@ -49,3 +53,12 @@ xlrd>=2.0.1
 python-docx>=1.1.0
 
 google-genai==1.66.0
+
+# --- DB / Storage / Workers (F2) ---
+SQLAlchemy>=2.0.30,<3.0
+alembic>=1.13.0
+psycopg[binary]>=3.2.0
+pgvector>=0.3.0
+redis>=5.0.0
+celery>=5.4.0
+boto3>=1.35.0

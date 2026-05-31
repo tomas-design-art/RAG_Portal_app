@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-api
+  labels: { app: portal-api }
+spec:
+  replicas: {{ .Values.replicaCount.api }}
+  selector: { matchLabels: { app: portal-api } }
+  template:
+    metadata: { labels: { app: portal-api } }
+    spec:
+      containers:
+        - name: api
+          image: "{{ .Values.image.registry }}/{{ .Values.image.api }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports: [{ containerPort: 8000 }]
+          env:
+            - { name: DATABASE_URL,   value: "{{ .Values.env.DATABASE_URL }}" }
+            - { name: REDIS_URL,      value: "{{ .Values.env.REDIS_URL }}" }
+            - { name: PORTAL_API_KEYS,value: "{{ .Values.env.PORTAL_API_KEYS }}" }
+            - { name: OPENAI_API_KEY, value: "{{ .Values.env.OPENAI_API_KEY }}" }
+            - { name: OTEL_ENABLED,   value: "{{ .Values.env.OTEL_ENABLED }}" }
+          readinessProbe:
+            httpGet: { path: /ready, port: 8000 }
+            initialDelaySeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 30
+          resources:
+{{ toYaml .Values.resources.api | indent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: portal-api }
+spec:
+  type: {{ .Values.service.api.type }}
+  selector: { app: portal-api }
+  ports:
+    - port: {{ .Values.service.api.port }}
+      targetPort: 8000

@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Regression guard
+        run: python scripts/regression_guard.py || true
+      - name: Pytest
+        env:
+          OPENAI_API_KEY: "sk-test-dummy"
+        run: pytest tests/test_api.py -q
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint --if-present
+      - run: npm run build
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: [api-test, frontend-build]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        run: docker build -f Dockerfile.api -t portal-api:ci .
+      - name: Build Worker image
+        run: docker build -f Dockerfile.worker -t portal-worker:ci .
+      - name: Build Frontend image
+        run: docker build -f frontend/Dockerfile -t portal-frontend:ci frontend

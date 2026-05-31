@@ -153,3 +153,45 @@ if re.search(r'ToDo|todo|TODO', output, re.IGNORECASE):
 - **解決策**：機能実装後は、必ずエントリーポイント（`render_analysis_page` や `st.file_uploader` 後の処理）で正しく呼び出されているか、結合テストレベルで確認する
 - **適用箇所**：`analysis.py`（ファイルアップロード処理フロー）
 ```
+
+---
+
+### ISSUE-014：Next.js dev server の HMR 失敗で React のクリック処理が接続されない
+- **発生日**：2026-05-20
+- **症状**：`/search` の「深掘り検索」タブやショートカットボタン、`/docgen` のショートカットボタンをクリックしても一切反応しない。textareaにもテンプレが入らない。
+- **原因**：`next dev` 実行時に `/_next/webpack-hmr` の WebSocket 接続が `ERR_INVALID_HTTP_RESPONSE` で失敗し、React の hydrate が途中停止する。HTMLは表示されるが `onClick` がDOMへ接続されないため、画面全体が「押せる見た目だが動かない」状態になる。
+- **解決策**：動作確認・ユーザー確認時は `npm run build` 後、`next start --port 3000` で本番モード起動する。`next dev` で同症状が出た場合は、ボタン実装ではなくHMR/開発サーバーを疑う。
+- **確認方法**：ブラウザConsoleまたはCDPログで `WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr...' failed` が出ていないか確認する。
+
+---
+
+### ISSUE-015：ダークモード環境で白い入力欄の文字が薄くなり読めない
+- **発生日**：2026-05-20
+- **症状**：`/search` などでショートカットテンプレは入力欄に入っているが、薄いグレーで表示されるため placeholder のように見え、入力されたのか分からない。
+- **原因**：`globals.css` の `prefers-color-scheme: dark` で body の文字色が薄色になり、白背景の `input` / `textarea` / `select` がその色を継承していた。
+- **解決策**：フォーム部品はグローバルCSSで `background-color: #ffffff` と `color: #111827` を明示する。主要入力欄では、長い操作説明を placeholder に入れず、通常の濃いラベル/説明文として表示する。
+- **確認方法**：ショートカット押下後、textarea の `value` にテンプレが入り、`getComputedStyle(textarea).color` が `rgb(17, 24, 39)` になることを確認する。
+
+---
+
+## FastAPI/Next.js 移行関連
+
+### ISSUE-016：analysis/execute がサーバー再起動後に 404 を返す
+- **発生日**：2026-05-21
+- **症状**：`suggest-mapping` は成功するが、その後サーバーを再起動（またはデプロイ更新）すると `execute` が 404 「セッションが見つかりません」を返す
+- **原因**：`analysis_router.py` のセッションストアが `_sessions: Dict[str, Dict[str, Any]] = {}` というインメモリ dict だった。サーバープロセスが終了すると全データが消える
+- **解決策**：`_get_session()`/`_set_session()` によるファイルベースpickle + TTLストアに置換。保存先は `${PORTAL_SESSION_DIR:-tempdir}/portal_analysis_sessions/`、TTLは `PORTAL_SESSION_TTL` 秒（デフォルト7200=2h）
+```python
+# ✅ 正しい実装（analysis_router.py）
+def _get_session(session_id: str) -> Optional[Dict[str, Any]]:
+    path = _SESSION_DIR / f"{session_id}.pkl"
+    if not path.exists():
+        return None
+    with open(path, "rb") as f:
+        record = pickle.load(f)
+    if time.time() - record["_created_at"] > _SESSION_TTL_SECONDS:
+        path.unlink(missing_ok=True)
+        return None
+    return record["data"]
+```
+- **適用箇所**：`api/routers/analysis_router.py`

@@ -7,7 +7,7 @@ SPEC §6 に準拠: 結論・要点・根拠（文書名+ページ+引用）・�
 """
 
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, AsyncGenerator, Dict, List, Optional, Tuple
 
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import HumanMessage
@@ -179,3 +179,90 @@ def _extract_sources(context_docs: List[Document]) -> List[Dict[str, Any]]:
         })
 
     return sources
+
+
+async def generate_answer_stream(
+    question: str,
+    retriever,
+    chat_history: List = None,
+    mode: str = "inquiry",
+    search_mode: str = SEARCH_MODE_ALL,
+) -> AsyncGenerator[Tuple[str, Any], None]:
+    """
+    RAG 回答をトークン単位でストリーミング生成する。
+
+    Yields:
+        ("token",   str)        — LLM が出力したテキストチャンク
+        ("sources", list)       — 参照文書リスト（ストリーム完了後に1回）
+        ("done",    None)       — 終端シグナル
+        ("error",   str)        — エラーメッセージ（例外時）
+    """
+    if chat_history is None:
+        chat_history = []
+
+    llm = ChatOpenAI(model_name=MODEL, temperature=TEMPERATURE, streaming=True)
+
+    question_generator_prompt = ChatPromptTemplate.from_messages([
+        ("system", SYSTEM_PROMPT_CREATE_INDEPENDENT_TEXT),
+        MessagesPlaceholder("chat_history"),
+        ("human", "{input}"),
+    ])
+
+    if mode == "search":
+        answer_template = SYSTEM_PROMPT_DOC_SEARCH
+    elif mode == "deep_search":
+        answer_template = SYSTEM_PROMPT_DEEP_SEARCH
+    elif mode == "deep_inquiry":
+        answer_template = SYSTEM_PROMPT_DEEP_INQUIRY
+    else:
+        answer_template = SYSTEM_PROMPT_INQUIRY
+
+    question_answer_prompt = ChatPromptTemplate.from_messages([
+        ("system", answer_template),
+        MessagesPlaceholder("chat_history"),
+        ("human", "{input}"),
+    ])
+
+    history_aware_retriever = create_history_aware_retriever(
+        llm, retriever, question_generator_prompt
+    )
+    question_answer_chain = create_stuff_documents_chain(llm, question_answer_prompt)
+
+    # ドキュメント取得（LangChain の ainvoke はスレッドフォールバック付き）
+    try:
+        context_docs = await history_aware_retriever.ainvoke({
+            "input": question,
+            "chat_history": chat_history,
+        })
+    except Exception as e:
+        logger.exception("generate_answer_stream: retriever 失敗")
+        yield ("error", str(e))
+        return
+
+    context_docs = rerank_docs_by_search_mode(context_docs, search_mode)
+
+    if not context_docs:
+        yield ("token", "回答に必要な社内情報が見つかりませんでした。質問を具体化するか、対象文書を追加してください。")
+        yield ("sources", [])
+        yield ("done", None)
+        return
+
+    sources = _extract_sources(context_docs)
+
+    try:
+        async for chunk in question_answer_chain.astream({
+            "input": question,
+            "chat_history": chat_history,
+            "context": context_docs,
+        }):
+            # create_stuff_documents_chain + StrOutputParser は str を yield する
+            text = chunk.content if hasattr(chunk, "content") else str(chunk)
+            if text:
+                yield ("token", text)
+    except Exception as e:
+        logger.exception("generate_answer_stream: LLM ストリーム失敗")
+        yield ("error", str(e))
+        return
+
+    yield ("sources", sources)
+    yield ("done", None)
