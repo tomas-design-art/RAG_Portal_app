@@ -9,8 +9,6 @@ from __future__ import annotations
 from typing import Sequence, Union
 
 from alembic import op
-import sqlalchemy as sa
-from sqlalchemy.dialects import postgresql
 
 revision: str = "0001_initial"
 down_revision: Union[str, None] = None
@@ -33,17 +31,21 @@ _TENANT_TABLES = [
 
 
 def upgrade() -> None:
-    # 拡張
-    op.execute("CREATE EXTENSION IF NOT EXISTS vector")
-    op.execute('CREATE EXTENSION IF NOT EXISTS "pgcrypto"')
+    bind = op.get_bind()
+    dialect_name = bind.dialect.name
 
-    # スキーマ作成は SQLAlchemy ではなく autogenerate を避けて手書きする選択肢もあるが
-    # ここでは create_all 相当を SQL で発行する代わりに、metadata から実行する。
+    # PostgreSQL 専用拡張は本番時のみ有効。ローカル SQLite ではスキップする。
+    if dialect_name == "postgresql":
+        op.execute("CREATE EXTENSION IF NOT EXISTS vector")
+        op.execute('CREATE EXTENSION IF NOT EXISTS "pgcrypto"')
+
     from db.session import Base
     import db.models  # noqa: F401
 
-    bind = op.get_bind()
     Base.metadata.create_all(bind=bind)
+
+    if dialect_name != "postgresql":
+        return
 
     # ベクトル検索用 ivfflat インデックス（embedding がNULLでないチャンクのみ）
     op.execute(
@@ -64,12 +66,15 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    for tbl in _TENANT_TABLES:
-        op.execute(f"DROP POLICY IF EXISTS tenant_isolation ON {tbl}")
-        op.execute(f"ALTER TABLE {tbl} DISABLE ROW LEVEL SECURITY")
+    bind = op.get_bind()
+    dialect_name = bind.dialect.name
+
+    if dialect_name == "postgresql":
+        for tbl in _TENANT_TABLES:
+            op.execute(f"DROP POLICY IF EXISTS tenant_isolation ON {tbl}")
+            op.execute(f"ALTER TABLE {tbl} DISABLE ROW LEVEL SECURITY")
 
     from db.session import Base
     import db.models  # noqa: F401
 
-    bind = op.get_bind()
     Base.metadata.drop_all(bind=bind)

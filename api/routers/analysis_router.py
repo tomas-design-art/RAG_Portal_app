@@ -275,7 +275,7 @@ async def suggest_mapping(file: UploadFile = File(...)):
         "mapping": mapping,
         "sr_metadata": sr_metadata,
         "vision_report": vision_report,
-    }
+    })
 
     return MappingResponse(
         session_id=session_id,

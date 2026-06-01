@@ -53,7 +53,7 @@ pwsh -File scripts/dev_start.ps1
 | `PORTAL_API_KEYS` | （未設定） | カンマ区切り。未設定時は認証スキップ |
 | `NEXT_PUBLIC_API_URL` | http://127.0.0.1:8000 | フロント→API |
 | `NEXT_PUBLIC_API_KEY` | — | フロントが送信する X-API-Key |
-| `DATABASE_URL` | psycopg+pg(local) | Postgres 接続 |
+| `DATABASE_URL` | （未設定なら SQLite） | 未設定時は `storage/portal_app.db`、設定時は PostgreSQL / Render の `postgresql://...` も自動対応 |
 | `RAG_VECTOR_BACKEND` | chroma | chroma / pgvector |
 | `BM25_TOKENIZER` | janome | janome / whitespace |
 
