@@ -23,7 +23,7 @@ jobs:
       - name: Pytest
         env:
           OPENAI_API_KEY: "sk-test-dummy"
-        run: pytest tests/test_api.py -q
+        run: python -m pytest tests/test_api.py -q
 
   frontend-build:
     runs-on: ubuntu-latest
